@@ -70,8 +70,8 @@ None
 
 ### Restrictions
 
-* Optional connection limit
-* Optional query timeout
+* Optional [[connection limit|Configuring ClassDB]]
+* Optional [[query timeout|Configuring ClassDB]]
 
 ## Other Notes
 
