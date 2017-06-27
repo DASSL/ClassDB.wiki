@@ -6,7 +6,7 @@ Add a tilde (~) text to each topic that is in progress, and add a check mark (âœ
 
 Appears as: [[~|Users]]
 
-Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages may still vary from what is listed here.
+Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages will certainly still vary from what is listed here.
 
 # Topics
 * Application overview
