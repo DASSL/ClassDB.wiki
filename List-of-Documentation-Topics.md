@@ -1,12 +1,12 @@
 # Development notes 
 
-Add a tilde (~) text to each topic that is in progress, and add a check mark (✓) next to each completed topic. Link the symbol to the page that covers the topic. For example, the following Markdown links a tilde to a page called "Users" in the same Wiki:
+Add a tilde (~) text to each topic that is in progress, and add a check mark (✓) next to each completed topic. Link the symbol to the page or documentation file that covers the topic. When linking to a wiki page, the following syntax can be used to link to a page within same Wiki:
 
 `[[~|Users]]`
 
 Appears as: [[~|Users]]
 
-Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages will certainly still vary from what is listed here.
+Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages will certainly still vary from what is initially listed here.
 
 # Topics
 * Application overview
