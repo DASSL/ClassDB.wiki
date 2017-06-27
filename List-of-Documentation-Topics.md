@@ -1,0 +1,91 @@
+# Development notes 
+
+Add a tilde (~) text to each topic that is in progress, and add a check mark (✓) next to each completed topic. Link the symbol to the page that covers the topic. For example, the following Markdown links a tilde to a page called "Users" in the same Wiki:
+
+`[[~|Users]]`
+
+Appears as: [[~|Users]]
+
+Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages may still vary from what is listed here.
+
+# Topics
+* Application overview
+  * ClassDB
+    * What is it? Why use it?
+    * Supported DBMSs, OSs
+    * Quick guide for advanced users
+  * Roles [[~|Users]]
+    * Needs and permissions for each role [[~|Users]]
+    * Student
+    * Instructor
+    * DBManager
+  * Limitations on student users
+    * \# Connections
+    * Query timeout
+    * Choosing meaningful values for each
+  * Schemas
+    * User-specific schemas
+      * How each user gets their own schema with ownership of that schema
+    * Student-specific schema
+      * How instructors can read contents of any student schema
+
+* Setup
+  * Pre-requisites
+    * Fully owned instance
+    * How to enable remote connections (if usable docs do not exist)
+  * Required components
+    * prepareClassServer
+    * createClassDB
+    * prepareClassDB
+  * Optional components
+    * prepareUserLogging
+    * metaFunctions
+  * Recommended minimum
+    * Required components and meta functions
+  * Scripts to run and their order
+    * Include createClassDB
+  * Verifying installation
+
+* Scripts
+  * For each script:
+    * What it does
+    * How and when to use it
+    * Expected user privileges
+    * Other pre-requisites
+
+* Common tasks
+  * Note: For each task, say what privilege or role is required
+    * In general, an Instructor or DBManager should be able to perform every task
+  * Adding/dropping instructor(s)
+  * Adding/dropping students
+  * Adding/dropping dbmanagers
+    * Add a note that dbmanagers are not required
+  * Changing own password
+  * Setting default connection limit and query timeout
+    * Presently requires editing prepareClassDB
+  * Listing and describing tables
+    * Compare with using info schema or catalog
+    * Compare with \\d in psql
+  * Using information in LastDDL columns
+  * Importing server log and examining connection stats
+
+* Troubleshooting
+  * Likely issues and fixes
+    * Kinds of trouble: Server, DB, roles, users, connections, logs
+  * Resetting passwords
+  * Changing connection limit and query time out
+    * For now: show queries 
+      * Does Instructor have enough privilege
+  * Listing user connections
+    * Include limitations when ClassDB is created as a non-superuser
+  * Killing connections
+    * Add note to consider increasing the \# connections if necessary
+  * Managing log files
+    * Estimated log-size
+      * Per connection per user?
+    * Monitoring disk space usage of logs?
+
+* Other
+  * Release notes
+  * File list
+  * Packaged releases
