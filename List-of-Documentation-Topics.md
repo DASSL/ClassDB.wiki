@@ -89,3 +89,6 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Release notes
   * File list
   * Packaged releases
+
+# Credit
+This list of topics was the result of a compilation of separate lists by three contributors to the project (Andrew Figueroa [@afig](https://github.com/afig), Steven Rollo [@srrollo](https://github.com/srrollo), and Sean Murthy [@smurthys](https://github.com/smurthys)), with the final list compilation performed by Sean Murthy.
