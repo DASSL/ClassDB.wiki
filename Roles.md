@@ -19,17 +19,18 @@ A user may be a member of more than one of the roles created by ClassDB, in whic
 
 ## Instructor
 
-As the name implies, users who have the Instructor role will typically be instructors in a course that uses an instance of ClassDB. Instructors are allowed to read from `$user` schemas belonging to Students and view user activity. They also have the ability to add or remove Students.
+As the name implies, users who have the Instructor role will typically be instructors in a course that uses an instance of ClassDB. Instructors are allowed to read from `$user` schemas belonging to Students and view user activity. They also have the ability to add or remove DBManagers, Students, and other Instructors.
 
 ### ClassDB Capabilities
 
-* [[Create and drop|Managing Users]] Students
+* Create and drop Instructors, DBManagers, and Students
+* Reset a user's password
 
 ### Privileges
 
 * All on `$user` schema
 * All on `public` schema
-* Read on `classdb` schema
+* All on `classdb` schema
 * Read on Students `$user` schemas
 
 ## DBManager
