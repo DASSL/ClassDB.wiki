@@ -29,7 +29,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * Student-specific schema
       * How instructors can read contents of any student schema
 
-* Setup ~ @srrollo
+* [[Setup ~|Setup]] @srrollo
   * Pre-requisites
     * Fully owned instance
     * How to enable remote connections (if usable docs do not exist)
