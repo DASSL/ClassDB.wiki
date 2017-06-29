@@ -2,7 +2,7 @@
 This document explains how to install and configure ClassDB in an existing PostgreSQL (Postgres) instance. It also details each ClassDB component and explains how to install them. For the install guide only, skip to the "Component Installation" section.
 
 ## Prerequisites
-ClassDB requires an existing instance of Postgres to run on. This documentation will not go into detail on how to install and configure a Posrtgres instance, however it will detail some requirements for ClassDB to function correctly. ClassDB has been primarily tested with the [BigSQL Postgres 9.6.3 distribution](https://www.bigsql.org/) on Windows 10 and Ubuntu Server 16.04.
+ClassDB requires an existing instance of Postgres to run on. This documentation does not go into detail on how to install and configure a Posrtgres instance, however it details some requirements for ClassDB to function correctly. ClassDB has been primarily tested with the [BigSQL Postgres 9.6.3 distribution](https://www.bigsql.org/) on Windows 10 and Ubuntu Server 16.04.
 
 ClassDB currently requires a "fully owned instance" of Postgres to function correctly. We define "fully owned instance" as one which you have full control over the host server. This includes Postgres instances running on a local machine, a local virtual machine, or a virtual machine instance in a cloud service such as Amazon EC2 or Azure VM. ClassDB does not support platform as a service (PaaS) instances, such as Amazon RDS or Azure Database for PostgreSQL.
 
@@ -16,7 +16,7 @@ database user account with ```CREATEROLE``` and ```CREATEDB``` permissions.
 ### prepareClassServer.sql
 - Permissions Required: ```CREATEROLE```
 
-```prepareClassServer.sql``` performs server level configuration for ClassDB.  It will create the four user roles that are used by ClassDB:
+```prepareClassServer.sql``` performs server level configuration for ClassDB.  It creates the four user roles that are used by ClassDB:
 
 - ClassDB
 - DBManager
@@ -28,13 +28,13 @@ These roles are explained in detail in the Application Overview.
 ### createClassDB.sql
 - Permissions Required: ```CREATEDB```
 
-```createClassDB.sql``` creates a seperate database of use by ClassDB.  All operations related to ClassDB will be isolated to this database.  For instance,
-all student schemas will be stored in this database. 
+```createClassDB.sql``` creates a seperate database of use by ClassDB.  All operations related to ClassDB are isolated to this database.  For instance,
+all student schemas  are stored in this database. 
 
 ### prepareClassDB.sql
 - Permissions Required: ```CREATEROLE```
 
-```prepareClassDB.sql``` will create all procedures used to manage ClassDB users, and will set up appropriate access controls for each of the
+```prepareClassDB.sql``` creates all procedures used to manage ClassDB users, and sets up appropriate access controls for each of the
 four ClassDB roles.
 
 ## Optional Components
@@ -51,7 +51,7 @@ tables in a schema, and to get information about all columns in a given table.
 - Permissions Required: ```superuser```
 
 ```prepareUserLogging.sql``` provides a set of facilities to log and monitor user activity against the ClassDB database.  The first facility provided
-is DDL statement logging.  This will store data about the last DDL statement performed and the total number of DDL statements performed
+is DDL statement logging.  This facility stores data about the last DDL statement performed and the total number of DDL statements performed
 for each Student user in the ```classdb.student``` table.  The second facility is connection logging using the
 external Postgres log file.  A procedure is provided to analyze the log file, and store the last connection time and total number of connections
 for each Student user in ```classdb.student```.
@@ -67,8 +67,7 @@ the monitoring facilities require superuser permissions, which might not always 
 ## Component Installation
 To install ClassDB, the script for each of the components must be executed.  To do this, connect to your Postgres instance using the credentials
 of an account that has sufficient permissions to install the desired components.  To reiterate, ```CREATEROLE``` and ```CREATEDB``` are required
-to install the required components.  ```superuser``` is required only to install ```prepareUserLogging.sql```.  The components installed will
-perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
+to install the required components.  ```superuser``` is required only to install ```prepareUserLogging.sql```.  The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
 
 Once your are connected to your instance, the scripts must be run in the following order ([R] denotes required, [O] denotes optional):
 1. [R] ```prepareClassServer.sql```
