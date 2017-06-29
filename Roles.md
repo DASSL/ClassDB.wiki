@@ -1,7 +1,5 @@
 # ClassDB Roles
 
-## Overview
-
 There are four types of roles involved with ClassDB:
 
 * `ClassDB` - a role that is used for internal ClassDB operations
