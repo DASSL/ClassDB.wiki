@@ -16,7 +16,7 @@ database user account with ```CREATEROLE``` and ```CREATEDB``` permissions.
 ### prepareClassServer.sql
 - Permissions Required: ```CREATEROLE```
 
-```prepareClassServer.sql``` performs server level configuration for ClassDB.  It creates the four user roles that are used by ClassDB:
+```prepareClassServer.sql``` performs server level configuration for ClassDB. It creates the four user roles that are used by ClassDB:
 
 - ClassDB
 - DBManager
@@ -28,8 +28,8 @@ These roles are explained in detail in the Application Overview.
 ### createClassDB.sql
 - Permissions Required: ```CREATEDB```
 
-```createClassDB.sql``` creates a seperate database of use by ClassDB.  All operations related to ClassDB are isolated to this database.  For instance,
-all student schemas  are stored in this database. 
+```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
+all student schemas are stored in this database. 
 
 ### prepareClassDB.sql
 - Permissions Required: ```CREATEROLE```
@@ -38,36 +38,36 @@ all student schemas  are stored in this database.
 four ClassDB roles.
 
 ## Optional Components
-There are two optional components provided with ClassDB.  These components are not required for the core functionality of ClassDB.  Additionally,
+There are two optional components provided with ClassDB. These components are not required for the core functionality of ClassDB. Additionally,
 they may require extended permissions to install and use.
 
 ### metaFunctions.sql
 - Permissions Required: None
 
-```metaFunctions.sql``` provides two helper functions intened to be used by students.  These functions provide an easy way for a student to list all
+```metaFunctions.sql``` provides two helper functions intened to be used by students. These functions provide an easy way for a student to list all
 tables in a schema, and to get information about all columns in a given table.
 
 ### prepareUserLogging.sql
 - Permissions Required: ```superuser```
 
-```prepareUserLogging.sql``` provides a set of facilities to log and monitor user activity against the ClassDB database.  The first facility provided
-is DDL statement logging.  This facility stores data about the last DDL statement performed and the total number of DDL statements performed
-for each Student user in the ```classdb.student``` table.  The second facility is connection logging using the
-external Postgres log file.  A procedure is provided to analyze the log file, and store the last connection time and total number of connections
+```prepareUserLogging.sql``` provides a set of facilities to log and monitor user activity against the ClassDB database. The first facility provided
+is DDL statement logging. This facility stores data about the last DDL statement performed and the total number of DDL statements performed
+for each Student user in the ```classdb.student``` table. The second facility is connection logging using the
+external Postgres log file. A procedure is provided to analyze the log file, and store the last connection time and total number of connections
 for each Student user in ```classdb.student```.
 
 ## Recommended Minimum Installation
-We recommend that all of the required components, and ```metaFunctions.sql``` are installed at a minimum.  ```metaFunctions.sql``` requires
-no privileges beyond the required components, and provides useful functionality to students.  We would only recommend leaving out ```metaFunctions.sql```
+We recommend that all of the required components, and ```metaFunctions.sql``` are installed at a minimum. ```metaFunctions.sql``` requires
+no privileges beyond the required components, and provides useful functionality to students. We would only recommend leaving out ```metaFunctions.sql```
 if you specifically do not want students to have access to those functions.
 
-We also recommend installing ```prepareUserLogging.sql``` if you have sufficient privileges.  It is not a required component only because
+We also recommend installing ```prepareUserLogging.sql``` if you have sufficient privileges. It is not a required component only because
 the monitoring facilities require superuser permissions, which might not always be available.
 
 ## Component Installation
-To install ClassDB, the script for each of the components must be executed.  To do this, connect to your Postgres instance using the credentials
-of an account that has sufficient permissions to install the desired components.  To reiterate, ```CREATEROLE``` and ```CREATEDB``` are required
-to install the required components.  ```superuser``` is required only to install ```prepareUserLogging.sql```.  The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
+To install ClassDB, the script for each of the components must be executed. To do this, connect to your Postgres instance using the credentials
+of an account that has sufficient permissions to install the desired components. To reiterate, ```CREATEROLE``` and ```CREATEDB``` are required
+to install the required components. ```superuser``` is required only to install ```prepareUserLogging.sql```. The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
 
 Once your are connected to your instance, the scripts must be run in the following order ([R] denotes required, [O] denotes optional):
 1. [R] ```prepareClassServer.sql```
@@ -96,7 +96,7 @@ FROM INFORMATION_SCHEMA.SCHEMATA
 WHERE schema_name = 'classdb';
 ```
 
-4. ```metaFunctions.sql```:  While connected to the ClassDB database, you should be able to execute the functions ```public.listTables()``` and
+4. ```metaFunctions.sql```: While connected to the ClassDB database, you should be able to execute the functions ```public.listTables()``` and
 ```public.describe()```.
 
 5. ```prepareUserLogging.sql```: While connected to the ClassDB database, you should be able to execute the function ```classdb.importLog()```.
