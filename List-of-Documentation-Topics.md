@@ -14,8 +14,8 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
-  * Roles [[~|Roles]] @afig **Requesting Review**
-    * Needs and permissions for each role [[~|Users]]
+  * [[Roles ~|Roles]] @afig **Requesting Review**
+    * Needs and permissions for each role
     * Student
     * Instructor
     * DBManager
