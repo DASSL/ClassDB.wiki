@@ -1,4 +1,6 @@
-# Overview
+# ClassDB Roles
+
+## Overview
 
 There are four types of roles involved with ClassDB:
 
@@ -78,3 +80,15 @@ None
 ## Other Notes
 
 Having "all" privileges on an object does not include ownership. This means that merely having all privileges on a schema is not sufficient to drop said schema. Also, it does not include "all" privileges on objects in the schema that were not created by the same user. In most situations, the ClassDB role is the actual owner of these database objects.
+
+
+***
+roles.md - ClassDB Documentation
+
+Andrew Figueroa, Sean Murthy  
+Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
+
+(C) 2017- DASSL. ALL RIGHTS RESERVED.  
+Licensed to others under CC 4.0 BY-SA-NC: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
