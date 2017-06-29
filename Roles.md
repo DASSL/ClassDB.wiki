@@ -1,14 +1,14 @@
 # ClassDB Roles
 
-There are four types of roles involved with ClassDB:
+ClassDB uses and creates four [database roles](https://www.postgresql.org/docs/9.6/static/database-roles.html) in its PostgreSQL (Postgres) instance:
 
-* `ClassDB` - a role that is used for internal ClassDB operations
+* `ClassDB` for internal ClassDB operations
 
-* `Instructor` - used for instructors of classes that use ClassDB
+* `Instructor` for instructors
 
-* `DBManager` - intended for users who are not instructors, but still perform administrative tasks on an instance of ClassDB
+* `DBManager` for users who are not instructors, but still perform administrative tasks
 
-* `Student` - intended for students of classes that use ClassDB
+* `Student` for students
 
 Each user created by ClassDB is assigned their own schema where they can perform Create, Read, Update, and Delete (CRUD) operations on objects within that schema. This schema will usually be referred to as the `$user` schema.
 
