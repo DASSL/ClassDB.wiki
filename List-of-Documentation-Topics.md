@@ -76,11 +76,11 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Changing connection limit and query time out
     * For now: show queries 
       * Does Instructor have enough privilege
-  * Listing user connections
+  * Listing user connections ~@srrollo
     * Include limitations when ClassDB is created as a non-superuser
-  * Killing connections
+  * Killing connections ~@srrollo
     * Add note to consider increasing the \# connections if necessary
-  * Managing log files
+  * Managing log files ~@srrollo
     * Estimated log-size
       * Per connection per user?
     * Monitoring disk space usage of logs?
