@@ -63,11 +63,11 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Changing own password
   * Setting default connection limit and query timeout
     * Presently requires editing prepareClassDB
-  * Listing and describing tables
+  * Listing and describing tables ~@srrollo
     * Compare with using info schema or catalog
     * Compare with \\d in psql
-  * Using information in LastDDL columns
-  * Importing server log and examining connection stats
+  * Using information in LastDDL columns ~@srrollo
+  * Importing server log and examining connection stats ~@srrollo
 
 * Troubleshooting
   * Likely issues and fixes
