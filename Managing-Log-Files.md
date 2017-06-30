@@ -10,6 +10,7 @@ ALTER SYSTEM SET log_filename TO 'postgresql-%m.%d.log';
 SELECT pg_reload_conf();
 ```
 Each statement modifies a Postgres system setting.  Each setting is described below:
+
 | Setting | Description |
 | ------- | ----------- |
 | ```log_connections TO 'on'``` | Causes Postgres to write on line to the log file for each connection established to the DBMS |
