@@ -29,7 +29,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * Student-specific schema
       * How instructors can read contents of any student schema
 
-* [[Setup ~|Setup]] @srrollo
+* [[Setup|Setup]] ~@srrollo
   * Pre-requisites
     * Fully owned instance
     * How to enable remote connections (if usable docs do not exist)
@@ -76,9 +76,9 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Changing connection limit and query time out
     * For now: show queries 
       * Does Instructor have enough privilege
-  * Listing user connections ~@srrollo
+  * [[Listing user connections|Managing User Connections]] ~@srrollo
     * Include limitations when ClassDB is created as a non-superuser
-  * Killing connections ~@srrollo
+  * [[Killing connections|Managing User Connections]] ~@srrollo
     * Add note to consider increasing the \# connections if necessary
   * Managing log files ~@srrollo
     * Estimated log-size
