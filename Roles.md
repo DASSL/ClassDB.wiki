@@ -1,6 +1,6 @@
 # ClassDB Roles
 
-ClassDB uses and creates four [database roles](https://www.postgresql.org/docs/9.6/static/database-roles.html) in its PostgreSQL (Postgres) instance:
+ClassDB creates and uses the following [database roles](https://www.postgresql.org/docs/9.6/static/database-roles.html) in the PostgreSQL (Postgres) instance where it is installed:
 
 * `ClassDB` for internal ClassDB operations
 
