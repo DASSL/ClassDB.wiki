@@ -1,4 +1,4 @@
-# Development notes 
+# Development notes
 
 Add a tilde (~) text to each topic that is in progress, and add a check mark (✓) next to each completed topic. Link the symbol to the page or documentation file that covers the topic. When linking to a wiki page, the following syntax can be used to link to a page within same Wiki:
 
@@ -14,7 +14,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
-  * [[Roles ~|Roles]] @afig 
+  * [[Roles ~|Roles]] @afig
     * Needs and permissions for each role
     * Student
     * Instructor
@@ -74,13 +74,13 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * Kinds of trouble: Server, DB, roles, users, connections, logs
   * Resetting passwords
   * Changing connection limit and query time out
-    * For now: show queries 
+    * For now: show queries
       * Does Instructor have enough privilege
   * [[Listing user connections|Managing User Connections]] ~@srrollo
     * Include limitations when ClassDB is created as a non-superuser
   * [[Killing connections|Managing User Connections]] ~@srrollo
     * Add note to consider increasing the \# connections if necessary
-  * Managing log files ~@srrollo
+  * [[Managing log files|Managing Log Files]] ~@srrollo
     * Estimated log-size
       * Per connection per user?
     * Monitoring disk space usage of logs?
