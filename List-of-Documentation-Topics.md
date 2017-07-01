@@ -23,7 +23,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * \# Connections
     * Query timeout
     * Choosing meaningful values for each
-  * Schemas @afig
+  * Schemas ~ @afig
     * User-specific schemas
       * How each user gets their own schema with ownership of that schema
     * Student-specific schema
