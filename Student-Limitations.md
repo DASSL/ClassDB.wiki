@@ -8,7 +8,7 @@ Whenever a user connects to the database, a new connection is opened on the serv
 
 Typically, each Student will only be interacting with the database in one or two contexts at a time. However, certain clients, such as [pgAdmin](https://www.pgadmin.org/), may open additional background connections for other tasks, such as displaying server information, or managing multiple input windows. Therefore, it is not usually recommended set the limit of number of connections to a values less than 3. The default value is 5 connections, which is a reasonable value in most situations. Refer to [Link]() for information on setting the default connection limit for Students
 
-Sometimes, connections are not automatically closed by a client, and need to be closed manually. Refer to [Link]() for information on killing unused idle connections.
+Sometimes, connections are not automatically closed by a client, and need to be closed manually. Refer to [Managing User Connections](https://github.com/DASSL/ClassDB/wiki/Managing-User-Connections) for information on viewing currently open connections and killing unused idle connections.
 
 ## Query timeout
 
