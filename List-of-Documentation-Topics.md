@@ -19,11 +19,11 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * Student
     * Instructor
     * DBManager
-  * Limitations on student users ~ @afig
+  * [Limitations on student users ~](https://github.com/DASSL/ClassDB/wiki/Student-Limitations) @afig
     * \# Connections
     * Query timeout
     * Choosing meaningful values for each
-  * Schemas
+  * Schemas @afig
     * User-specific schemas
       * How each user gets their own schema with ownership of that schema
     * Student-specific schema
