@@ -52,7 +52,7 @@ Execute the following code, where `dbmsuserName` is the login name for the instr
 SELECT createInstructor(dbmsUsername, instructorName);
 ```
 ### Example: Add a student 
-Execute the following code, where `dbmsuserName` is the login name for the student and `studentName` is the student's given name. An expanded version of function `createStudent` is also available to store more details about students.
+Execute the following code, where `dbmsuserName` is the login name for the student and `studentName` is the student's given name. An expanded version of function `createStudent` is available to store more details about students.
 
 ```
 SELECT createStudent(dbmsUsername, studentName);
