@@ -12,7 +12,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
 
 # Topics
 * Application overview
-  * [[Introduction to ClassDB|Introduction]] ✓
+  * [[Introduction to ClassDB|Introduction-to-ClassDB]] ✓
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
