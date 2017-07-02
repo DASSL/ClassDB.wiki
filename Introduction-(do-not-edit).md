@@ -4,13 +4,19 @@ This document provides a high-level introduction to ClassDB.
 ## Overview
 ClassDB is an open-source database application to help instructors provide students an environment to independently experiment with relational data. With ClassDB, each student gets their own space (think _schema_) with all rights to that space. The instructor is able to read from any student's space, but no student has access to another student's space. Further, the instructor can create additional common spaces with selected rights for students.
 
+ClassDB is designed for use in both introductory courses on data management and upper-level courses in software engineering and other courses where students might program against a database.
+
 ## Goals
 ClassDB is developed with the following goals:
-1. 
-2. 
-3. 
-4. 
+1. Provide a lightweight means for instructors to offer students dedicated spaces to experiment with relational data
+2. Permit instructors to read and evaluate student work
+3. Allow instructors to delegate certain operations to "database managers" 
+4. Enable instructors to customize the application 
+5. Create an example implementation of a simple and useful database application
 
+ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as roles (student, instructor, and db manager), creates a dedicated schema for each user, and uses a combination of role-based and user-based access control to ensure 
+
+(ClassDB is implemented by a team comprised of two undergrad students and a faculty member.)
  
 ## Benefits
 Runs completely inside the DBMS. No additional tools to install to use. Uses only SQL. Open-source
