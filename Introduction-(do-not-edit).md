@@ -34,14 +34,14 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
 ## Quick Guide
-Installing an using ClassDB is quite easy:
-1. Add ClassDB to DB server (OK to use an existing server): run a script
-2. Create a database where students are to work (OK to use an existing database, but with caution)
-3. Add ClassDB to the database: run a script batch
-4. Add instructor (or instructors), students, and optional DB managers: call ClassDB procedures written in SQL
-5. Use the database as you would if ClassDB is not installed
+Installing and using ClassDB is quite easy:
+1. Add ClassDB to (an existing) DB server: run an SQL script
+2. Create a database where students are to work
+3. Add ClassDB to the database: run an SQL script batch
+4. Add instructor(s), students, and optionally DB managers: call ClassDB procedures written in SQL
+5. Use the database as if ClassDB is not installed
 
-Common administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
+Administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
 
 ClassDB may be added to any number of DBMS instances, and to any number of databases in a DBMS instance.
 
@@ -49,13 +49,13 @@ ClassDB may be added to any number of DBMS instances, and to any number of datab
 Execute the following code, where `dbmsuserName` is the login name for the instructor and `instructorName` is the instructor's given name.
 
 ```
-SELECT addInstructor(dbmsUsername, instructorName);
+SELECT createInstructor(dbmsUsername, instructorName);
 ```
 ### Example: Add a student 
-Execute the following code, where `dbmsuserName` is the login name for the student and `studentName` is the student's given name.
+Execute the following code, where `dbmsuserName` is the login name for the student and `studentName` is the student's given name. An expanded version of function `createStudent` is also available to store more details about students.
 
 ```
-SELECT addStudent(dbmsUsername, studentName);
+SELECT createStudent(dbmsUsername, studentName);
 ```
 ### Example: Reset password 
 Execute the following code, where `dbmsuserName` is the login name of the user whose password is to be reset.
