@@ -4,21 +4,23 @@ This document provides a high-level introduction to ClassDB.
 ## Overview
 ClassDB is an open-source database application to help instructors provide students an environment to independently experiment with relational data. With ClassDB, each student gets their own space (think _schema_) with all rights to that space. The instructor is able to read from any student's space, but no student has access to another student's space. Further, the instructor can create additional common spaces with selected rights for students.
 
-ClassDB is designed for use in both introductory courses on data management and upper-level courses in software engineering and other courses where students might program against a database.
+Instructors can use ClassDB to accept class assignments and term projects in both introductory courses on data management and upper-level courses in courses where students program against a database.
+
+ClassDB is developed at the Data Science & Systems Lab (DASSL, read _dazzle_) at the Western Connecticut State University (WCSU).
 
 ## Goals
 ClassDB is developed with the following goals:
 1. Let instructors easily offer students dedicated spaces to experiment with relational data
 2. Permit instructors to read and evaluate student work
 3. Allow instructors to delegate certain operations to "database managers"
-4. Enable instructors to customize the application 
-5. Create an example implementation of a simple, useful, and lightweight database application
+4. Enable instructors to customize the application
+5. Provide an example implementation of a simple database application
+6. Demonstrate the use of modern software-engineering tools and processes
 
-ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is made open source, and is reasonably documented both inside and outside the source code.
+ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is distributed "open source" and is well-documented both inside and outside the source code. In particular, ClassDB can be a subject of study for students in intermediate and advanced courses on data management and software engineering. (ClassDB is largely implemented by two undergraduate students.)
 
-Specifically related to Goal 5 (To assure overall product quality, and to illustrate the effective use of modern software-engineering tools, ClassDB
+To meet Goal 6, ClassDB is implemented using tools such as [GitHub](https://github.com/DASSL/ClassDB) for collaboration, version control, and issue management. All documentation is written in markdown format and all code units have tests.
 
-(ClassDB is implemented by a team comprised of two undergrad students and a faculty member.)
  
 ## Benefits
 Runs completely inside the DBMS. No additional tools to install to use. Uses only SQL. Open-source
