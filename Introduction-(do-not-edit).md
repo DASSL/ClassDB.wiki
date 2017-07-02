@@ -25,9 +25,10 @@ Overall, in addition to providing a tool for use in education settings, ClassDB 
 Other than the obvious benefit of using a tool to easily create sandboxes for students, the architecture and implementation of ClassDB offers several operational benefits:
 
 1. Installation does not require any special tool or process: just run a few SQL scripts 
-2. Integrates with and runs completely inside an existing instance of a DBMS: requires no new tool
-3. Causes little to no interference to DBMS usage or operations
-4. Uses only SQL (mostly ISO SQL) for all ClassDB operations
+2. Runs completely inside an existing instance of a DBMS
+3. Requires no new tool to interact with the DBMS during or after installation
+4. Causes little to no interference to DBMS usage or operations
+5. Uses only SQL (mostly ISO SQL) for all ClassDB operations
 
 ## Requirements
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
@@ -42,12 +43,20 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 5. Use the database as you would if ClassDB is not installed
 6. Manage passwords, connections, logs, and other items as necessary: call ClassDB procedures written in SQL
 
-For example, in Step 4, to add an instructor, simply execute the following code, where `dbmsuserName` is the login name for the instructor and `instructorName` is the instructor's given name.
+### Example: Add an instructor 
+Execute the following code, where `dbmsuserName` is the login name for the instructor and `instructorName` is the instructor's given name.
 
 ```
 SELECT addInstructor(dbmsUsername, instructorName);
 ```
-Likewise, in Step 6, to reset a user's password, simply execute the following code, where `dbmsuserName` is the login name of the user whose password is to be reset.
+### Example: Add a student 
+Execute the following code, where `dbmsuserName` is the login name for the student and `studentName` is the student's given name.
+
+```
+SELECT addStudent(dbmsUsername, studentName);
+```
+### Example: Reset password 
+Execute the following code, where `dbmsuserName` is the login name of the user whose password is to be reset.
 
 ```
 SELECT resetUserPassword(dbmsUsername);
