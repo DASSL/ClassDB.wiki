@@ -10,7 +10,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
 
 # Topics
 * Application overview
-  * ClassDB ~ @smurthys
+  * Introduction to ClassDB ~ @smurthys
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
@@ -45,6 +45,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Scripts to run and their order
     * Include createClassDB
   * Verifying installation
+  * Removing ClassDB
 
 * Scripts
   * For each script:
@@ -89,6 +90,8 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Release notes
   * File list
   * Packaged releases
+  * Team: Mention DASSL and names of people involved
+  * Acknowledgment: Policies of GitHub, ZenHub, and other orgs that let us use software for free
 
 # Credit
 This list of topics was the result of a compilation of separate lists by three contributors to the project (Andrew Figueroa [@afig](https://github.com/afig), Steven Rollo [@srrollo](https://github.com/srrollo), and Sean Murthy [@smurthys](https://github.com/smurthys)), with the final list compilation performed by Sean Murthy.
