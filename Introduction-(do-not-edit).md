@@ -14,22 +14,44 @@ ClassDB is developed with the following goals:
 2. Permit instructors to read and evaluate student work
 3. Allow instructors to delegate certain operations to "database managers"
 4. Enable instructors to customize the application
-5. Provide an example implementation of a simple database application
-6. Demonstrate the use of modern software-engineering tools and processes
+5. Provide an example implementation of a simple yet useful database application
+6. Use (and demonstrate the use of) modern software-engineering tools and processes
 
-ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is distributed "open source" and is well-documented both inside and outside the source code. In particular, ClassDB can be a subject of study for students in intermediate and advanced courses on data management and software engineering. (ClassDB is largely implemented by two undergraduate students.)
+ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is distributed "open source" and is well-documented both inside and outside the source code. To meet Goal 6, ClassDB is implemented using modern tools for collaboration, version control, and issue management. All documentation is written in markdown format and all code units have tests.
 
-To meet Goal 6, ClassDB is implemented using tools such as [GitHub](https://github.com/DASSL/ClassDB) for collaboration, version control, and issue management. All documentation is written in markdown format and all code units have tests.
-
+Overall, in addition to providing a tool for use in education settings, ClassDB is also designed to be a study for students in intermediate and advanced courses on data management and software engineering. (ClassDB is largely implemented by two undergraduate students.)
  
 ## Benefits
-Runs completely inside the DBMS. No additional tools to install to use. Uses only SQL. Open-source
+Other than the obvious benefit of using a tool to easily create sandboxes for students, the architecture and implementation of ClassDB offers several operational benefits:
+
+1. Installation does not require any special tool or process: just run a few SQL scripts 
+2. Integrates with and runs completely inside an existing instance of a DBMS: requires no new tool
+3. Causes little to no interference to DBMS usage or operations
+4. Uses only SQL (mostly ISO SQL) for all ClassDB operations
 
 ## Requirements
-ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances created using the [BigSQL Postgres 9.6.3 distribution](https://www.bigsql.org/) on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the Postgres instance is "fully owned". See the documentation on [[setup|Setup]] for details.
+ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
+## Quick Guide
+Other than the obvious benefit of using a tool to easily create sandboxes for students, the architecture and implementation of ClassDB offers several operational benefits:
 
+1. Add ClassDB to DB server (OK to use an existing server): run a script
+2. Create a database where students are to work (OK to use an existing database, but with caution)
+3. Add ClassDB to the database: run a script batch
+4. Add instructor (or instructors), students, and optional DB managers: call ClassDB procedures written in SQL
+5. Use the database as you would if ClassDB is not installed
+6. Manage passwords, connections, logs, and other items as necessary: call ClassDB procedures written in SQL
 
+For example, in Step 4, to add an instructor, simply execute the following code, where `dbmsuserName` is the login name for the instructor and `instructorName` is the instructor's given name.
+
+```
+SELECT addInstructor(dbmsUsername, instructorName);
+```
+Likewise, in Step 6, to reset a user's password, simply execute the following code, where `dbmsuserName` is the login name of the user whose password is to be reset.
+
+```
+SELECT resetUserPassword(dbmsUsername);
+```
 ---
 introduction.md - ClassDB Documentation
 
