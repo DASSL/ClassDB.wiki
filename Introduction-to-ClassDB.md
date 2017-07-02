@@ -38,7 +38,7 @@ Installing and using ClassDB is quite easy:
 1. Add ClassDB to (an existing) DB server: run an SQL script
 2. Create a database where students are to work
 3. Add ClassDB to the database: run an SQL script batch
-4. Add instructor(s), students, and optionally DB managers: call ClassDB procedures written in SQL
+4. Add instructor(s) and students: call ClassDB procedures written in SQL
 5. Use the database as if ClassDB is not installed
 
 Administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
