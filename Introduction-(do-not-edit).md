@@ -8,11 +8,11 @@ ClassDB is designed for use in both introductory courses on data management and 
 
 ## Goals
 ClassDB is developed with the following goals:
-1. Provide a lightweight means for instructors to offer students dedicated spaces to experiment with relational data
+1. Provide a means for instructors to offer students dedicated spaces to experiment with relational data
 2. Permit instructors to read and evaluate student work
 3. Allow instructors to delegate certain operations to "database managers" 
 4. Enable instructors to customize the application 
-5. Create an example implementation of a simple and useful database application
+5. Create an example implementation of a simple, useful, and lightweight database application
 
 ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as roles (student, instructor, and db manager), creates a dedicated schema for each user, and uses a combination of role-based and user-based access control to ensure 
 
