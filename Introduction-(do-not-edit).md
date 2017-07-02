@@ -28,20 +28,22 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 2. Runs completely inside an existing instance of a DBMS
 3. Requires no new tool to interact with the DBMS during or after installation
 4. Causes little to no interference to DBMS usage or operations
-5. Uses only SQL (mostly ISO SQL) for all ClassDB operations
+5. Uses only SQL for all ClassDB operations
 
 ## Requirements
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
 ## Quick Guide
-Other than the obvious benefit of using a tool to easily create sandboxes for students, the architecture and implementation of ClassDB offers several operational benefits:
-
+Installing an using ClassDB is quite easy:
 1. Add ClassDB to DB server (OK to use an existing server): run a script
 2. Create a database where students are to work (OK to use an existing database, but with caution)
 3. Add ClassDB to the database: run a script batch
 4. Add instructor (or instructors), students, and optional DB managers: call ClassDB procedures written in SQL
 5. Use the database as you would if ClassDB is not installed
-6. Manage passwords, connections, logs, and other items as necessary: call ClassDB procedures written in SQL
+
+Common administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
+
+ClassDB may be added to any number of DBMS instances, and to any number of databases in a DBMS instance.
 
 ### Example: Add an instructor 
 Execute the following code, where `dbmsuserName` is the login name for the instructor and `instructorName` is the instructor's given name.
