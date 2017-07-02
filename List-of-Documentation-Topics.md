@@ -6,7 +6,7 @@ Add a tilde (~) text to each topic that is in progress, and add a check mark (�
 
 Appears as: [[Topics|List of Documentation Topics]]
 
-A check mark (✓) against a topic only means it is completed enough for others to read and improve it. Any user is permitted to edit a "completed topic" as long as the edit is reflected in the Wiki system. It is recommended that users edit these topics directly online because it is important that these topics be available for edits to all without having to resolve complex merge conflicts.
+A check mark (✓) against a topic only means it is completed enough for others to read and improve it. Any user is permitted to edit a "completed topic" as long as the edit is reflected in the Wiki system. It is recommended that users edit these topics directly online because it is important these topics be available for editing to all without having to wait for others or having to resolve complex merge conflicts.
 
 Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages will certainly still vary from what is initially listed here.
 
