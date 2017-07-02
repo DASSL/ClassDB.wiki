@@ -60,7 +60,7 @@ SELECT createInstructor(dbmsUsername, instructorName);
 ```
 SELECT createStudent(dbmsUsername, studentName);
 ```
-#### Reset password 
+#### Reset a password 
 ```
 SELECT resetUserPassword(dbmsUsername);
 ```
