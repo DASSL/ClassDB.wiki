@@ -6,11 +6,13 @@ Add a tilde (~) text to each topic that is in progress, and add a check mark (�
 
 Appears as: [[Topics|List of Documentation Topics]]
 
+A check mark (✓) against a topic only means it is finished enough for others to read it. Any user is permitted to edit it as long as the edit is made online in the Wiki system.
+
 Generally, only first and second level bullets warrant their own pages. Most third level bullets will likely work best as sections within a page (with appropriate headings), though some just give guidance to the writer. Finally, this list is not necessarily prescriptive, so the final pages will certainly still vary from what is initially listed here.
 
 # Topics
 * Application overview
-  * Introduction to ClassDB ~ @smurthys
+  * [[Introduction to ClassDB|Introduction]] ✓
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
