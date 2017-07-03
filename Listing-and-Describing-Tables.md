@@ -64,6 +64,7 @@ lists all the columns in some table, in some schema.
 ### ```psql \d``` Command
 The psql ```\d``` command describes one table. This command provides much more information than the previous two queries, although it is limited to use in the psql client.
 
+---
 Listing-and-Describing-Tables.md - ClassDB Documentation
 
 Steven Rollo  
