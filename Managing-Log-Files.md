@@ -46,3 +46,14 @@ FROM classdb.student;
 This will show the latest connection timestamp imported from the logs. This date in this timestamp also corresponds to the last log file that was imported. Log files matching dates earlier than the one returned may be safely deleted.
 
 Another method to reduce log size is to reduce the amount of information stored. For example, setting ```log_error_verbosity``` to ```TERSE``` will disable the logging of full statements on errors. This can greatly reduce the amount of data logged. For more information about logging configuration, see the [Postgres error reporting and logging documentation.](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html)
+
+Managing-Log-Files.md - ClassDB Documentation
+
+Steven Rollo
+Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
+
+(C) 2017- DASSL. ALL RIGHTS RESERVED.  
+Licensed to others under CC 4.0 BY-SA-NC:  
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.

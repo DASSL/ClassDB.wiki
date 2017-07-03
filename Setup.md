@@ -10,9 +10,9 @@ Additionally, the Postgres instance must be configured to accept connections fro
 
 ## Required Components
 There are three ClassDB components that are required for ClassDB to function. These components provide the core functionality of ClassDB, including
-configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a 
+configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a
 database user account with ```CREATEROLE``` and ```CREATEDB``` permissions.
- 
+
 ### prepareClassServer.sql
 - Permissions Required: ```CREATEROLE```
 
@@ -29,7 +29,7 @@ These roles are explained in detail in the Application Overview.
 - Permissions Required: ```CREATEDB```
 
 ```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
-all student schemas are stored in this database. 
+all student schemas are stored in this database.
 
 ### prepareClassDB.sql
 - Permissions Required: ```CREATEROLE```
@@ -91,7 +91,7 @@ WHERE rolname = 'student'
 
 3. ```prepareClassDB.sql```: Once connected to the ClassDB database, executing the following query should return one row, showing a schema named 'classdb'.
 ```sql
-SELECT * 
+SELECT *
 FROM INFORMATION_SCHEMA.SCHEMATA
 WHERE schema_name = 'classdb';
 ```
@@ -102,15 +102,15 @@ WHERE schema_name = 'classdb';
 5. ```prepareUserLogging.sql```: While connected to the ClassDB database, you should be able to execute the function ```classdb.importLog()```.
 Additionally, the following query should return two rows.
 ```sql
-SELECT * 
+SELECT *
 FROM pg_event_trigger
 WHERE evtname = 'updatestudentactivitytriggerdrop'
    OR evtname = 'updatestudentactivitytriggerddl';
 ```
 ---
-setup.md - ClassDB Documentation
+Setup.md - ClassDB Documentation
 
-Steven Rollo, Sean Murthy  
+Steven Rollo
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
