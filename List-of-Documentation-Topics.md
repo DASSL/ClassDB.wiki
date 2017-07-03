@@ -66,7 +66,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Changing own password
   * Setting default connection limit and query timeout
     * Presently requires editing prepareClassDB
-  * Listing and describing tables ~ @srrollo
+  * [[Listing and describing tables| Listing and Describing Tables]] ✓ @srrollo
     * Compare with using info schema or catalog
     * Compare with \\d in psql
   * Using information in LastDDL columns ~ @srrollo
