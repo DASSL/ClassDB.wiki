@@ -16,12 +16,12 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
-  * [[Roles ~|Roles]] @afig
+  * [[Roles ✓|Roles]]
     * Needs and permissions for each role
     * Student
     * Instructor
     * DBManager
-  * [Limitations on student users ~](https://github.com/DASSL/ClassDB/wiki/Student-Limitations) @afig
+  * [Limitations on student users ✓](https://github.com/DASSL/ClassDB/wiki/Student-Limitations)
     * \# Connections
     * Query timeout
     * Choosing meaningful values for each
