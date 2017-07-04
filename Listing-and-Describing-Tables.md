@@ -10,9 +10,9 @@ SELECT * FROM public.listTables();
 ```
 will display a list of all tables in the user's current schema. Optionally, a schema name may be provided to the function, for example:
 ```sql
-SELECT * FROM public.listTables('classdb');
+SELECT * FROM public.listTables('public');
 ```
-This will list all tables in the schema ```classdb``` instead of the current schema. Internally, this function executes a query against the ```INFORMATION_SCHEMA```.
+This will list all tables in the schema ```public``` instead of the current schema. Internally, this function executes a query against the ```INFORMATION_SCHEMA```.
 
 ### ```INFORMATION_SCHEMA.TABLES```
 Querying the ```INFORMATION_SCHEMA.TABLES``` view can also provide a list of all tables in a schema. The following query is used by the ```public.listTables()``` function:
@@ -47,9 +47,9 @@ SELECT * FROM public.Describe('mytable');
 ```
 describes the table ```mytable``` in the current schema, while:
 ```sql
-SELECT * FROM public.Describe('student', 'classdb');
+SELECT * FROM public.Describe('dog', 'public');
 ```
-describes the table ```classdb.student```.
+describes the table ```public.dog```.
 
 ### INFORMATION_SCHEMA.COLUMNS
 The ```INFORMATION_SCHEMA.COLUMNS``` view maintains a list of all columns in the DBMS. The query:
