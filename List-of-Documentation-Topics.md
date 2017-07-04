@@ -69,8 +69,8 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * [[Listing and describing tables| Listing and Describing Tables]] ✓ @srrollo
     * Compare with using info schema or catalog
     * Compare with \\d in psql
-  * Using information in LastDDL columns ~ @srrollo
-  * Importing server log and examining connection stats ~ @srrollo
+  * [[Using information in LastDDL columns|User Logging]] ✓ @srrollo
+  * [[Importing server log and examining connection stats|User Logging]] ✓ @srrollo
 
 * Troubleshooting
   * Likely issues and fixes
