@@ -47,6 +47,7 @@ This will show the latest connection timestamp imported from the logs. This date
 
 Another method to reduce log size is to reduce the amount of information stored. For example, setting ```log_error_verbosity``` to ```TERSE``` will disable the logging of full statements on errors. This can greatly reduce the amount of data logged. For more information about logging configuration, see the [Postgres error reporting and logging documentation.](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html)
 
+---
 Managing-Log-Files.md - ClassDB Documentation
 
 Steven Rollo
