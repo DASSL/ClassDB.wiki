@@ -16,16 +16,16 @@ Generally, only first and second level bullets warrant their own pages. Most thi
     * What is it? Why use it?
     * Supported DBMSs, OSs
     * Quick guide for advanced users
-  * [[Roles ✓|Roles]]
+  * [[Roles]] ✓
     * Needs and permissions for each role
     * Student
     * Instructor
     * DBManager
-  * [Limitations on student users ✓](https://github.com/DASSL/ClassDB/wiki/Student-Limitations)
+  * [[Limitations on student users|Student Limitations]] ✓
     * \# Connections
     * Query timeout
     * Choosing meaningful values for each
-  * Schemas ~ @afig
+  * [[Schemas]] ✓
     * User-specific schemas
       * How each user gets their own schema with ownership of that schema
     * Student-specific schema
@@ -59,9 +59,9 @@ Generally, only first and second level bullets warrant their own pages. Most thi
 * Common tasks
   * Note: For each task, say what privilege or role is required
     * In general, an Instructor or DBManager should be able to perform every task
-  * Adding/dropping instructor(s)
-  * Adding/dropping students
-  * Adding/dropping dbmanagers
+  * Adding/dropping instructor(s) ~ @afig
+  * Adding/dropping students ~ @afig
+  * Adding/dropping dbmanagers ~ @afig
     * Add a note that dbmanagers are not required
   * Changing own password
   * Setting default connection limit and query timeout
