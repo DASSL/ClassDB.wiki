@@ -43,7 +43,7 @@ Installing and using ClassDB is quite easy:
 
 Administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
 
-ClassDB may be added to any number of DBMS instances, and to any number of databases in a DBMS instance.
+ClassDB may be added to any number of server (DBMS) instances, and to any number of databases in a server instance.
 
 ### Examples 
 The following examples show code to execute for some common ClassDB operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (for example, psql and pgAdmin).
