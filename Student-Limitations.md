@@ -18,7 +18,7 @@ By default, the query timeout for students is set to 2 seconds. The majority of 
 
 ***
 
-Andrew Figueroa 
+Andrew Figueroa  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
