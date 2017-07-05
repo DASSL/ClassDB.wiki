@@ -6,7 +6,7 @@ After [setting up](https://github.com/DASSL/ClassDB/wiki/Setup "ClassDB Wiki - S
 
 Users can be added by using one of three ClassDB functions. These functions are located in the `classdb` schema and can be executed by either an Instructor or DBManager.
 
-Each of the three functions creates a user on the server that runs the instance of ClassDB, creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas) for them and assigns appropriate privileges on that schema, and grants them the corresponding role for that type of user, registering them if appropriate.
+Each of the three functions creates a user on the server that runs the instance of ClassDB, creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for them and assigns appropriate privileges on that schema, and grants them the corresponding role for that type of user, registering them if appropriate.
 
 User names must be unique among all users on the server, even ones that have not been created by ClassDB. These user names are case-sensitive, however, it may be a better choice to keep them all lowercase, in order to improve ease of use and compatibility with non-ClassDB facilities. See [PostgreSQL.org - Identifiers and Key Words](https://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for more information on this behavior and PostgreSQL identifiers.
 
