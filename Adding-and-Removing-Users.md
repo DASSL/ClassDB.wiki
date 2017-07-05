@@ -24,7 +24,7 @@ To create an instructor named "Jessica Caldwell" with a username of "caldwellj" 
 SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell');
 ```
 
-To create the above user, but with an initial password of "LV8jzugmfFBF"'", then the following would be executed:
+To create the above user, but with an initial password of "LV8jzugmfFBF", then the following would be executed:
 
 ```
 SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell', 'LV8jzugmfFBF');
