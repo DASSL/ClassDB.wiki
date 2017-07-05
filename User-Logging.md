@@ -22,7 +22,7 @@ There are two columns in the student table for connection logging, summarized in
 | connectionCount | INT | The total number of connections made to the DBMS. Note that since many clients establish multiple connections per session, this number is usually higher than the actual number of times a studnet has used the DBMS |
 
 ## Importing the Connection Logs
-Any Instructor or DBManager has permissions to import the connection logs. To import the connection logs and update the student table, simple execute:
+Any Instructor or DBManager has permissions to import the connection logs. To import the connection logs and update the student table, simply execute:
 ```sql
 SELECT classdb.importLog();
 ```
