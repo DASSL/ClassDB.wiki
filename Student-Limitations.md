@@ -17,9 +17,8 @@ Another action performed by Students that can unnecessarily consume server resou
 By default, the query timeout for students is set to 2 seconds. The majority of queries that Students are likely to perform will take significantly shorter amount of time than 2 seconds. However, certain workloads may lead to this value being too low. Refer to [Link]() for information on setting the query timeout for Students
 
 ***
-studentLimitations.md - ClassDB Documentation
 
-Andrew Figueroa, Sean Murthy  
+Andrew Figueroa 
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
