@@ -11,28 +11,33 @@ Additionally, the Postgres instance must be configured to accept connections fro
 ## Required Components
 There are three ClassDB components that are required for ClassDB to function. These components provide the core functionality of ClassDB, including
 configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a
-database user account with ```CREATEROLE``` and ```CREATEDB``` permissions.
+superuser account.
 
 ### prepareClassServer.sql
-- Permissions Required: ```CREATEROLE```
+- Permissions Required: ```superuser```
 
 ```prepareClassServer.sql``` performs server level configuration for ClassDB. It creates the four user roles that are used by ClassDB:
 
-- ClassDB
-- DBManager
 - Instructor
+- DBManager
 - Student
+- ClassDB
 
 These roles are explained in detail in the Application Overview.
 
-### createClassDB.sql
-- Permissions Required: ```CREATEDB```
+### createClassDB.sql !!!REMOVE ME IF WE DECIDE TO OMIT THIS FILE FROM M1!!!
+- Permissions Required: ```superuser```
 
 ```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
 all student schemas are stored in this database.
 
+### addHelperFunctions.sql
+- Permissions Required: ```superuser```
+
+```addHelperFunctions.sql``` creates several helper functions that are used internally by ClassDB.
+
 ### prepareClassDB.sql
-- Permissions Required: ```CREATEROLE```
+- Permissions Required: ```superuser```
 
 ```prepareClassDB.sql``` creates all procedures used to manage ClassDB users, and sets up appropriate access controls for each of the
 four ClassDB roles.
@@ -56,6 +61,19 @@ for each Student user in the ```classdb.student``` table. The second facility is
 external Postgres log file. A procedure is provided to analyze the log file, and store the last connection time and total number of connections
 for each Student user in ```classdb.student```.
 
+## Example Schema
+ClassDB also includes an example schema called ```Shelter```. This schema contains a system for managing adoptions at a fictional animal shelter. It is intended as an example students can refer to. The schema is read-only for student, while Instructors and DBManagers have read and write access. This example schema is not required, and is only intended as a teaching aid.
+
+### createShelter.sql
+- Permissions Required: ```superuser```
+
+This script creates the ```Shelter``` schema. It first creates a separate schema called ```shelter```, then creates the schema tables and fills them with sample data. It also sets the appropriate permissions for the schema and tables.
+
+### dropShelter.sql
+- Permissions Required: ```superuser```
+
+This script removes the ```shelter``` schema and all objects contained within.
+
 ## Recommended Minimum Installation
 We recommend that all of the required components, and ```metaFunctions.sql``` are installed at a minimum. ```metaFunctions.sql``` requires
 no privileges beyond the required components, and provides useful functionality to students. We would only recommend leaving out ```metaFunctions.sql```
@@ -66,15 +84,17 @@ the monitoring facilities require superuser permissions, which might not always 
 
 ## Component Installation
 To install ClassDB, the script for each of the components must be executed. To do this, connect to your Postgres instance using the credentials
-of an account that has sufficient permissions to install the desired components. To reiterate, ```CREATEROLE``` and ```CREATEDB``` are required
-to install the required components. ```superuser``` is required only to install ```prepareUserLogging.sql```. The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
+of an account that has sufficient permissions to install the desired components. To reiterate, ```superuser```  permissions are required
+to install ClassDB. The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
 
 Once your are connected to your instance, the scripts must be run in the following order ([R] denotes required, [O] denotes optional):
 1. [R] ```prepareClassServer.sql```
-2. [R] ```createClassDB.sql```
-3. [R] ```prepareClassDB.sql```
-4. [O] ```metaFunctions.sql```
-5. [O] ```prepareUserLogging.sql```
+2. [R] ```addHelperFunctions.sql```
+3. [R] ```createClassDB.sql```
+4. [R] ```prepareClassDB.sql```
+5. [O] ```metaFunctions.sql```
+6. [O] ```prepareUserLogging.sql```
+7. [O] ```createShelter.sql```
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
