@@ -59,10 +59,10 @@ Generally, only first and second level bullets warrant their own pages. Most thi
 * Common tasks
   * Note: For each task, say what privilege or role is required
     * In general, an Instructor or DBManager should be able to perform every task
-  * Adding/dropping instructor(s) ~ @afig
-  * Adding/dropping students ~ @afig
-  * Adding/dropping dbmanagers ~ @afig
-    * Add a note that dbmanagers are not required
+  * [[Adding/dropping instructor(s)|Adding and Removing Users]] ✓
+  * [[Adding/dropping students|Adding and Removing Users]] ✓
+  * [[Adding/dropping dbmanagers|Adding and Removing Users]] ✓
+    * Add a note that dbmanagers are not required - (mentioned [[elsewhere|Roles]])
   * Changing own password
   * Setting default connection limit and query timeout
     * Presently requires editing prepareClassDB
