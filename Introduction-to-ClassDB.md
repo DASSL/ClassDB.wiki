@@ -6,10 +6,10 @@ ClassDB is an open-source database application to help instructors provide stude
 
 Instructors can use ClassDB to accept class assignments and term projects in both introductory courses on data management and upper-level courses where students program against a database.
 
-ClassDB is developed at the Data Science & Systems Lab (DASSL, read _dazzle_) at the Western Connecticut State University (WCSU).
+ClassDB is developed at the Data Science & Systems Lab (DASSL, read _dazzle_) at the Western Connecticut State University (WCSU). It is distributed under [Creative Commons License CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Goals
-ClassDB is developed with the following goals:
+Cla sDB is developed with the following goals:
 1. Let instructors easily offer students dedicated spaces to experiment with relational data
 2. Permit instructors to read and evaluate student work
 3. Allow instructors to delegate certain operations to "database managers"
