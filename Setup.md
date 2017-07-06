@@ -62,12 +62,17 @@ external Postgres log file. A procedure is provided to analyze the log file, and
 for each Student user in ```classdb.student```.
 
 ## Example Schema
-ClassDB also includes an example schema called ```Shelter```. This schema contains a system for managing adoptions at a fictional animal shelter. It is intended as an example students can refer to. The schema is read-only for student, while Instructors and DBManagers have read and write access. This example schema is not required, and is only intended as a teaching aid.
+ClassDB also includes an example schema called ```Shelter```. This schema contains a system for managing adoptions at a fictional animal shelter. It is intended as an example students can refer to. The schema is read-only for Students, while Instructors and DBManagers have read and write access. This example schema is not required, and is only intended as a teaching aid.
 
-### createShelter.sql
+### createShelterSchema.sql
 - Permissions Required: ```superuser```
 
-This script creates the ```Shelter``` schema. It first creates a separate schema called ```shelter```, then creates the schema tables and fills them with sample data. It also sets the appropriate permissions for the schema and tables.
+This script creates the ```Shelter``` schema. It first creates a separate schema called ```shelter```, then creates the schema tables. It also sets the appropriate permissions for the schema and tables.
+
+### populateShelterSchema.sql
+- Permissions Required: Write access to the shelter schema
+
+This script populates the shelter schema with sample data. Any user with write access to the shelter schema can execute this script. By default, that includes all Instructors and DBManagers.
 
 ### dropShelter.sql
 - Permissions Required: ```superuser```
@@ -95,6 +100,7 @@ Once your are connected to your instance, the scripts must be run in the followi
 5. [O] ```metaFunctions.sql```
 6. [O] ```prepareUserLogging.sql```
 7. [O] ```createShelter.sql```
+8. [O] ```populateShelter.sql```
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
