@@ -1,39 +1,41 @@
 # Adding Users
 
-Users can be added by using one of three ClassDB functions. These functions are located in the `classdb` schema and can be executed by either an Instructor or DBManager.
+ClassDB provides three functions to add users: one for each user role ClassDB defines. The functions are located in the `classdb` schema and can be executed by either an Instructor or DBManager.
 
-Each of the three functions creates a user on the server that runs the instance of ClassDB, creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for them and assigns appropriate privileges on that schema, and grants them the corresponding role for that type of user, registering them if appropriate.
+Each user-creation function creates a user on the server in which ClassDB is installed and makes them a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, appropriately registers them in a table ClassDB maintains.
 
-User names must be unique among all users on the server, even ones that have not been created by ClassDB. These user names are case-sensitive, however, it may be a better choice to keep them all lowercase, in order to improve ease of use and compatibility with non-ClassDB facilities. See [PostgreSQL.org - Identifiers and Key Words](https://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for more information on this behavior and PostgreSQL identifiers.
+In all cases, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are **not case sensitive**, but a user name may be enclosed in double quotes to make it case sensitive. See [Postgres documentation](https://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers.
+
+In all cases, an initial password may be optionally supplied. If the initial password is not supplied, it is set to the same value as the user name. Whether an initial password is provided or a default initial password is used, every user should [[change their password|Change Password]] soon after first log in.
 
 ## Instructors
 
-An Instructor can be created by calling the `createInstructor` function. This function takes three parameters, which are all case-sensitive:
+Function `createInstructor` creates an Instructor. This function takes three parameters:
 
-- `instructorUserName` - **Required** - The username that the user will use to connect to the ClassDB instance
-- `instructorName` - **Required** - The name of the user. This name will be stored for later reference
-- `initialPwd` - **Optional** - The initial password for the user. If one is not provided, then the initial password defaults to the user name.
+- `instructorUserName` - **Required** - The username the instructor will use to connect to the server instance
+- `instructorName` - **Required** - The instructor's given name. This name is stored for later reference
+- `initialPwd` - **Optional** - The initial password for the user
 
-To create an instructor named "Jessica Caldwell" with a username of "caldwellj" and with a default initial password (their username), the following query should be executed:
+### Examples
+Execute the following query to create an instructor with username "caldwellj", given name "Jessica Caldwell", and the default initial password (their username):
 
 ```
 SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell');
 ```
 
-To create the above user, but with an initial password of "LV8jzugmfFBF", then the following would be executed:
+Execute the following query to create the same user as above, but with an initial password of "LV8jzugmfFBF":
 
 ```
 SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell', 'LV8jzugmfFBF');
 ```
 
 ## Students
+Function `createStudent` creates a Student. This function takes four parameters:
 
-A Student can be created by calling the `createStudent` function. This function takes four parameters, which are all case-sensitive:
-
-- `studentUserName` - **Required** - The username that the user will use to connect to the ClassDB instance
-- `studentName` - **Required** - The name of the user. This name will be stored for later reference
-- `schoolID` - **Optional** - The school issued ID that has been assigned to the Student. If provided, it will be stored for later reference
-- `initialPwd` - **Optional** - The initial password for the user. If one is not provided, then the initial password defaults to the user name
+- `studentUserName` - **Required** - The username the student will use to connect to the server instance
+- `studentName` - **Required** - The student's given name. This name is stored for later reference
+- `schoolID` - **Optional** - The school issued ID assigned to the Student. If provided, it is stored for later reference
+- `initialPwd` - **Optional** - The initial password for the user
 
 To create a Student named "Emmett Bell" with a username of bell001, without a school ID, and with a default initial password, the following query would be executed:
 
