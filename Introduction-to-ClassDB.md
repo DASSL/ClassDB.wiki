@@ -31,7 +31,7 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 5. Uses only SQL for all ClassDB operations
 
 ## Requirements
-ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested in Postgres instances on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
+ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested with [Postgres 9.6.3](https://www.postgresql.org/docs/9.6/static/index.html) on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
 ## Quick Guide
 Installing and using ClassDB is quite easy:
