@@ -89,7 +89,7 @@ SELECT classdb.createDBManager('martine', 'Emilio Martin', 'Cid8&88#M8Y8');
 ```
 
 ***
-Andrew Figueroa  
+Andrew Figueroa, Sean Murthy
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
