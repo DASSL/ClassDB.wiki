@@ -17,7 +17,7 @@ Cla sDB is developed with the following goals:
 5. Provide an example implementation of a simple yet useful database application
 6. Use (and demonstrate the use of) modern software-engineering tools and processes
 
-ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is distributed "open source" and is well-documented both inside and outside the source code. To meet Goal 6, ClassDB is implemented using modern tools for collaboration, version control, and issue management. All documentation is written in markdown format and all code units have tests.
+ClassDB uses roles, schemas, and access control to achieve Goals 1, 2, and 3. Specifically, it organizes users as [[roles|Roles]], creates a dedicated schema for each user, and uses a combination of role-based and user-based access controls. To meet Goals 4 and 5, ClassDB is distributed "open source" and is well-documented both inside and outside the source code. To meet Goal 6, ClassDB is implemented using modern tools for collaboration, version control, and issue management. All documentation is written in [markdown format](https://help.github.com/articles/about-writing-and-formatting-on-github/) and all code units have tests.
 
 Overall, in addition to providing a tool for use in education settings, ClassDB is also designed to be a study for students in intermediate and advanced courses on data management and software engineering. (ClassDB is largely implemented by two undergraduate students.)
  
