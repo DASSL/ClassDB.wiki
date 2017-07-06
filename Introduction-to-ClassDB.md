@@ -46,16 +46,16 @@ Administrative tasks such as resetting passwords and examining connection histor
 ClassDB may be added to any number of server (DBMS) instances, and to any number of databases in a server instance.
 
 ### Examples 
-The following examples show code to execute for some common ClassDB operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (for example, psql and pgAdmin).
+The following examples show code to perform some common ClassDB operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
 
 #### Add an instructor 
-`instructorName` is a instructor's given name.
+Create an instructor whose given name is `instructorName`.
 
 ```
 SELECT createInstructor(dbmsUsername, instructorName);
 ```
 #### Add a student 
-`studentName` is a student's given name. An expanded version of function `createStudent` is available to store more details about students.
+Create a student whose given name is `studentName`. An expanded version of function `createStudent` is available to store more details about students.
 
 ```
 SELECT createStudent(dbmsUsername, studentName);
@@ -65,7 +65,6 @@ SELECT createStudent(dbmsUsername, studentName);
 SELECT resetUserPassword(dbmsUsername);
 ```
 ---
-introduction.md - ClassDB Documentation
 
 Sean Murthy  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
