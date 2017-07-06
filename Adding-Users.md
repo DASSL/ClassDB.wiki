@@ -14,7 +14,7 @@ Function `createInstructor` creates an Instructor. This function takes three par
 
 - `instructorUserName` - **Required** - The username the instructor will use to connect to the server instance
 - `instructorName` - **Required** - The instructor's given name. This name is stored for later reference
-- `initialPwd` - **Optional** - The initial password for the user
+- `initialPwd` - **Optional** - The instructor's initial password
 
 ### Examples
 Execute the following query to create an instructor with username "caldwellj", given name "Jessica Caldwell", and the default initial password (their username).
@@ -41,7 +41,7 @@ Function `createStudent` creates a Student. This function takes four parameters:
 - `studentUserName` - **Required** - The username the student will use to connect to the server instance
 - `studentName` - **Required** - The student's given name. This name is stored for later reference
 - `schoolID` - **Optional** - The school issued ID assigned to the Student. If provided, it is stored for later reference
-- `initialPwd` - **Optional** - The initial password for the user
+- `initialPwd` - **Optional** - The student's initial password
 
 ### Examples
 Execute the following query to create a student with username "bell001", given name "Emmett Bell", no school-issued ID, and the default initial password (their username).
