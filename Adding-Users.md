@@ -29,7 +29,7 @@ Execute the following query to create the same user as above, but with an initia
 SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell', 'LV8jzugmfFBF');
 ```
 
-In both the examples shown above, the user name is not case sensitive. Execute the following query to create the same user as above and make the user name case sensitive. The use of the double quotes makes the user name case sensitive, requiring the user to use the exact string `CaldwellJ` to log in:
+In both the examples shown above, the user name is not case sensitive. Execute the following query to create the same user as above but make the user name case sensitive, requiring the user to use the exact string `CaldwellJ` to log in:
 
 ```
 SELECT classdb.createInstructor('"CaldwellJ"', 'Jessica Caldwell', 'LV8jzugmfFBF');
