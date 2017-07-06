@@ -2,7 +2,7 @@
 
 ClassDB provides three functions to add database users: one for each [[user role ClassDB defines|Roles]]. The functions are located in the `classdb` schema and can be executed by Instructors and DBManagers.
 
-Each user-creation function creates a user on the server in which ClassDB is installed and makes the new user a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, appropriately registers them in a table ClassDB maintains.
+Each user-creation function creates a user on the server in which ClassDB is installed and makes the new user a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, and appropriately registers them in an internal table ClassDB maintains.
 
 Regardless of the role, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are **not case sensitive**, but a user name may be enclosed in double quotes to make it case sensitive. See [Postgres documentation](https://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers.
 
