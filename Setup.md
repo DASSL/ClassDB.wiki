@@ -25,11 +25,13 @@ superuser account.
 
 These roles are explained in detail in the Application Overview.
 
-### createClassDB.sql !!!REMOVE ME IF WE DECIDE TO OMIT THIS FILE FROM M1!!!
-- Permissions Required: ```superuser```
+### ~~createClassDB.sql~~
+- ~~Permissions Required: ```superuser```~~
 
-```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
-all student schemas are stored in this database.
+~~```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
+all student schemas are stored in this database.~~
+
+_Remove if file is omitted from M1_
 
 ### addHelperFunctions.sql
 - Permissions Required: ```superuser```
