@@ -10,7 +10,7 @@ ClassDB is developed at the Data Science & Systems Lab (DASSL, read _dazzle_) at
 
 ## Goals
 ClassDB is developed with the following goals:
-1. Let instructors easily offer students dedicated spaces to experiment with relational data
+1. Let instructors offer students dedicated spaces to experiment with relational data
 2. Permit instructors to read and evaluate student work
 3. Allow instructors to delegate certain operations to "database managers"
 4. Enable instructors to customize the application
