@@ -50,7 +50,7 @@ Execute the following query to create a student with username "bell001", given n
 SELECT classdb.createStudent('bell001', 'Emmett Bell');
 ```
 
-Execute the following query to create the same user as above, but with a school-issued ID "B584452" and default initial password:
+Execute the following query to create the same user as above, but with a school-issued ID "B584452" and the default initial password:
 
 ```
 SELECT classdb.createStudent('bell001', 'Emmett Bell', 'B584452');
