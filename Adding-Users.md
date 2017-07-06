@@ -56,7 +56,7 @@ Execute the following query to create the same user as above, but with a school-
 SELECT classdb.createStudent('bell001', 'Emmett Bell', 'B584452');
 ```
 
-Execute the following query to create the same student with an initial password of "w18nwMcK&606":
+Execute the following query to create the same student, but with an initial password of "w18nwMcK&606":
 
 ```
 SELECT classdb.createStudent('bell001', 'Emmett Bell', 'B584452', 'w18nwMcK&606');
