@@ -35,7 +35,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Pre-requisites
     * Fully owned instance
     * How to enable remote connections (if usable docs do not exist)
-  * Required components
+  * Required components (Script descriptions have been split into [[Scripts|Scripts]])
     * prepareClassServer
     * createClassDB
     * prepareClassDB
@@ -49,12 +49,12 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Verifying installation
   * Removing ClassDB
 
-* ~~Scripts~~ (@srrollo - I think the setup page may cover this well enough)
-  * ~~For each script:~~
-    * ~~What it does~~
-    * ~~How and when to use it~~
-    * ~~Expected user privileges~~
-    * ~~Other pre-requisites~~
+* [[Scripts|Scripts]] ~@srrollo
+  * For each script:
+    * What it does
+    * How and when to use it
+    * Expected user privileges
+    * Other pre-requisites
 
 * Common tasks
   * Note: For each task, say what privilege or role is required
