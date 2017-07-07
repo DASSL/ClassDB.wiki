@@ -45,9 +45,6 @@ After installation is complete, all tasks are performed by simply invoking Class
 
 
 ### Examples 
-The following examples show code to create a database and then to perform some common operations in that database. 
-
-All examples can be executed in any Postgres client (such as psql and pgAdmin).
 
 #### Add ClassDB to a server 
 Use any Postgres client to execute the contents of the script file `prepareServer.sql`. This example shows the use of psql to execute the script. The values is angle brackets are self-explanatory.
@@ -71,20 +68,22 @@ psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> prepareDB.p
 ```
 
 #### Add an instructor 
-Create an instructor whose login name will be `dbmsuserName` and their given name is `instructorName`.
+Create an instructor whose login name will be `dbmsuserName` and their given name is `givenName`.
 
 ```sql
-SELECT createInstructor(dbmsUsername, instructorName);
+SELECT createInstructor(dbmsUsername, givenName);
 ```
 #### Add a student 
-Create a student whose login name will be `dbmsuserName` and their given name is `studentName`. 
+Create a student whose login name will be `dbmsuserName` and their given name is `givenName`. 
 
 ```sql
-SELECT createStudent(dbmsUsername, studentName);
+SELECT createStudent(dbmsUsername, givenName);
 ```
 An expanded version of the function `createStudent` is available to supply more details about students.
 
 #### Reset a password 
+Reset the password of the user whose login name is `dbmsuserName`. 
+
 ```sql
 SELECT resetUserPassword(dbmsUsername);
 ```
