@@ -76,7 +76,7 @@ This script creates the ```Shelter``` schema. It first creates a separate schema
 
 This script populates the shelter schema with sample data. Any user with write access to the shelter schema can execute this script. By default, that includes all Instructors and DBManagers.
 
-### dropShelter.sql
+### dropShelterSchema.sql
 - Permissions Required: ```superuser```
 
 This script removes the ```shelter``` schema and all objects contained within.
