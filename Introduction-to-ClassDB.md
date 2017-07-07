@@ -34,9 +34,9 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested with [Postgres 9.6.3](https://www.postgresql.org/docs/9.6/static/index.html) on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
 ## Quick Start
-The [[installation document|Setup]] provides details, but at a high-level, ClassDB is installed in four steps: 
+The [[installation document|Setup]] provides the details, but at a high-level, ClassDB is installed in just three steps: 
 1. Add ClassDB to database server: run `prepareServer.sql` as a superuser.
-2. Create the database to be managed using ClassDB
+2. Create the database to be managed using ClassDB: see example below
 3. Add ClassDB to the database: run the batch file `prepareDatabase.bat` or the shell script `prepareDatabase.sh`
 
 ClassDB may be added to any number of servers, and to any number of databases in a server: perform Step 1 once for each server which contains the database(s) to be managed; perform Steps 2 and 3 for each database to be managed. 
@@ -45,22 +45,29 @@ After installation is complete, all tasks are performed by simply invoking Class
 
 
 ### Examples 
-The following examples show code to perform some common ClassDB operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
+The following examples show code to create a database and then to perform some common operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
+
+#### Create a database 
+Create a database with the name `databaseName` and make the `ClassDB` role the owner of that database.
+
+```sql
+CREATE DATABASE databaseName WITH OWNER ClassDB;
+```
 
 #### Add an instructor 
 Create an instructor whose given name is `instructorName`.
 
-```
+```sql
 SELECT createInstructor(dbmsUsername, instructorName);
 ```
 #### Add a student 
 Create a student whose given name is `studentName`. An expanded version of function `createStudent` is available to store more details about students.
 
-```
+```sql
 SELECT createStudent(dbmsUsername, studentName);
 ```
 #### Reset a password 
-```
+```sql
 SELECT resetUserPassword(dbmsUsername);
 ```
 ---
