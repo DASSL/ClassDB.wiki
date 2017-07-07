@@ -82,7 +82,7 @@ SELECT createStudent(dbmsUsername, givenName);
 An expanded version of the function `createStudent` is available to supply more details about students.
 
 #### Reset a password 
-Reset the password of the user whose login name is `dbmsuserName`. 
+[[Reset|Troubleshooting]] the password of the user whose login name is `dbmsuserName`. 
 
 ```sql
 SELECT resetUserPassword(dbmsUsername);
