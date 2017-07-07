@@ -57,7 +57,7 @@ psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> prepareServer
 Create a database with the name `databaseName` and make the `ClassDB` role the owner of the new database.
 
 ```sql
-CREATE DATABASE databaseName WITH OWNER ClassDB;
+CREATE DATABASE databaseName WITH OWNER = ClassDB;
 ```
 
 #### Add ClassDB to a database
