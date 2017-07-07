@@ -2,14 +2,13 @@
 ClassDB's connection logging facilities rely on the external Postgres server log files. This document explains how ClassDB configures Postgres' logging system and how to monitor log file usage. This information most relevant to ClassDB deployments using the connection logging facility.  
 
 ## ClassDB Log File Configuration
-ClassDB makes several modifications to the Postgres instance's settings. These changes allow ClassDB to retrieve connection information from the logs. The following SQL statements from ```prepareUserLogging.sql``` are used to configure Postgres' log system:
+ClassDB makes several modifications to the Postgres instance's settings. These changes allow ClassDB to retrieve connection information from the logs. The following SQL statements from ```prepareUserLogging.sql``` are used to configure Postgres' log system, followed by a table describing each setting:
 ```sql
 ALTER SYSTEM SET log_connections TO 'on';
 ALTER SYSTEM SET log_destination TO 'csvlog';
 ALTER SYSTEM SET log_filename TO 'postgresql-%m.%d.log';
 SELECT pg_reload_conf();
 ```
-Each statement modifies a Postgres system setting.  Each setting is described below:
 
 | Setting | Description |
 | ------- | ----------- |
@@ -34,16 +33,15 @@ These numbers were not obtained rigorously, since we did not control for user ac
 | 100             | 1,430                 |
 
 ## Free Log Storage Space
-If you find the logs are taking too much space on your server, there are a few possible remedies. First, you may manually delete old log files that have already been imported to the server. To do this, execute the query as a superuser:
+If you find the logs are taking too much space on your server, there are a few possible remedies. First, you may manually delete old log files that have already been imported to the server. Execute the following query as a superuser displays the directory your logs are stored in:
 ```sql
 SHOW log_directory;
 ```
-This will display the directory your logs are stored in.  Next, execute the query:
+The next query shows the latest connection timestamp imported from the logs. This date in this timestamp also corresponds to the last log file that was imported. Log files matching dates earlier than the one returned may be safely deleted.
 ```sql
 SELECT MAX(lastConnection)
 FROM classdb.student;
 ```
-This will show the latest connection timestamp imported from the logs. This date in this timestamp also corresponds to the last log file that was imported. Log files matching dates earlier than the one returned may be safely deleted.
 
 Another method to reduce log size is to reduce the amount of information stored. For example, setting ```log_error_verbosity``` to ```TERSE``` will disable the logging of full statements on errors. This can greatly reduce the amount of data logged. For more information about logging configuration, see the [Postgres error reporting and logging documentation.](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html)
 
