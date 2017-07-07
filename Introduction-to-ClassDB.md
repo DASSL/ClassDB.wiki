@@ -34,7 +34,7 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested with [Postgres 9.6.3](https://www.postgresql.org/docs/9.6/static/index.html) on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
 ## Quick Start
-The [[installation document|Setup]] provides the details, but at a high-level, ClassDB is installed in just three steps: 
+The [[installation document|Setup]] provides the details, but at a high-level, ClassDB is installed in just three steps (see examples below): 
 1. Add ClassDB to database server: run `prepareServer.sql` as a superuser
 2. Create the database to be managed using ClassDB: see example below
 3. Add ClassDB to the database: run `prepareDB.psql` as superuser
@@ -47,7 +47,7 @@ After installation is complete, all tasks are performed by simply invoking Class
 ### Examples 
 The following examples show code to create a database and then to perform some common operations in that database. 
 
-In these examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
+All examples can be executed in any Postgres client (such as psql and pgAdmin).
 
 #### Add ClassDB to a server 
 Use any Postgres client to execute the contents of the script file `prepareServer.sql`. This example shows the use of psql to execute the script. The values is angle brackets are self-explanatory.
@@ -63,14 +63,21 @@ Create a database with the name `databaseName` and make the `ClassDB` role the o
 CREATE DATABASE databaseName WITH OWNER ClassDB;
 ```
 
+#### Add ClassDB to a database
+Use psql to execute the contents of the script file `prepareDB.psql`. The values is angle brackets are self-explanatory.
+
+```
+psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> prepareDB.psql
+```
+
 #### Add an instructor 
-Create an instructor whose given name is `instructorName`.
+Create an instructor whose login name will be `dbmsuserName` and their given name is `instructorName`.
 
 ```sql
 SELECT createInstructor(dbmsUsername, instructorName);
 ```
 #### Add a student 
-Create a student whose given name is `studentName`. 
+Create a student whose login name will be `dbmsuserName` and their given name is `studentName`. 
 
 ```sql
 SELECT createStudent(dbmsUsername, studentName);
