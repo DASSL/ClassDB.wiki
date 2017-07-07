@@ -79,7 +79,7 @@ Create a student whose login name will be `dbmsUserName` and their given name is
 ```sql
 SELECT createStudent('dbmsUsername', 'givenName');
 ```
-An expanded version of the function `createStudent` is available to supply more details about students.
+An expanded version of the function `createStudent` is available to store more details about students.
 
 #### Reset a password 
 [[Reset|Troubleshooting]] password of the user whose login name is `dbmsUserName`. 
