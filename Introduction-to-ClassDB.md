@@ -71,21 +71,21 @@ psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> prepareDB.p
 Create an instructor whose login name will be `dbmsuserName` and their given name is `givenName`.
 
 ```sql
-SELECT createInstructor(dbmsUsername, givenName);
+SELECT createInstructor('dbmsUsername', 'givenName');
 ```
 #### Add a student 
 Create a student whose login name will be `dbmsuserName` and their given name is `givenName`. 
 
 ```sql
-SELECT createStudent(dbmsUsername, givenName);
+SELECT createStudent('dbmsUsername', 'givenName');
 ```
 An expanded version of the function `createStudent` is available to supply more details about students.
 
 #### Reset a password 
-[[Reset|Troubleshooting]] the password of the user whose login name is `dbmsuserName`. 
+[[Reset|Troubleshooting]] password of the user whose login name is `dbmsuserName`. 
 
 ```sql
-SELECT resetUserPassword(dbmsUsername);
+SELECT resetUserPassword('dbmsUsername');
 ```
 ---
 
