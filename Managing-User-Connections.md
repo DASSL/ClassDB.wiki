@@ -36,20 +36,20 @@ One common connection problem we have observed is students failing to open new c
 A good first step is to confirm the connection problem is due to the connection limit. The item to check is the error message reported by the student. Most clients display an error message explicitly stating that the current user has reached their connection limit. Other error messages likely mean that the student has entered their connection information incorrectly, or some other network issue is interfering with the connection. Additionally, it is useful to examine the client the student is using. Many students are unaware that clients often open multiple connections to the database, even when only one instance of the client is running.
 
 ### Identifying Possible Stray Connections
-Once the connection limit has been identified as the likely culprit, the data returned by ```classdb.listUserConnections(VARCHAR(63))``` can be used to find how many connections have been established by a user, when they were established, and what client established them. All three of these metrics are useful for identifying stray connections. One useful query is:
+Once the connection limit has been identified as the likely culprit, the data returned by ```classdb.listUserConnections(VARCHAR(63))``` can be used to find how many connections have been established by a user, when they were established, and what client established them. All three of these metrics are useful for identifying stray connections. The following query displays the number of connection that user currently has open. If this number is equal to the student connection limit, then the student has reached their connection limit.
 ```sql
 SELECT userName, COUNT(*) connections
 FROM classdb.listUserConnections('<username>')
 GROUP BY userName;
 ```
-This displays the number of connection that user currently has open. If this number is equal to the student connection limit, then the student has reached their connection limit.
 
-Next, we want to identify which of these connections should be terminated. Running the query:
+Next, we want to identify which of these connections should be terminated. Running the following query will lists information about all open connections:
 ```sql
 SELECT *
 FROM classdb.listUserConnections('<username>');
 ```
-will list information about all open connections. When choosing connections to terminate, it is a good rule of thumb to look for connections that have an older ```lastQueryStartTime``` timestamp, which shows they have been idle for a longer time. Additionally, you can use this timestamp to separate connections a student may be actively using from ones that are idle.
+
+ When choosing connections to terminate, it is a good rule of thumb to look for connections that have an older ```lastQueryStartTime``` timestamp, which shows they have been idle for a longer time. Additionally, you can use this timestamp to separate connections a student may be actively using from ones that are idle.
 
 ### Killing Stray Connections
 If you wish to kill all of a student's connections, you can simply execute ```classdb.killUserConnections(VARCHAR(63))```.  However, if you have identified specific connections to kill, you can use ```classdb.listUserConnections(VARCHAR(63))``` to get their pids, then use ```classdb.killConnection(INT)``` to terminate them individually.
