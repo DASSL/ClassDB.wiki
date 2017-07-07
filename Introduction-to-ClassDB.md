@@ -66,7 +66,7 @@ Create a student whose given name is `studentName`.
 ```sql
 SELECT createStudent(dbmsUsername, studentName);
 ```
-An expanded version of function `createStudent` is available to store more details about students.
+An expanded version of the function `createStudent` is available to supply more details about students.
 
 #### Reset a password 
 ```sql
