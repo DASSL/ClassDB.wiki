@@ -4,109 +4,47 @@ This document explains how to install and configure ClassDB in an existing Postg
 ## Prerequisites
 ClassDB requires an existing instance of Postgres to run on. This documentation does not go into detail on how to install and configure a Posrtgres instance, however it details some requirements for ClassDB to function correctly. ClassDB has been primarily tested with the [BigSQL Postgres 9.6.3 distribution](https://www.bigsql.org/) on Windows 10 and Ubuntu Server 16.04.
 
-ClassDB currently requires a "fully owned instance" of Postgres to function correctly. We define "fully owned instance" as one which you have full control over the host server. This includes Postgres instances running on a local machine, a local virtual machine, or a virtual machine instance in a cloud service such as Amazon EC2 or Azure VM. ClassDB does not support platform as a service (PaaS) instances, such as Amazon RDS or Azure Database for PostgreSQL.
+ClassDB currently requires a "fully owned instance" of Postgres to function correctly. A "fully owned instance" is defined as one which you have full control over the host server. This includes Postgres instances running on a local machine, a local virtual machine, or a virtual machine instance in a cloud service such as Amazon EC2 or Azure VM. ClassDB does not support platform as a service (PaaS) instances, such as Amazon RDS or Azure Database for PostgreSQL.
 
 Additionally, the Postgres instance must be configured to accept connections from external clients. Depending on the distribution used, the instance may already be pre-configured to accept external connections. For example, the BigSQL distribution accepts connections from authorized database users connecting with remote clients. If the instance is not configured to accept incoming connections, refer to the [Postgres documentation](https://www.postgresql.org/docs/9.6/static/auth-pg-hba-conf.html) on how to allow connections from remote clients.
 
-## Required Components
-There are three ClassDB components that are required for ClassDB to function. These components provide the core functionality of ClassDB, including
-configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a
-superuser account.
-
-### prepareClassServer.sql
-- Permissions Required: ```superuser```
-
-```prepareClassServer.sql``` performs server level configuration for ClassDB. It creates the four user roles that are used by ClassDB:
-
-- Instructor
-- DBManager
-- Student
-- ClassDB
-
-These roles are explained in detail in the Application Overview.
-
-### ~~createClassDB.sql~~
-- ~~Permissions Required: ```superuser```~~
-
-~~```createClassDB.sql``` creates a seperate database of use by ClassDB. All operations related to ClassDB are isolated to this database. For instance,
-all student schemas are stored in this database.~~
-
-_Remove if file is omitted from M1_
-
-### addHelperFunctions.sql
-- Permissions Required: ```superuser```
-
-```addHelperFunctions.sql``` creates several helper functions that are used internally by ClassDB.
-
-### prepareClassDB.sql
-- Permissions Required: ```superuser```
-
-```prepareClassDB.sql``` creates all procedures used to manage ClassDB users, and sets up appropriate access controls for each of the
-four ClassDB roles.
-
-## Optional Components
-There are two optional components provided with ClassDB. These components are not required for the core functionality of ClassDB. Additionally,
-they may require extended permissions to install and use.
-
-### metaFunctions.sql
-- Permissions Required: None
-
-```metaFunctions.sql``` provides two helper functions intened to be used by students. These functions provide an easy way for a student to list all
-tables in a schema, and to get information about all columns in a given table.
-
-### prepareUserLogging.sql
-- Permissions Required: ```superuser```
-
-```prepareUserLogging.sql``` provides a set of facilities to log and monitor user activity against the ClassDB database. The first facility provided
-is DDL statement logging. This facility stores data about the last DDL statement performed and the total number of DDL statements performed
-for each Student user in the ```classdb.student``` table. The second facility is connection logging using the
-external Postgres log file. A procedure is provided to analyze the log file, and store the last connection time and total number of connections
-for each Student user in ```classdb.student```.
-
-## Example Schema
-ClassDB also includes an example schema called ```Shelter```. This schema contains a system for managing adoptions at a fictional animal shelter. It is intended as an example students can refer to. The schema is read-only for Students, while Instructors and DBManagers have read and write access. This example schema is not required, and is only intended as a teaching aid.
-
-### createShelterSchema.sql
-- Permissions Required: ```superuser```
-
-This script creates the ```Shelter``` schema. It first creates a separate schema called ```shelter```, then creates the schema tables. It also sets the appropriate permissions for the schema and tables.
-
-### populateShelterSchema.sql
-- Permissions Required: Write access to the shelter schema
-
-This script populates the shelter schema with sample data. Any user with write access to the shelter schema can execute this script. By default, that includes all Instructors and DBManagers.
-
-### dropShelterSchema.sql
-- Permissions Required: ```superuser```
-
-This script removes the ```shelter``` schema and all objects contained within.
-
 ## Recommended Minimum Installation
-We recommend that all of the required components, and ```metaFunctions.sql``` are installed at a minimum. ```metaFunctions.sql``` requires
-no privileges beyond the required components, and provides useful functionality to students. We would only recommend leaving out ```metaFunctions.sql```
-if you specifically do not want students to have access to those functions.
+It is recommend that all of the required components, and the catalog management functions are installed at a minimum. 
+The catalog management functions require
+no privileges beyond the required components, and provides useful functionality to students. It is only recommend leaving out the catalog management functions if you specifically do not want students to have access to those functions.
 
-We also recommend installing ```prepareUserLogging.sql``` if you have sufficient privileges. It is not a required component only because
-the monitoring facilities require superuser permissions, which might not always be available.
+It is also recommend installing both the DDL statement and connection logging systems if you have sufficient privileges. It is not a required component only because the monitoring facilities require superuser permissions, which might not always be available.
+
+More details about the scripts included in ClassDB can be found on the [[Scripts|Scripts]] page.
 
 ## Component Installation
 To install ClassDB, the script for each of the components must be executed. To do this, connect to your Postgres instance using the credentials
 of an account that has sufficient permissions to install the desired components. To reiterate, ```superuser```  permissions are required
 to install ClassDB. The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
 
-Once your are connected to your instance, the scripts must be run in the following order ([R] denotes required, [O] denotes optional):
-1. [R] ```prepareClassServer.sql```
-2. [R] ```addHelperFunctions.sql```
-3. [R] ```createClassDB.sql```
-4. [R] ```prepareClassDB.sql```
-5. [O] ```metaFunctions.sql```
-6. [O] ```prepareUserLogging.sql```
-7. [O] ```createShelter.sql```
-8. [O] ```populateShelter.sql```
+There are two levels to the ClassDB installation: server level components and database level components. Server level components only need to be installed once for the entire Postgres installation. Database level components need to be installed on each database you want to use ClassDB on. Thus, the database level scripts may need to be run multiple times.
+
+The following sections outline how to install each ClassDB component. Required components must be installed, optional components are optional. However, if you choose to install a component, all scripts in that component must be run.
+### Server Core Components [Required, Server Level]
+1. Run ```prepareServer.sql```
+
+### Database Core Components [Required, Database Level] 
+1. Run ```initalizeDB.psql```. Note, this script MUST be run using psql client.
+ 
+### Catalog Management [Optional, Database Level]
+1. Run ```addCatalogMgmt.sql```
+
+### DDL Statement Logging [Optional, Database Level]:
+1. Run ```addDDLMonitors.sql```
+
+### Connection Logging [Optional]:
+Note that this component has both a server level and database level component. To reiterate, the server level component only needs to be run once.
+1. Run ```enableServerLogging.sql```. Note, this script MUST be run using psql client.
+2. Run ```addLogMgmt.sql```
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
-1. ```prepareClassServer.sql```: Executing the folloing query should return four rows, once matching each role in the ```WHERE``` clause.
+1. Server Core Components: Executing the folloing query should return four rows, once matching each role in the ```WHERE``` clause.
 ```sql
 SELECT * FROM pg_roles
 WHERE rolname = 'student'
@@ -115,26 +53,26 @@ WHERE rolname = 'student'
    OR rolname = 'classdb';
 ```
 
-2. ```createClassDB.sql```: When connection to your Postgresinstance, you should be able to connect to a databse with the appropriate name.
-
-3. ```prepareClassDB.sql```: Once connected to the ClassDB database, executing the following query should return one row, showing a schema named 'classdb'.
+2. Database Core Components: Once connected to the ClassDB database, executing the following query should return one row, showing a schema named 'classdb'.
 ```sql
 SELECT *
 FROM INFORMATION_SCHEMA.SCHEMATA
 WHERE schema_name = 'classdb';
 ```
 
-4. ```metaFunctions.sql```: While connected to the ClassDB database, you should be able to execute the functions ```public.listTables()``` and
+3. Catalog Management Functions: While connected to the ClassDB database, you should be able to execute the functions ```public.listTables()``` and
 ```public.describe()```.
 
-5. ```prepareUserLogging.sql```: While connected to the ClassDB database, you should be able to execute the function ```classdb.importLog()```.
-Additionally, the following query should return two rows.
+4. DDL Statement Logging: While connected to the ClassDB database, the following query should return two rows:
 ```sql
 SELECT *
 FROM pg_event_trigger
 WHERE evtname = 'updatestudentactivitytriggerdrop'
    OR evtname = 'updatestudentactivitytriggerddl';
 ```
+
+5. Connection Logging: While connected to the ClassDB database, you should be able to execute the function ```classdb.importLog()```.
+
 ---
 Setup.md - ClassDB Documentation
 
