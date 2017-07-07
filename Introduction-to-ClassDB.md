@@ -64,7 +64,7 @@ CREATE DATABASE databaseName WITH OWNER = ClassDB;
 Use psql to execute the contents of the script file `prepareDB.psql`. The values is angle brackets are self-explanatory.
 
 ```
-psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> prepareDB.psql
+psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f prepareDB.psql
 ```
 
 #### Add an instructor 
