@@ -68,13 +68,13 @@ psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> prepareDB.p
 ```
 
 #### Add an instructor 
-Create an instructor whose login name will be `dbmsuserName` and their given name is `givenName`.
+Create an instructor whose login name will be `dbmsUserName` and their given name is `givenName`.
 
 ```sql
 SELECT createInstructor('dbmsUsername', 'givenName');
 ```
 #### Add a student 
-Create a student whose login name will be `dbmsuserName` and their given name is `givenName`. 
+Create a student whose login name will be `dbmsUserName` and their given name is `givenName`. 
 
 ```sql
 SELECT createStudent('dbmsUsername', 'givenName');
@@ -82,7 +82,7 @@ SELECT createStudent('dbmsUsername', 'givenName');
 An expanded version of the function `createStudent` is available to supply more details about students.
 
 #### Reset a password 
-[[Reset|Troubleshooting]] password of the user whose login name is `dbmsuserName`. 
+[[Reset|Troubleshooting]] password of the user whose login name is `dbmsUserName`. 
 
 ```sql
 SELECT resetUserPassword('dbmsUsername');
