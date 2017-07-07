@@ -1,4 +1,4 @@
-<div>hello</div>
+<div style="align:right;font-size:small;">hello</div>
 # Introduction
 This document provides a high-level introduction to ClassDB.
 
