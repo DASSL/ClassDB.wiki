@@ -49,7 +49,7 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Verifying installation
   * Removing ClassDB
 
-* [[Scripts|Scripts]] ~@srrollo
+* [[Scripts|Scripts]] ✓ @srrollo
   * For each script:
     * What it does
     * How and when to use it
