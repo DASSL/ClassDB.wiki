@@ -1,5 +1,3 @@
-<div style="text-align:right;">Sean Murthy</div>
-
 # Introduction
 This document provides a high-level introduction to ClassDB.
 
