@@ -39,8 +39,8 @@ The following sections outline how to install each ClassDB component. Required c
 
 ### Connection Logging [Optional]:
 Note that this component has both a server level and database level component. To reiterate, the server level component only needs to be run once.
-1. Run ```enableServerLogging.sql```. Note, this script MUST be run using psql client.
-2. Run ```addLogMgmt.sql```
+1. [Server Level] Run ```enableServerLogging.sql```. Note, this script MUST be run using psql client.
+2. [Database Level] Run ```addLogMgmt.sql```
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
