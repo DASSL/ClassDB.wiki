@@ -49,12 +49,12 @@ Generally, only first and second level bullets warrant their own pages. Most thi
   * Verifying installation
   * Removing ClassDB
 
-* Scripts (@srrollo - I think the setup page may cover this well enough)
-  * For each script:
-    * What it does
-    * How and when to use it
-    * Expected user privileges
-    * Other pre-requisites
+* ~~Scripts~~ (@srrollo - I think the setup page may cover this well enough)
+  * ~~For each script:~~
+    * ~~What it does~~
+    * ~~How and when to use it~~
+    * ~~Expected user privileges~~
+    * ~~Other pre-requisites~~
 
 * Common tasks
   * Note: For each task, say what privilege or role is required
