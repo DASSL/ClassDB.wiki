@@ -47,7 +47,7 @@ After installation is complete, all tasks are performed by simply invoking Class
 ### Examples 
 
 #### Add ClassDB to a server 
-Use any Postgres client to execute the contents of the script file `prepareServer.sql`. This example shows the use of psql to execute the script. The values is angle brackets are self-explanatory.
+Use any Postgres client to execute the contents of the script file `prepareServer.sql`. This example shows the use of [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html) to execute the script. The values is angle brackets are self-explanatory.
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> prepareServer.sql
