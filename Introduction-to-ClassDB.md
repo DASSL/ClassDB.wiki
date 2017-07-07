@@ -35,9 +35,9 @@ ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily test
 
 ## Quick Start
 The [[installation document|Setup]] provides the details, but at a high-level, ClassDB is installed in just three steps: 
-1. Add ClassDB to database server: run `prepareServer.sql` as a superuser.
+1. Add ClassDB to database server: run `prepareServer.sql` as a superuser
 2. Create the database to be managed using ClassDB: see example below
-3. Add ClassDB to the database: run the batch file `prepareDatabase.bat` or the shell script `prepareDatabase.sh`
+3. Add ClassDB to the database: run `prepareDatabase.bat` or `prepareDatabase.sh` as superuser
 
 ClassDB may be added to any number of servers, and to any number of databases in a server: perform Step 1 once for each server which contains the database(s) to be managed; perform Steps 2 and 3 for each database to be managed. 
 
