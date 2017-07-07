@@ -33,17 +33,16 @@ Other than the obvious benefit of using a tool to easily create sandboxes for st
 ## Requirements
 ClassDB runs in an instance of PostgreSQL (Postgres). It has been primarily tested with [Postgres 9.6.3](https://www.postgresql.org/docs/9.6/static/index.html) on Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance as long as the instance is "fully owned". See the documentation on [[setup|Setup]] for details.
 
-## Quick Guide
-Installing and using ClassDB is quite easy:
-1. Add ClassDB to (an existing) DB server: run an SQL script
-2. Create a database where students are to work
-3. Add ClassDB to the database: run an SQL script batch
-4. Add instructor(s) and students: call ClassDB procedures written in SQL
-5. Use the database as if ClassDB is not installed
+## Quick Start
+The [[installation document|Setup]] provides details, but at a high-level, ClassDB is installed in four steps: 
+1. Add ClassDB to database server: run `prepareServer.sql` as a superuser.
+2. Create the database to be managed using ClassDB
+3. Add ClassDB to the database: run the batch file `prepareDatabase.bat` or the shell script `prepareDatabase.sh`
 
-Administrative tasks such as resetting passwords and examining connection history are also performed by calling ClassDB procedures written in SQL.
+ClassDB may be added to any number of servers, and to any number of databases in a server: perform Step 1 once for each server which contains the database(s) to be managed; perform Steps 2 and 3 for each database to be managed. 
 
-ClassDB may be added to any number of server (DBMS) instances, and to any number of databases in a server instance.
+After installation is complete, all tasks are performed by simply invoking ClassDB functions in the context of the appropriate database.
+
 
 ### Examples 
 The following examples show code to perform some common ClassDB operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
