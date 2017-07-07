@@ -45,10 +45,10 @@ After installation is complete, all tasks are performed by simply invoking Class
 
 
 ### Examples 
-The following examples show code to create a database and then to perform some common operations. In all examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
+The following examples show code to create a database and then to perform some common operations in that database. In these examples, `dbmsuserName` is the login name for a user. All examples can be executed in any Postgres client (such as psql and pgAdmin).
 
 #### Create a database 
-Create a database with the name `databaseName` and make the `ClassDB` role the owner of that database.
+Create a database with the name `databaseName` and make the `ClassDB` role the owner of the new database.
 
 ```sql
 CREATE DATABASE databaseName WITH OWNER ClassDB;
@@ -61,11 +61,13 @@ Create an instructor whose given name is `instructorName`.
 SELECT createInstructor(dbmsUsername, instructorName);
 ```
 #### Add a student 
-Create a student whose given name is `studentName`. An expanded version of function `createStudent` is available to store more details about students.
+Create a student whose given name is `studentName`. 
 
 ```sql
 SELECT createStudent(dbmsUsername, studentName);
 ```
+An expanded version of function `createStudent` is available to store more details about students.
+
 #### Reset a password 
 ```sql
 SELECT resetUserPassword(dbmsUsername);
