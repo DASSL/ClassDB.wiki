@@ -26,7 +26,7 @@
   * [[Managing log files|Managing-Log-Files]]
 * Other
   * Release notes
-  * File list
+  * [[File list|File-List]]
 * [[Credits|Credits]]
 
 ---
