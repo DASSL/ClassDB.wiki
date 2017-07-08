@@ -24,14 +24,14 @@ A user's default search path is set to `'$user, public'`, which means that datab
 
 For example, if there exists a table named `Employee` in both the `$user` schema and the `public` schema, then the following statement will use the one in the `$user` schema:
 
-```
+```sql
 SELECT *
 FROM Employee;
 ```
 
 If the `Employee` table in the public schema needs to be accessed, then a fully qualified name must be used, like so:
 
-```
+```sql
 SELECT *
 FROM public.Employee;
 ```
