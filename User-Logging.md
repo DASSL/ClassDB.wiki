@@ -7,9 +7,9 @@ ClassDB contains two event triggers that automatically execute a function when a
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | `lastDDLActivity` | `TIMESTAMP` | Timestamp (in UTC) of the last DDL statement the student executed |
-| lastDDLOperation | VARCHAR(64) | Tag of the last DDL statement executed, for example ```CREATE TABLE``` |
-| lastDDLObject | VARCHAR(256) | Name of the object modified by the last DDL statement executed |
-| DDLCount | INT | The total number of DDL statments executed |
+| `lastDDLOperation` | `VARCHAR(64)` | Tag of the last DDL statement executed, for example `CREATE TABLE` |
+| `lastDDLObject` | `VARCHAR(256)` | Name of the object modified by the last DDL statement executed |
+| `DDLCount` | `INT` | The total number of DDL statments executed |
 
 ## Connection Logging
 Unlike DDL statement logging, connection logging is not fully automated. While each connection to the DBMS is automatically recorded in Postgres' log file, ```classdb.importLog()``` must be manually executed to update the ```classdb.student table```. The Postgres log files records many database activities - only some are related to user connections.  For example, the following line is from an automated database process:
