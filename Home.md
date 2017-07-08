@@ -1,6 +1,6 @@
-# Index
+# Table of Contents
 
-* [[Index|Home]]
+* [[Index (this page)|Home]]
 * [[Introduction|Introduction]]
 * [[Setup|Setup]]
   * Requirements
