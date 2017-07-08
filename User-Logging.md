@@ -1,8 +1,8 @@
 # User Logging
-The ClassDB user logging system, created with ```prepareUserLogging.sql```, records the level of activity of each student user. Two specific metrics are recorded, DDL statements executed, and connections made to the DBMS. This document will demonstrate how to work with both logging components.
+The ClassDB user logging system, created with `prepareUserLogging.sql`, records the level of activity of each student user. Two specific metrics are recorded, DDL statements executed, and connections made to the DBMS. This document will demonstrate how to work with both logging components.
 
 ## DDL Statement Logging
-ClassDB contains two event triggers that automatically execute a function when a DDL statement is executed. This function modifies four columns in the ```classdb.student``` table. The following table gives an overview of each column:
+ClassDB contains two event triggers that automatically execute a function when a DDL statement is executed. This function modifies four columns in the `classdb.student` table. The following table gives an overview of each column:
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
@@ -28,8 +28,8 @@ There are two columns in the student table for connection logging, summarized in
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| lastConnection | TIMESTAMP | Timestamp (in UTC) of the last connection made to the DBMS |
-| connectionCount | INT | The total number of connections made to the DBMS. Note that since many clients establish multiple connections per session, this number is usually higher than the actual number of times a studnet has used the DBMS |
+| `lastConnection` | `TIMESTAMP` | Timestamp (in UTC) of the last connection made to the DBMS |
+| `connectionCount` | `INT` | The total number of connections made to the DBMS. Note that since many clients establish multiple connections per session, this number is usually higher than the actual number of times a student has used the DBMS |
 
 ## Importing the Connection Logs
 Any Instructor or DBManager has permissions to import the connection logs. To import the connection logs and update the student table, simply execute:
@@ -43,7 +43,6 @@ FROM classdb.student;
 ```
 
 ---
-User-Logging.md - ClassDB Documentation
 
 Steven Rollo
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
