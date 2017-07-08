@@ -18,12 +18,12 @@ SELECT pg_reload_conf();
 
 The function ```pg_reload_conf()``` applies these settings without having to restart the DBMS.
 
-The log file name we set cause there to be one log file for each day of the year.  Postgres automatically rotates the log every day, writing to the appropriate file. For example, on a June 5th, Postgres will write to the log file ```postgresql-6.5.log```. At midnight on June 6th, Postgres will stop writing to that file, and begin writing to ```postgresql-6.6.log```. Existing files will be truncated and reused. With this system, a maximum of 366 logs will be stored at any given time, one for each possible day of the year.
+The log file name set causes there to be one log file for each day of the year.  Postgres automatically rotates the log every day, writing to the appropriate file. For example, on a June 5th, Postgres will write to the log file ```postgresql-6.5.log```. At midnight on June 6th, Postgres will stop writing to that file, and begin writing to ```postgresql-6.6.log```. Existing files will be truncated and reused. With this system, a maximum of 366 logs will be stored at any given time, one for each possible day of the year.
 
 ## Log Storage Space
-When dealing with a large number of users, it is possible for the log files to take a not insignificant amount of space. From our testing so far, we have found that, with default log setting plus connection logging, the logs consume about 40KB per user per day with light to moderate usage.
+When dealing with a large number of users, it is possible for the log files to take a not insignificant amount of space. Testing with default log setting plus connection logging has shown that the logs consume about 40KB per user per day with light to moderate usage.
 
-These numbers were not obtained rigorously, since we did not control for user activity. Additionally, Postgres logs a large amount of information related to automatic processes that are unrelated to users. However, we would expect this to be a reasonable estimate, since the amount of connections logged is more related to number of users, rather than activity. Additionally, we can place an upper limit on log usage using this estimate, since a maximum of 366 log files are stored at any given time. The following table shows various numbers of daily users, and the estimated maximum log size:
+These numbers were not obtained rigorously, since user activity was not controlled. Additionally, Postgres logs a large amount of information related to automatic processes that are unrelated to users. However, this is a reasonable estimate, since the amount of connections logged is more related to number of users, rather than activity. Additionally, an upper limit can be placed on log usage using this estimate, since a maximum of 366 log files are stored at any given time. The following table shows various numbers of daily users, and the estimated maximum log size:
 
 | Daily Users (#) | Maximum Log Size (MB) |
 | --------------- | --------------------- |
