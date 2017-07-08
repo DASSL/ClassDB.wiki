@@ -71,13 +71,13 @@ psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f prepareD
 Create an instructor whose login name will be `dbmsUserName` and their given name is `givenName`.
 
 ```sql
-SELECT createInstructor('dbmsUsername', 'givenName');
+SELECT classdb.createInstructor('dbmsUsername', 'givenName');
 ```
 #### Add a student 
 Create a student whose login name will be `dbmsUserName` and their given name is `givenName`. 
 
 ```sql
-SELECT createStudent('dbmsUsername', 'givenName');
+SELECT classdb.createStudent('dbmsUsername', 'givenName');
 ```
 An expanded version of the function `createStudent` is available to store more details about students.
 
@@ -85,7 +85,7 @@ An expanded version of the function `createStudent` is available to store more d
 [[Reset|Troubleshooting]] password of the user whose login name is `dbmsUserName`. 
 
 ```sql
-SELECT resetUserPassword('dbmsUsername');
+SELECT classdb.resetUserPassword('dbmsUsername');
 ```
 ---
 
