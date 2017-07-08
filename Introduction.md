@@ -1,4 +1,4 @@
-# Introduction
+# Introduction to ClassDB
 This document provides a high-level introduction to ClassDB.
 
 ## Overview
