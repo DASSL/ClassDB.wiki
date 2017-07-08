@@ -12,9 +12,9 @@ SELECT pg_reload_conf();
 
 | Setting | Description |
 | ------- | ----------- |
-| ```log_connections TO 'on'``` | Causes Postgres to write on line to the log file for each connection established to the DBMS |
-| ```log_destination TO 'csvlog'``` | Causes Postgres to write logs in a csv format, instead of plain text |
-| ```log_filename TO 'postgresql-%m.%d.log'``` | Sets the log file name.  ```%m``` and ```%d``` are placeholders for the current month and day, respectively |
+| `log_connections TO 'on'` | Causes Postgres to write on line to the log file for each connection established to the DBMS |
+| `log_destination TO 'csvlog'` | Causes Postgres to write logs in a csv format, instead of plain text |
+| `log_filename TO 'postgresql-%m.%d.log'` | Sets the log file name.  `%m` and `%d` are placeholders for the current month and day, respectively |
 
 The function `pg_reload_conf()` applies these settings without having to restart the DBMS.
 
