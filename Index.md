@@ -12,6 +12,13 @@
 * [[Schemas]]
 * [[Scripts|Scripts]]
 * Common tasks
+  * [[Adding Users|Adding Users]]
+  * [[Removing Users|Removing Users]]
+  * [[Viewing Registered Users|Viewing Registered Users]]
+  * Changing a Password
+  * Setting Connection Limits and Query Timeout
+  * [[Listing and Describing Tables|Listing and Describing Tables]]
+  * [[Monitoring Users|User Logging]]
 * Troubleshooting
 * Other
   * Release notes
