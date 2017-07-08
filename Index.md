@@ -3,11 +3,11 @@
 * [[Index|Index]]
 * [[Introduction|Introduction]]
 * [[Setup|Setup]]
-  * Requirements
-  * Required components
-  * Optional components
-  * Verification
-  * Removal
+  * [[Requirements|Setup]]
+  * [[Required components|Setup]]
+  * [[Optional components|Setup]]
+  * [[Verification|Setup]]
+  * [[Removal|Setup]]
 * [[Roles]]
 * [[Schemas]]
 * [[Scripts|Scripts]]
@@ -15,7 +15,7 @@
   * [[Adding users|Adding-Users]]
   * [[Removing users|Removing-Users]]
   * [[Viewing users|Viewing-Registered-Users]]
-  * Changing a password
+  * [[Changing a password|Changing-Passwords]]
   * Setting connection limits and query timeout
   * [[Listing and describing tables|Listing-and-Describing-Tables]]
   * [[Monitoring user activity|User-Logging]]
