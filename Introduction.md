@@ -50,7 +50,7 @@ After installation is complete, all tasks are performed by simply invoking Class
 Use any Postgres client to execute the contents of the script file `prepareServer.sql`. This example shows the use of [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html) to execute the script. The values is angle brackets are self-explanatory.
 
 ```
-psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> prepareServer.sql
+psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> -f prepareServer.sql
 ```
 
 #### Create a database 
