@@ -30,7 +30,7 @@ The following sections outline how to install each ClassDB component. Required c
 
 ### Database Core Components [Required, Database Level] 
 1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All further scripts should be run while connected to this database.
-2. Run `initalizeDB.psql`. Note, this script MUST be run using psql client.
+2. Run `prepareDB.psql`. Note, this script MUST be run using psql client.
  
 ### Catalog Management [Optional, Database Level]
 1. Run `addCatalogMgmt.sql`
