@@ -1,4 +1,4 @@
-# Index
+# Index (Deprecated, do not update)
 
 * [[Index|Index]]
 * [[Introduction|Introduction]]
