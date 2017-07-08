@@ -18,33 +18,34 @@ It is also recommend installing both the DDL statement and connection logging sy
 More details about the scripts included in ClassDB can be found on the [[Scripts|Scripts]] page.
 
 ## Component Installation
-To install ClassDB, the script for each of the components must be executed. To do this, connect to your Postgres instance using the credentials
-of an account that has sufficient permissions to install the desired components. To reiterate, ```superuser```  permissions are required
-to install ClassDB. The components installed perform exactly the same, regardless of the account used for installation, as long as that account meets the permissions requirements.
+To install ClassDB, the script for each of the components must be executed. A user account with superuser permissions is required to install ClassDB. The components installed perform the same regardless of the account used for installation, as long as that account meets the permissions requirements.
 
 There are two levels to the ClassDB installation: server level components and database level components. Server level components only need to be installed once for the entire Postgres installation. Database level components need to be installed on each database you want to use ClassDB on. Thus, the database level scripts may need to be run multiple times.
 
-The following sections outline how to install each ClassDB component. Required components must be installed, optional components are optional. However, if you choose to install a component, all scripts in that component must be run.
+The following sections outline how to install each ClassDB component. Required components must be installed, optional components are optional. However, if you choose to install a component, all scripts in that component must be run. To run each script, simply connect to the Postgres server and database ClassDB is to be installed on, and run the specified scripts. Some scripts may be run using the client of your choice, while some must be run through Postgres' command line client, psql. To run a script though psql, execute the following command, substituting appropriate values inside the angle brackets:
+`psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> -f <scriptName>`
+
 ### Server Core Components [Required, Server Level]
-1. Run ```prepareServer.sql```
+1. Run `prepareServer.sql`. Since this is a server level component, it may be installed while connected to any database on the DBMS.
 
 ### Database Core Components [Required, Database Level] 
-1. Run ```initalizeDB.psql```. Note, this script MUST be run using psql client.
+1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All further scripts should be run while connected to this database.
+2. Run `initalizeDB.psql`. Note, this script MUST be run using psql client.
  
 ### Catalog Management [Optional, Database Level]
-1. Run ```addCatalogMgmt.sql```
+1. Run `addCatalogMgmt.sql`
 
 ### DDL Statement Logging [Optional, Database Level]:
-1. Run ```addDDLMonitors.sql```
+1. Run `addDDLMonitors.sql`
 
 ### Connection Logging [Optional]:
 Note that this component has both a server level and database level component. To reiterate, the server level component only needs to be run once.
-1. [Server Level] Run ```enableServerLogging.sql```. Note, this script MUST be run using psql client.
-2. [Database Level] Run ```addLogMgmt.sql```
+1. [Server Level] Run `enableServerLogging.sql`. Note, this script MUST be run using psql client.
+2. [Database Level] Run `addLogMgmt.sql`
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
-1. Server Core Components: Executing the folloing query should return four rows, once matching each role in the ```WHERE``` clause.
+1. Server Core Components: Executing the folloing query should return four rows, once matching each role in the `WHERE` clause.
 ```sql
 SELECT * FROM pg_roles
 WHERE rolname = 'student'
@@ -60,8 +61,8 @@ FROM INFORMATION_SCHEMA.SCHEMATA
 WHERE schema_name = 'classdb';
 ```
 
-3. Catalog Management Functions: While connected to the ClassDB database, you should be able to execute the functions ```public.listTables()``` and
-```public.describe()```.
+3. Catalog Management Functions: While connected to the ClassDB database, you should be able to execute the functions `public.listTables()` and
+`public.describe('<tableName>')`.
 
 4. DDL Statement Logging: While connected to the ClassDB database, the following query should return two rows:
 ```sql
@@ -71,11 +72,9 @@ WHERE evtname = 'updatestudentactivitytriggerdrop'
    OR evtname = 'updatestudentactivitytriggerddl';
 ```
 
-5. Connection Logging: While connected to the ClassDB database, you should be able to execute the function ```classdb.importLog()```.
+5. Connection Logging: While connected to the ClassDB database, you should be able to execute the function `classdb.importLog()`.
 
 ---
-Setup.md - ClassDB Documentation
-
 Steven Rollo
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
