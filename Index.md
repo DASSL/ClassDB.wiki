@@ -3,11 +3,11 @@
 * [[Index|Index]]
 * [[Introduction|Introduction]]
 * [[Setup|Setup]]
-  * [[Requirements|Setup]]
-  * [[Required components|Setup]]
-  * [[Optional components|Setup]]
-  * [[Verification|Setup]]
-  * [[Removal|Setup]]
+  * Requirements
+  * Required components
+  * Optional components
+  * Verification
+  * Removal
 * [[Roles]]
 * [[Schemas]]
 * [[Scripts|Scripts]]
