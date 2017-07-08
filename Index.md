@@ -20,6 +20,10 @@
   * [[Listing and Describing Tables|Listing and Describing Tables]]
   * [[Monitoring Users|User Logging]]
 * Troubleshooting
+  * Common User Problems
+  * Resetting Passwords
+  * [[Managing User Connections|Managing User Connections]]
+  * [[Managing Log Files|Managing Log Files]]
 * Other
   * Release notes
   * File list
