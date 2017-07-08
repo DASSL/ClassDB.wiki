@@ -54,7 +54,7 @@ FROM classdb.listUserConnections('<username>');
 If you wish to kill all of a student's connections, you can simply execute `classdb.killUserConnections(VARCHAR(63))`.  However, if you have identified specific connections to kill, you can use `classdb.listUserConnections(VARCHAR(63))` to get their pids, then use `classdb.killConnection(INT)` to terminate them individually.
 
 ---
-Steven Rollo
+Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
