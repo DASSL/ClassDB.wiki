@@ -4,31 +4,31 @@ Users can be removed by calling the appropriate ClassDB function for the type of
 
 ## Instructors
 
-Instructors can be dropped by calling the `dropInstructor` function. This function takes one case-sensitive parameter:
+Instructors can be dropped by calling the `dropInstructor` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding Users]] documentation:
 
 - `userName` - The user name of the Instructor that is being removed
 
 To remove an Instructor with a user name of "caldwellj", the following query should be executed:
 
-```
+```sql
 SELECT classdb.dropInstructor('caldwellj');
 ```
 
-Removing an Instructor will also remove their entry from the `classdb.Instructor` table (deregistering them).
+Removing an Instructor will also remove their entry from the `classdb.Instructor` table (deregistering them), and drop their schema.
 
 ## Students
 
-Students can be dropped by calling the `dropStudent` function. This function takes one case-sensitive parameter:
+Students can be dropped by calling the `dropStudent` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding Users]] documentation:
 
 - `userName` - The user name of the Student that is being removed
 
 To remove a Student with a user name of "bell001", the following query should be executed:
 
-```
+```sql
 SELECT classdb.dropStudent('bell001');
 ```
 
-Removing a Student will also remove their entry from the `classdb.Student` table (deregistering them).
+Removing a Student will also remove their entry from the `classdb.Student` table (deregistering them), and drop their schema.
 
 ### Dropping all students
 
@@ -36,26 +36,26 @@ In order to easily remove all students registered in an instance of ClassDB, a f
 
 It is run by executing the following query:
 
-```
-SELECT classdb.dropAllStudents()`;
+```sql
+SELECT classdb.dropAllStudents();
 ```
 
 Only students currently registered in the current ClassDB database will be dropped.
 
 ## DBManagers
 
-DBManagers can be dropped by calling the `dropDBManager` function. This function takes one case-sensitive parameter:
+DBManagers can be dropped by calling the `dropDBManager` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding Users]] documentation:
 
 - `userName` - The user name of the DBManager that is being removed
 
 To remove a DBManager with a user name of "martine", the following query should be executed:
 
-```
+```sql
 SELECT classdb.dropDBManager('martine');
 ```
 
 ***
-Andrew Figueroa  
+Andrew Figueroa, Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
