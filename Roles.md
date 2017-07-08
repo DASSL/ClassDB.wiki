@@ -81,8 +81,6 @@ Having "all" privileges on an object does not include ownership. This means that
 
 
 ***
-roles.md - ClassDB Documentation
-
 Andrew Figueroa  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
