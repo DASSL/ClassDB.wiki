@@ -14,7 +14,7 @@ To remove an Instructor with a user name of "caldwellj", the following query sho
 SELECT classdb.dropInstructor('caldwellj');
 ```
 
-Removing an Instructor will also remove their entry from the `classdb.Instructor` table (deregistering them), and drop their schema.
+Removing an Instructor will also remove their entry from the `classdb.Instructor` table (deregistering them), and drop the associated `$user` schema.
 
 ## Students
 
@@ -28,7 +28,7 @@ To remove a Student with a user name of "bell001", the following query should be
 SELECT classdb.dropStudent('bell001');
 ```
 
-Removing a Student will also remove their entry from the `classdb.Student` table (deregistering them), and drop their schema.
+Removing a Student will also remove their entry from the `classdb.Student` table (deregistering them), and drop the associated `$user` schema.
 
 ### Dropping all students
 
