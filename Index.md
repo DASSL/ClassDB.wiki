@@ -1,7 +1,7 @@
 # Index
 
-* Index
-* [[Introduction to ClassDB|Introduction-to-ClassDB]]
+* [[Index|Index]]
+* [[Introduction|Introduction]]
 * [[Setup|Setup]]
   * Requirements
   * Required components
