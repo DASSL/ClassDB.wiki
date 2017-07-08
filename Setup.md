@@ -75,7 +75,7 @@ WHERE evtname = 'updatestudentactivitytriggerdrop'
 5. Connection Logging: While connected to the ClassDB database, you should be able to execute the function `classdb.importLog()`.
 
 ---
-Steven Rollo
+Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
