@@ -12,18 +12,18 @@
 * [[Schemas]]
 * [[Scripts|Scripts]]
 * Common tasks
-  * [[Adding users|Adding Users]]
-  * [[Removing users|Removing Users]]
-  * [[Viewing users|Viewing Registered Users]]
+  * [[Adding users|Adding-Users]]
+  * [[Removing users|Removing-Users]]
+  * [[Viewing users|Viewing-Registered-Users]]
   * Changing a password
   * Setting connection limits and query timeout
-  * [[Listing and describing tables|Listing and Describing Tables]]
-  * [[Monitoring user activity|User Logging]]
+  * [[Listing and describing tables|Listing-and-Describing-Tables]]
+  * [[Monitoring user activity|User-Logging]]
 * Troubleshooting
   * Common problems
   * Resetting passwords
-  * [[Managing user connections|Managing User Connections]]
-  * [[Managing log files|Managing Log Files]]
+  * [[Managing user connections|Managing-User-Connections]]
+  * [[Managing log files|Managing-Log-Files]]
 * Other
   * Release notes
   * File list
