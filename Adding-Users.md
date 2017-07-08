@@ -4,7 +4,7 @@ ClassDB provides three functions to add database users: one for each [[user role
 
 Each user-creation function creates a user on the server in which ClassDB is installed and makes the new user a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, and appropriately registers them in an internal table ClassDB maintains.
 
-Regardless of the role, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are **not case sensitive**, but a user name may be enclosed in double quotes to make it case sensitive. See [Postgres documentation](https://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers.
+Regardless of the role, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are not case sensitive internally, and are folded down to lowercase. A user name may be enclosed in double quotes to preserver case. See [Postgres documentation](https://www.postgresql.org/docs/9.6/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers. In either case, clients will require the case to match what is stored internally.
 
 In all cases, an initial password may be optionally supplied. If the initial password is not supplied, it is set to the same value as the user name. Whether an explicit initial password is provided or a default initial password is used, every user should [[change their password|Change Password]] soon after first log in.
 
@@ -70,22 +70,28 @@ SELECT classdb.createStudent('bell001', 'Emmett Bell', NULL, 'w18nwMcK&606');
 
 ## DBManagers
 
-A DBManager can be created by calling the `createDBManager` function. This function takes three parameters, which are all case-sensitive:
+Function `createDBManager` creates a DBManager. This function takes two parameters:
 
-- `managerUserName` - **Required** - The username that the user will use to connect to the ClassDB instance
-- `managerName` - **Required** - The name for the user
-- `initialPwd` - **Optional** - The initial password for the user. If one is not provided, then the initial password defaults to the user name
+- `managerUserName` - **Required** - The username the dbmanager will use to connect to the server instance
+- `initialPwd` - **Optional** - The dbmanager's initial password
 
-To create a DBManager named "Emilio Martin" with a username of martine and with a default initial password (their username), the following query should be executed:
-
-```
-SELECT classdb.createDBManager('martine', 'Emilio Martin');
-```
-
-To create the above user, but with an initial password of 'Cid8&88#M8Y8', then the following would be executed:
+### Examples
+Execute the following query to create a dbmanager with username "martine", and the default initial password (their username).
 
 ```
-SELECT classdb.createDBManager('martine', 'Emilio Martin', 'Cid8&88#M8Y8');
+SELECT classdb.createDBManager('martine');
+```
+
+Execute the following query to create the same user as above, but with an initial password of "Cid8&88#M8Y8":
+
+```
+SELECT classdb.createDBManager('martine', 'Cid8&88#M8Y8');
+```
+
+In both the examples shown above, the user name is not case sensitive. To make the user name case-sensitive instead, execute the following query. This dbmanager will need to use the exact string `Martine` as user name at log in:
+
+```
+SELECT classdb.createDBManager('"Martine"', 'Cid8&88#M8Y8');
 ```
 
 ***
