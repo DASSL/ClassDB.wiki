@@ -46,7 +46,7 @@ FROM classdb.student;
 Another method to reduce log size is to reduce the amount of information stored. For example, setting `log_error_verbosity` to `TERSE` will disable the logging of full statements on errors. This can greatly reduce the amount of data logged. For more information about logging configuration, see the [Postgres error reporting and logging documentation.](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html)
 
 ---
-Steven Rollo
+Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
