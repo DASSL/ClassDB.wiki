@@ -30,7 +30,7 @@ More information about ```pg_stat_activity``` can be found in table 28-3 on the 
 ClassDB provides two functions that can kill connections to the database. ```classdb.killUserConnections(VARCHAR(63))``` terminates all active connections established by a given user. ```classdb.killConnection(INT)``` terminates a single connection with the given pid. Both functions return ```BOOLEAN``` values to signal if the termination was successful. ```killConnection``` returns a single value, while ```killUserConnections``` returns one for each connection to be terminated. Both functions use ```pg_terminate_backend(INT4)``` to kill connections. More information about this function can be found on the [Postgres Administration Function Documentation page.](https://www.postgresql.org/docs/9.6/static/functions-admin.html)
 
 ## Finding Stray Connections
-One common connection problem we have observed is students failing to open new connections because they have reached their connection limit. This tends to happened when a client fails to close its connections after the student has logged out. Since ClassDB sets a limit of 5 connection per student by default, students can quickly reach their connection limit when their client misbehaves. If you frequently encounter problems with students hitting their connection limit, you may want to consider increasing the connection limit.
+One common connection problem observed is students failing to open new connections because they have reached their connection limit. This tends to happened when a client fails to close its connections after the student has logged out. Since ClassDB sets a limit of 5 connection per student by default, students can quickly reach their connection limit when their client misbehaves. If you frequently encounter problems with students hitting their connection limit, you may want to consider increasing the connection limit.
 
 ### Isolating the Problem
 A good first step is to confirm the connection problem is due to the connection limit. The item to check is the error message reported by the student. Most clients display an error message explicitly stating that the current user has reached their connection limit. Other error messages likely mean that the student has entered their connection information incorrectly, or some other network issue is interfering with the connection. Additionally, it is useful to examine the client the student is using. Many students are unaware that clients often open multiple connections to the database, even when only one instance of the client is running.
@@ -43,7 +43,7 @@ FROM classdb.listUserConnections('<username>')
 GROUP BY userName;
 ```
 
-Next, we want to identify which of these connections should be terminated. Running the following query will lists information about all open connections:
+Next, identify which of these connections should be terminated. Running the following query will lists information about all open connections:
 ```sql
 SELECT *
 FROM classdb.listUserConnections('<username>');
