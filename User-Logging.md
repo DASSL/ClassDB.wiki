@@ -6,7 +6,7 @@ ClassDB contains two event triggers that automatically execute a function when a
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| lastDDLActivity | TIMESTAMP | Timestamp (in UTC) of the last DDL statement the student executed |
+| `lastDDLActivity` | `TIMESTAMP` | Timestamp (in UTC) of the last DDL statement the student executed |
 | lastDDLOperation | VARCHAR(64) | Tag of the last DDL statement executed, for example ```CREATE TABLE``` |
 | lastDDLObject | VARCHAR(256) | Name of the object modified by the last DDL statement executed |
 | DDLCount | INT | The total number of DDL statments executed |
