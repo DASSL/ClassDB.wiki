@@ -4,14 +4,14 @@ The classdb.Instructor and classdb.Student tables hold entries for the currently
 
 To retrieve a list of currently registered Instructors, the following query would be run:
 
-```
+```sql
 SELECT *
 FROM classdb.Instructor;
 ```
 
 Likewise, to obtain a list of currently registered Students:
 
-```
+```sql
 SELECT *
 FROM classdb.Student;
 ```
