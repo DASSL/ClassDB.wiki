@@ -2,13 +2,15 @@
 
 ClassDB creates and uses the following [database roles](https://www.postgresql.org/docs/9.6/static/database-roles.html) in the PostgreSQL (Postgres) instance where it is installed:
 
+* `ClassDB_Instructor` for instructors
+
+* `ClassDB_Student` for students
+
+* `ClassDB_DBManager` for users who are not instructors, but still perform administrative tasks
+
 * `ClassDB` for internal ClassDB operations
 
-* `Instructor` for instructors
-
-* `DBManager` for users who are not instructors, but still perform administrative tasks
-
-* `Student` for students
+For ease of reading, the first three roles will be referred to without the `ClassDB_` prefix in ClassDB's documentation.
 
 Each user created by ClassDB is assigned their own schema where they can perform Create, Read, Update, and Delete (CRUD) operations on objects within that schema. This schema will usually be referred to as the `$user` schema.
 
@@ -23,11 +25,11 @@ After running `prepareClassDB.sql`, the ClassDB role becomes the owner of all Cl
 
 ## Instructor
 
-As the name implies, users who have the Instructor role will typically be instructors in a class that uses an instance of ClassDB. Users with the Instructor role are the only ones who are allowed to read from `$user` schemas belonging to Students. In addition to being able to view Student logging information in the Student table, they also have the ability to add or remove DBManagers, Students, and other Instructors.
+As the name implies, users who have the Instructor role will typically be instructors in a class that uses an instance of ClassDB. Users with the Instructor role are the only ones who are allowed to read from `$user` schemas belonging to Students. In addition to this, they are able to view Student logging information in the Student table, along with the ability to add or remove DBManagers, Students, and other Instructors.
 
 ### ClassDB Capabilities
 
-* Create and drop Instructors, DBManagers, and Students
+* Create and drop Instructors, Students, and DBManagers
 * Update studentName and schoolID for Students
 * Update instructorName for Instructors
 * Reset a user's password
@@ -45,7 +47,7 @@ A DBManager is a type of user who performs administrative tasks for an instance 
 
 ### ClassDB Capabilities
 
-* Create and drop Instructors, DBManagers, and Students
+* Create and drop Instructors, Students, and DBManagers
 * Update studentName and schoolID for Students
 * Update instructorName for Instructors
 * Reset a user's password
