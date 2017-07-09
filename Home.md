@@ -7,7 +7,7 @@
   * [[Required components|Scripts#required-scripts]]
   * [[Optional components|Scripts#optional-scripts]]
   * [[Verification|Setup#verifying-installation]]
-  * [[Removal|Setup#removal]]
+  * [Removal](Setup#removal)
 * [[Roles]]
 * [[Schemas]]
 * [[Scripts|Scripts]]
