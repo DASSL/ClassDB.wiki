@@ -23,14 +23,13 @@
   * Common problems
   * [[Managing user connections|Managing-User-Connections]]
   * [[Managing log files|Managing-Log-Files]]
-* Other
-  * [Release notes](https://github.com/DASSL/ClassDB/releases)
-  * [[File list|File-List]]
+* [Release notes](https://github.com/DASSL/ClassDB/releases)
+* [[File list|File-List]]
 * [[Credits|Credits]]
 
 ---
 
-Andrew Figueroa, Steve Rollo, Sean Murthy  
+Andrew Figueroa, Steven Rollo, Sean Murthy  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.  
