@@ -1,6 +1,6 @@
 # Common Tasks
 
-The following is a list of common tasks when using or managing an instance of ClassDB, along with a brief description of each task.
+The following is a list of common tasks that will occur while using or managing an instance of ClassDB, along with a brief description of each task.
 
 ## Tasks
 
