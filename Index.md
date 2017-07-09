@@ -16,7 +16,7 @@
   * [[Removing users|Removing-Users]]
   * [[Viewing users|Viewing-Registered-Users]]
   * [[Changing a password|Changing-Passwords]]
-  * Setting connection limits and query timeout
+  * [[Setting connection limits and query timeout|Student-Limitations]]
   * [[Listing and describing tables|Listing-and-Describing-Tables]]
   * [[Monitoring user activity|User-Logging]]
 * Troubleshooting
