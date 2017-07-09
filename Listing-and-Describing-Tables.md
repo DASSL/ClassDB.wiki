@@ -4,9 +4,9 @@ A common activity for both students and instructors is listing all tables in a s
 ## Listing Tables
 This section will show four different methods to list all tables in a given schema.
 ### ClassDB `public.listTables()`
-ClassDB provides the `public.listTables()` function as an easy way to list all tables in a single schema. The following query displays a list of all tables in the current user's `$user` schema:
+ClassDB provides the `public.listTables()` function as an easy way to list all tables in a single schema. Since public is on all ClassDB users' search paths by default, `public` can be omitted from the function call. The following query displays a list of all tables in the current user's `$user` schema:
 ```sql
-SELECT * FROM public.listTables();
+SELECT * FROM listTables();
 ```
 Optionally, a schema name may be provided to the function. The following query lists all tables in the schema `public`:
 ```sql
@@ -15,11 +15,11 @@ SELECT * FROM public.listTables('public');
 Internally, both instances of the function execute a query against the `INFORMATION_SCHEMA`.
 
 ### `INFORMATION_SCHEMA.TABLES`
-Querying the [`INFORMATION_SCHEMA.TABLES` view](https://www.postgresql.org/docs/9.6/static/infoschema-tables.html) can also provide a list of all tables in a schema. This may be used on its own, or combined with other `INFORMATION_SCHEMA` queries. It may be helpful to show more advanced students the following query used by the `public.listTables()` function:
+Querying the [`INFORMATION_SCHEMA.TABLES` view](https://www.postgresql.org/docs/9.6/static/infoschema-tables.html) can also provide a list of all tables in a schema. This may be used on its own, or combined with other `INFORMATION_SCHEMA` queries. It may be helpful to show more advanced students the following query similar to the one used by the `public.listTables()` function:
 ```sql
-SELECT table_name, table_type
-FROM INFORMATION_SCHEMA.TABLES
-WHERE table_schema = '<schema_name>';
+SELECT table_schema, table_name, table_type
+FROM INFORMATION_SCHEMA.TABLES i JOIN foldedpgSchema fs ON
+i.table_schema  = '<schema_name>';
 ```
 
 ### `pg_tables`
@@ -31,9 +31,9 @@ WHERE schemaname = '<schema_name>';
 ```
 
 ### `psql \dt` Command
-The psql command line client also contains a helper command `\dt`, which lists all tables matching a certain pattern. Executing `\dt` by itself lists all tables you are the owner of. Optionally, `\dt` takes a string parameter consisting of a pattern to match against table names. For example, the following command lists all tables in the `classdb` schema:
+The psql command line client also contains a helper command `\dt`, which lists all tables matching a certain pattern. Executing `\dt` by itself lists all tables you are the owner of. Optionally, `\dt` takes a string parameter consisting of a pattern to match against table names. For example, the following command lists all tables in the `public` schema:
 ```
-\dt classdb.*
+\dt public.*
 ```
 
 ## Describing Tables
@@ -42,10 +42,10 @@ Describing a table refers to listing all columns in a table. The four methods ab
 ### ClassDB `public.describe()` Function
 ClassDB provides the `public.describe()` function to list all columns in a given table. It takes up to two parameters, one table name, and an optional schema name. If no schema name is given, the user's current schema is assumed. The following two queries demonstrate this. The first describes the table `mytable` in the current schema, while the second describes the table `shelter.dog`.
 ```sql
-SELECT * FROM public.describe('mytable');
+SELECT * FROM describe('mytable');
 ```
 ```sql
-SELECT * FROM public.describe('dog', 'shelter');
+SELECT * FROM describe('shelter', 'dog');
 ```
 
 ### INFORMATION_SCHEMA.COLUMNS
