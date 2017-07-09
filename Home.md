@@ -19,10 +19,9 @@
   * [[Setting connection limits and query timeout|Student-Limitations]]
   * [[Listing and describing tables|Listing-and-Describing-Tables]]
   * [[Monitoring user activity|User-Logging]]
-* Troubleshooting
-  * Common problems
   * [[Managing user connections|Managing-User-Connections]]
   * [[Managing log files|Managing-Log-Files]]
+* Troubleshooting
 * [Release notes](https://github.com/DASSL/ClassDB/releases)
 * [[File list|File-List]]
 * [[Credits|Credits]]
