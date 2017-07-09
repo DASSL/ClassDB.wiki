@@ -10,10 +10,9 @@ Additionally, the Postgres instance must be configured to accept connections fro
 
 ## Recommended Minimum Installation
 It is recommend that all of the required components, and the catalog management functions are installed at a minimum. 
-The catalog management functions require
-no privileges beyond the required components, and provides useful functionality to students. It is only recommend leaving out the catalog management functions if you specifically do not want students to have access to those functions.
+The catalog management functions require no privileges beyond the required components, and provides useful functionality to students. It is only recommend leaving out the catalog management functions if you specifically do not want students to have access to those functions.
 
-It is also recommend installing both the DDL statement and connection logging systems if you have sufficient privileges. It is not a required component only because the monitoring facilities require superuser permissions, which might not always be available.
+It is also recommend to install both the DDL statement and connection logging systems if you have sufficient privileges. It is not a required component only because the monitoring facilities require superuser permissions, which may not always be available.
 
 More details about the scripts included in ClassDB can be found on the [[Scripts|Scripts]] page.
 
@@ -22,7 +21,7 @@ To install ClassDB, the script for each of the components must be executed. A us
 
 There are two levels to the ClassDB installation: server level components and database level components. Server level components only need to be installed once for the entire Postgres installation. Database level components need to be installed on each database you want to use ClassDB on. Thus, the database level scripts may need to be run multiple times.
 
-The following sections outline how to install each ClassDB component. Required components must be installed, optional components are optional. However, if you choose to install a component, all scripts in that component must be run. To run each script, simply connect to the Postgres server and database ClassDB is to be installed on, and run the specified scripts. Some scripts may be run using the client of your choice, while some must be run through Postgres' command line client, psql. To run a script though psql, execute the following command, substituting appropriate values inside the angle brackets:
+The following sections outline how to install each ClassDB component. Required components must be installed, optional components are optional. However, if you choose to install a component, all scripts in that component must be run. To run each script, simply connect to the Postgres server and database ClassDB is to be installed on, and run the specified scripts. Some scripts may be run using the client of your choice, while some must be run through Postgres' command line client, [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html). To run a script though psql, execute the following command, substituting appropriate values inside the angle brackets:
 `psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> -f <scriptName>`
 
 ### Server Core Components [Required, Server Level]
@@ -45,12 +44,12 @@ Note that this component has both a server level and database level component. T
 
 ## Verifying Installation
 The following queries can be used to verify that each component has been installed correctly:
-1. Server Core Components: Executing the folloing query should return four rows, once matching each role in the `WHERE` clause.
+1. Server Core Components: Executing the following query should return four rows, once matching each role in the `WHERE` clause.
 ```sql
 SELECT * FROM pg_roles
-WHERE rolname = 'student'
-   OR rolname = 'instructor'
-   OR rolname = 'dbmanager'
+WHERE rolname = 'classdb_instructor
+   OR rolname = 'classdb_student'
+   OR rolname = 'classdb_dbmanager'
    OR rolname = 'classdb';
 ```
 
