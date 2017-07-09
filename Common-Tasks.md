@@ -1,6 +1,6 @@
 # Common Tasks
 
-The following is a list of common tasks that will occur while using or managing an instance of ClassDB, along with a brief description of each task.
+The following is a list of common tasks that occur while using or managing an instance of ClassDB. A brief description for each task is provided, along with a link to a page about the respective task.
 
 ## Tasks
 
@@ -12,7 +12,7 @@ The following is a list of common tasks that will occur while using or managing 
 * [[Listing and describing tables|Listing-and-Describing-Tables]] - View the tables in a given schema and describe information for each table
 * [[Monitoring user activity|User-Logging]] - View and analyze the results of ClassDB's logging capabilities
 * [[Managing user connections|Managing-User-Connections]] - View the database connections that a user currently has open
-* [[Managing log files|Managing-Log-Files]] - Manage the log files that are created
+* [[Managing log files|Managing-Log-Files]] - Manage the log files that are created by Postgres
 
 ***
 Andrew Figueroa  
