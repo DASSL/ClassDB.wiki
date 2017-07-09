@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [Index (this page)](Home)
+* [Table of Contents(this page)](toc)
 * [Introduction](Introduction)
 * [Setup](Setup)
   * [Requirements](Setup#prerequisites)
