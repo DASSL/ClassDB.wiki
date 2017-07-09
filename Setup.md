@@ -73,6 +73,28 @@ WHERE evtname = 'updatestudentactivitytriggerdrop'
 
 5. Connection Logging: While connected to the ClassDB database, you should be able to execute the function `classdb.importLog()`.
 
+## Removal
+ClassDB provides separate scripts for removing database level and server level components. This allows ClassDB to be removed from individual database, or entire instances.
+
+### Removing from a Database
+`removeFromDB.sql` removes ClassDB components from the database the user is currently connected to. Like the setup scripts, it must be run as superuser. `removeFromDB.sql` must be run once on each database ClassDB is to be removed from. It performs the following operations:
+1. ClassDB roles have their connection privileges revoke from the current database
+2. ClassDB users are given ownership of their `$user` schema, if one exists on the current database
+3. The DDL monitoring triggers are dropped, if they exist
+4. The catalog management functions are dropped, if they exist
+5. The classdb schema is dropped
+
+There are a number of objects that may be leftover after this process. The user must manually drop or alter these objects.
+1. Any ClassDB user roles will still exist
+2. Any `$user` schemas on the current database will still exist, and be owned by the related user
+3. Any objects created by Instructors or superusers in the public schema will still exist
+4. The current database will still exist
+
+Additionally, there is a case where this script may fail. If an Instructor or DBManager creates objects in the public schema, and is subsequently dropped, those objects will be assigned to `ClassDB_Instructor` or `ClassDB_DBManager`, respectively. These objects are considered 'orphan' objects, and will not be touched by the removal script. This will cause the script to fail, because it will be unable to fully remove permissions of the ClassDB roles. A user encountering this error can run `classdb.listOrphans()`, which will provide a list of these objects. They must be either dropped or assigned to a non-ClassDB role before the removal script will execute successfully.
+
+### Removing from Server
+`removeFromServer.sql` removes the server level components of ClassDB. This drops the ClassDB roles from the server. `removeFromDB.sql` must be run in every database ClassDB was installed in before `removeFromServer.sql` can be run. Once run, ClassDB will have been completely removed from the instance.
+
 ---
 Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
