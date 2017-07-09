@@ -17,7 +17,7 @@ One of the more common issues that will occur during the use of ClassDB is a use
 
 - userName - The user name of the user who requires a password reset
 
-This function will reset the given user's password to their userName. This is not necessarily the same as the `initialPassword` given during the creation of the user.
+This function will reset the given user's password to their user name. This is not necessarily the same as the `initialPassword` given during the creation of the user.
 
 ---
 Steven Rollo, Andrew Figueroa  
