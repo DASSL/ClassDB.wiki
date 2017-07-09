@@ -23,3 +23,12 @@ Although ClassDB is designed to be easy to use and cause minimal issues, some pr
 | Old log files are being maintained longer than necessary | By default, ClassDB sets log files to be maintained for up to 1 year. If this is not necessary, they can be [manually removed](Managing-Log-Files#free-log-storage-space). |
 | Too many users are using the server | Reduce the number of users, or implement other solutions to reduce the size of log files. |
 | Log verbosity is set too high | By default, Postgres may set the log verbosity to a value that is higher than necessary. See [Managing Log Files](Managing-Log-Files#free-log-storage-space) or the [Postgres documentation](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html) for more information. |
+
+***
+Andrew Figueroa  
+Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
+
+(C) 2017- DASSL. ALL RIGHTS RESERVED.  
+Licensed to others under CC 4.0 BY-SA-NC: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
