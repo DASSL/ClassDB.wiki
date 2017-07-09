@@ -10,11 +10,26 @@ Typically, each Student will only be interacting with the database in one or two
 
 Sometimes, connections are not automatically closed by a client, and need to be closed manually. Refer to [Managing User Connections](https://github.com/DASSL/ClassDB/wiki/Managing-User-Connections) for information on viewing currently open connections and killing unused idle connections.
 
+This value can be set by modifying the number the following line in the `createStudent()` function in `addUserMgmt.sql`:
+
+```sql
+EXECUTE format('ALTER ROLE %s CONNECTION LIMIT 5', $1);
+```
+More information on the `CONNECTION LIMIT` setting can be found in [Postgres' documentation](https://www.postgresql.org/docs/9.6/static/sql-createrole.html).
+
 ## Query timeout
 
 Another action performed by Students that can unnecessarily consume server resources are long running queries. A query that takes too long to compute uses up processor time and may be difficult to cancel depending on the client used. This is particularly an issue with Student users as they are more likely to run improperly formatted queries.
 
-By default, the query timeout for students is set to 2 seconds. The majority of queries that Students are likely to perform will take significantly shorter that that. However, certain workloads may lead to this value being too low. Refer to [Link]() for information on setting the query timeout for Students
+By default, the query timeout for students is set to 2 seconds. The majority of queries that Students are likely to perform will take significantly shorter that that. However, certain workloads may lead to this value being too low.
+
+This value can be set by modifying the following line in the `createStudent()` function in `addUserMgmt.sql`:
+
+```sql
+EXECUTE format('ALTER ROLE %s SET statement_timeout = 2000', $1);
+```
+
+More information on the `statement_timeout` setting can be found in [Postgres' documentation](https://www.postgresql.org/docs/9.6/static/runtime-config-client.html).
 
 ***
 
