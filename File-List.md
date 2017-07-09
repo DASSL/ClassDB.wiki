@@ -48,7 +48,7 @@ This folder contains a sequence of scripts to test the functionality of ClassDB'
 - testPrivilegesREADME.txt
 
 ---
-Steven Rollo
+Steven Rollo  
 Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
 
 (C) 2017- DASSL. ALL RIGHTS RESERVED.
