@@ -9,12 +9,12 @@ ClassDB currently requires a "fully owned instance" of Postgres to function corr
 Additionally, the Postgres instance must be configured to accept connections from external clients. Depending on the distribution used, the instance may already be pre-configured to accept external connections. For example, the BigSQL distribution accepts connections from authorized database users connecting with remote clients. If the instance is not configured to accept incoming connections, refer to the [Postgres documentation](https://www.postgresql.org/docs/9.6/static/auth-pg-hba-conf.html) on how to allow connections from remote clients.
 
 ## Recommended Minimum Installation
-It is recommend that all of the required components, and the catalog management functions are installed at a minimum. 
+It is recommend that all of the required components, and the catalog management functions are installed at a minimum.
 The catalog management functions require no privileges beyond the required components, and provides useful functionality to students. It is only recommend leaving out the catalog management functions if you specifically do not want students to have access to those functions.
 
 It is also recommend to install both the DDL statement and connection logging systems if you have sufficient privileges. It is not a required component only because the monitoring facilities require superuser permissions, which may not always be available.
 
-More details about the scripts included in ClassDB can be found on the [[Scripts|Scripts]] page.
+More details about the scripts included in ClassDB can be found on the [Scripts](Scripts) page.
 
 ## Component Installation
 To install ClassDB, the script for each of the components must be executed. A user account with superuser permissions is required to install ClassDB. The components installed perform the same regardless of the account used for installation, as long as that account meets the permissions requirements.
@@ -27,10 +27,10 @@ The following sections outline how to install each ClassDB component. Required c
 ### Server Core Components [Required, Server Level]
 1. Run `prepareServer.sql`. Since this is a server level component, it may be installed while connected to any database on the DBMS.
 
-### Database Core Components [Required, Database Level] 
+### Database Core Components [Required, Database Level]
 1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All further scripts should be run while connected to this database.
 2. Run `prepareDB.psql`. Note, this script MUST be run using psql client.
- 
+
 ### Catalog Management [Optional, Database Level]
 1. Run `addCatalogMgmt.sql`
 

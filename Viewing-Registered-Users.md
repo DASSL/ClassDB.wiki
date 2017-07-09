@@ -15,7 +15,7 @@ Likewise, to obtain a list of currently registered Students:
 SELECT *
 FROM classdb.Student;
 ```
-The `classdb.Student` table also contains logging information if the logging capabilities of ClassDB have been enabled. See [[User Logging|User-Logging]] for more information
+The `classdb.Student` table also contains logging information if the logging capabilities of ClassDB have been enabled. See [User Logging](User-Logging) for more information
 
 ***
 Andrew Figueroa  

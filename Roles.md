@@ -14,7 +14,7 @@ For ease of reading, the first three roles will be referred to without the `Clas
 
 Each user created by ClassDB is assigned their own schema where they can perform Create, Read, Update, and Delete (CRUD) operations on objects within that schema. This schema will usually be referred to as the `$user` schema.
 
-A user may be a member of more than one of the roles created by ClassDB, in which case they will have the privileges and restrictions of both roles. In conflicts between the two, privileges supersede restrictions, as the more permissive role will be used in such a situation. 
+A user may be a member of more than one of the roles created by ClassDB, in which case they will have the privileges and restrictions of both roles. In conflicts between the two, privileges supersede restrictions, as the more permissive role will be used in such a situation.
 
 
 ## ClassDB
@@ -74,8 +74,8 @@ None
 
 ### Restrictions
 
-* Optional [[connection limit|Configuring ClassDB]]
-* Optional [[query timeout|Configuring ClassDB]]
+* Optional [connection limit](Configuring ClassDB)
+* Optional [query timeout](Configuring ClassDB)
 
 ## Other Notes
 

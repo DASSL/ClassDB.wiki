@@ -15,7 +15,7 @@ configuration of user permissions and procedures to create and manage users. In 
 - DBManager
 - ClassDB
 
-These roles are explained in detail in the [[Roles overview|Roles]].
+These roles are explained in detail in the [Roles overview](Roles).
 
 ### initializeDB.sql
 - Permissions Required: `superuser`

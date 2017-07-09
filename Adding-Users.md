@@ -1,12 +1,12 @@
 # Adding Users
 
-ClassDB provides three functions to add database users: one for each [[user role ClassDB defines|Roles]]. The functions are located in the `classdb` schema and can be executed by Instructors and DBManagers.
+ClassDB provides three functions to add database users: one for each [user role ClassDB defines](Roles). The functions are located in the `classdb` schema and can be executed by Instructors and DBManagers.
 
 Each user-creation function creates a user on the server in which ClassDB is installed and makes the new user a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, and appropriately registers them in an internal table ClassDB maintains.
 
 Regardless of the role, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are not case sensitive internally, and are folded down to lowercase. A user name may be enclosed in double quotes to preserver case. See [Postgres documentation](https://www.postgresql.org/docs/9.6/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers. In either case, clients will require the case to match what is stored internally.
 
-In all cases, an initial password may be optionally supplied. If the initial password is not supplied, it is set to the same value as the user name. Whether an explicit initial password is provided or a default initial password is used, every user should [[change their password|Changing Passwords]] soon after first log in.
+In all cases, an initial password may be optionally supplied. If the initial password is not supplied, it is set to the same value as the user name. Whether an explicit initial password is provided or a default initial password is used, every user should [change their password](Changing Passwords) soon after first log in.
 
 ## Instructors
 

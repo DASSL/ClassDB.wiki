@@ -4,7 +4,7 @@ Users can be removed by calling the appropriate ClassDB function for the type of
 
 ## Instructors
 
-Instructors can be dropped by calling the `dropInstructor()` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding-Users]] documentation:
+Instructors can be dropped by calling the `dropInstructor()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
 
 - `userName` - The user name of the Instructor that is being removed
 
@@ -18,7 +18,7 @@ Removing an Instructor will also remove their entry from the `classdb.Instructor
 
 ## Students
 
-Students can be dropped by calling the `dropStudent()` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding-Users]] documentation:
+Students can be dropped by calling the `dropStudent()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
 
 - `userName` - The user name of the Student that is being removed
 
@@ -44,7 +44,7 @@ Only students registered in the current ClassDB database will be removed.
 
 ## DBManagers
 
-DBManagers can be dropped by calling the `dropDBManager()` function. This function takes one parameter, which follows the case sensitivity rules described in the [[Adding Users|Adding-Users]] documentation:
+DBManagers can be dropped by calling the `dropDBManager()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
 
 - `userName` - The user name of the DBManager that is being removed
 
