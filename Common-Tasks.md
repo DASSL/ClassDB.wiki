@@ -13,3 +13,12 @@ The following is a list of common tasks that will occur while using or managing 
 * [[Monitoring user activity|User-Logging]] - View and analyze the results of ClassDB's logging capabilities
 * [[Managing user connections|Managing-User-Connections]] - View the database connections that a user currently has open
 * [[Managing log files|Managing-Log-Files]] - Manage the log files that are created
+
+***
+Andrew Figueroa  
+Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
+
+(C) 2017- DASSL. ALL RIGHTS RESERVED.  
+Licensed to others under CC 4.0 BY-SA-NC: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
