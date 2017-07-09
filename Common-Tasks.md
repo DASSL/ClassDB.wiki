@@ -4,10 +4,10 @@ The following is a list of common tasks that will occur while using or managing 
 
 ## Tasks
 
-* [[Adding users|Adding-Users]] - Adding Instructors, Students, and optionally, DBManagers to an instance of ClassDB
-* [[Removing users|Removing-Users]] - Removing users from an instance of ClassDB
-* [[Viewing users|Viewing-Registered-Users]] - Obtaining a list of users who are registered in the current instance of ClassDB
-* [[Changing and resetting passwords|Changing-Passwords]] - How to change the password for the current user, and how to reset forgotten passwords
-* [[Setting connection limits and query timeout|Student-Limitations]] - Learn about two restrictions on Student users and how to modifying their values or disable them altogether
-* [[Listing and describing tables|Listing-and-Describing-Tables]] - How to view the tables in a given schema and describe the information for each table
-* [[Monitoring user activity|User-Logging]] - How view and analyze the results of ClassDB's logging capabilities
+* [[Adding users|Adding-Users]] - Add Instructors, Students, and optionally, DBManagers to an instance of ClassDB
+* [[Removing users|Removing-Users]] - Remove users from an instance of ClassDB
+* [[Viewing users|Viewing-Registered-Users]] - Obtain a list of users who are registered in the current instance of ClassDB
+* [[Changing and resetting passwords|Changing-Passwords]] - Change the password for the current user, and reset forgotten passwords
+* [[Setting connection limits and query timeout|Student-Limitations]] - Learn about two restrictions on Student users and modify their values or disable them altogether
+* [[Listing and describing tables|Listing-and-Describing-Tables]] - View the tables in a given schema and describe information for each table
+* [[Monitoring user activity|User-Logging]] - View and analyze the results of ClassDB's logging capabilities
