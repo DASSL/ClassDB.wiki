@@ -3,7 +3,7 @@ This documents the scripts included in ClassDB. A description of each script, wh
 
 ## Required Scripts
 There are five ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including
-configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. An additionally script is provided to help automate this process by executing four of the five required scripts.
+configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. An additionall script is provided to help automate this process by executing four of the five required scripts.
 
 ### prepareServer.sql
 - Permissions Required: `superuser`
@@ -11,8 +11,8 @@ configuration of user permissions and procedures to create and manage users. In 
 `prepareServer.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
 
 - Instructor
-- DBManager
 - Student
+- DBManager
 - ClassDB
 
 These roles are explained in detail in the [[Roles overview|Roles]].
@@ -20,7 +20,7 @@ These roles are explained in detail in the [[Roles overview|Roles]].
 ### initializeDB.sql
 - Permissions Required: `superuser`
 
-`initializeDB.sql` sets appropriate permissions for each ClassDB role on the current database, and create the ClassDB schema. It should be run once per database.
+`initializeDB.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema. It should be run once per database.
 
 ### addHelpers.sql
 - Permissions Required: `superuser`
@@ -30,7 +30,7 @@ These roles are explained in detail in the [[Roles overview|Roles]].
 ### addConnectionMgmt.sql
 - Permissions Required: `superuser`
 
-`addConnectionMgmt.sql` creates functions used to view and terminate user connections. This is used in conjunction with a maximum simultaneous connection count for Student users. It should be run once per database.
+`addConnectionMgmt.sql` creates functions used to view and terminate user connections. This is used in conjunction with a connection limit for Student users. It should be run once per database.
 
 ### addUserMgmt.sql
 - Permissions Required: `superuser`
@@ -53,12 +53,12 @@ There are four optional components provided with ClassDB. These scripts provide 
 ### addDDLMonitors.sql
 - Permissions Required: `superuser`
 
-`addDDLMonitors.sql` provides the DDL statement logging for Student users. This facility stores data about the last DDL statement performed and the total number of DDL statements performed by each Student user in the `classdb.student` table. It should be run once per database.
+`addDDLMonitors.sql` provides the DDL statement logging for Student users. This facility stores information about the last DDL statement performed and the total number of DDL statements performed by each Student user in the `classdb.student` table. It should be run once per database.
 
 ### enableServerLogging.sql
 - Permissions Required: `superuser`
 
-`enableServerLogging.sql` modifies the Postgres logging system configuration. These changes cause Postgres to log connections made to the DBMS. It should be run once per instance.
+`enableServerLogging.sql` modifies the Postgres logging system configuration. These changes cause Postgres to log connections made to the DBMS. It should be run once per Postgres instance.
 
 ### addLogMgmt.sql
 - Permissions Required: `superuser`
@@ -85,11 +85,11 @@ This script populates the shelter schema with sample data. Any user with write a
 This script removes the `shelter` schema and all objects contained within. It should be run once per database.
 
 ## Uninstall Scripts
-The following scripts are used to removed ClassDB components from a database or instance.
+The following scripts are used to remove ClassDB components from a database or instance.
 
 ### removeFromDB.sql
 
-`removeFromDB.sql` removes all ClassDB database level components from a single database. This includes the ClassDB schema and all contained objects, the catalog management functions, and the DDL monitoring triggers. It also preserves all user schema by changing their owner from ClassDB to the appropriate user.
+`removeFromDB.sql` removes all ClassDB database level components from a single database. This includes the ClassDB schema and all contained objects, the catalog management functions, and the DDL monitoring triggers. It also preserves all user schemas by changing their owner from ClassDB to the appropriate user.
 
 ### removeFromServer.sql
 
