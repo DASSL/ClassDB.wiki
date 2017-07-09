@@ -43,7 +43,7 @@ As the name implies, users who have the Instructor role will typically be instru
 
 ## DBManager
 
-A DBManager is a type of user who performs administrative tasks for an instance of ClassDB, but is not considered an instructor in a class that uses ClassDB. It is not necessary to have a DBManager within an instance of ClassDB. A DBManager has all of the same capabilities and privileges of an instructor, but does not have read access on the `$user` schema of Student roles.
+A DBManager is a type of user who performs administrative tasks for an instance of ClassDB, but is not considered an instructor in a class that uses ClassDB. It is not necessary to have a DBManager within an instance of ClassDB. A DBManager has all of the same capabilities and privileges of an instructor, but does not have read access on the `$user` schema of Student roles and cannot create on the `public` schema.
 
 ### ClassDB Capabilities
 
@@ -56,7 +56,7 @@ A DBManager is a type of user who performs administrative tasks for an instance 
 
 * All on `$user` schema
 * All on `classdb` schema
-* All on `public` schema
+* Read on `public` schema
 
 
 ## Student
