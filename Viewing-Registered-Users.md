@@ -1,6 +1,6 @@
 # Viewing currently registered users
 
-The classdb.Instructor and classdb.Student tables hold entries for the currently registered Instructor and Students, respectively. Any Instructor or DBManager is able to read the values from these tables. They can also modify the name for any Instructor or Student, and modify the schoolID for any student.
+The `classdb.Instructor` and `classdb.Student` tables hold entries for the currently registered Instructor and Students, respectively. Only users from the current ClassDB database are displayed. Any Instructor or DBManager is able to read the values from these tables. They can also modify the givenName for any Instructor or Student, and modify the schoolID for any student.
 
 To retrieve a list of currently registered Instructors, the following query would be run:
 
@@ -15,6 +15,7 @@ Likewise, to obtain a list of currently registered Students:
 SELECT *
 FROM classdb.Student;
 ```
+The `classdb.Student` table also contains logging information if the logging capabilities of ClassDB have been enabled. See [[User Logging|User-Logging]] for more information
 
 ***
 Andrew Figueroa  
