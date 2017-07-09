@@ -3,10 +3,10 @@
 * [[Index (this page)|Home]]
 * [[Introduction|Introduction]]
 * [[Setup|Setup]]
-  * Requirements
-  * Required components
-  * Optional components
-  * Verification
+  * [[Requirements|Setup#prerequisites]]
+  * [[Required components|Scripts#required-scripts]]
+  * [[Optional components|Scripts#optional-scripts]]
+  * [[Verification|Setup#verifying-installation]]
   * Removal
 * [[Roles]]
 * [[Schemas]]
