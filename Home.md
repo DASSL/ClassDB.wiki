@@ -11,7 +11,7 @@
 * [[Roles]]
 * [[Schemas]]
 * [[Scripts|Scripts]]
-* Common tasks
+* [[Common tasks|Common-Tasks]]
   * [[Adding users|Adding-Users]]
   * [[Removing users|Removing-Users]]
   * [[Viewing users|Viewing-Registered-Users]]
