@@ -21,7 +21,7 @@
   * [Monitoring user activity](User-Logging)
   * [Managing user connections](Managing-User-Connections)
   * [Managing log files](Managing-Log-Files)
-* Troubleshooting
+* [Troubleshooting](Troubleshooting)
 * [Release notes](https://github.com/DASSL/ClassDB/releases)
 * [File list](File-List)
 * [Credits](Credits)
