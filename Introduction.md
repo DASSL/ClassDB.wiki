@@ -82,7 +82,7 @@ SELECT classdb.createStudent('dbmsUsername', 'givenName');
 An expanded version of the function `createStudent` is available to store more details about students.
 
 #### Reset a password 
-[[Reset|Troubleshooting]] password of the user whose login name is `dbmsUserName`. 
+[Reset](Changing-Passwords#resetting-a-forgotten-password) password of the user whose login name is `dbmsUserName`. 
 
 ```sql
 SELECT classdb.resetUserPassword('dbmsUsername');
