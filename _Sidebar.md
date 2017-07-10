@@ -1,5 +1,5 @@
 ### Product Docs
-- [**Table of Contents**](Table-of-Contents)  
+- [**Table of contents**](Table-of-Contents)  
 
 - [**Quick Start**](Introduction#quick-start)  
 
