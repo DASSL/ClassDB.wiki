@@ -14,6 +14,7 @@ TABLE
    lastQueryStartTime TIMESTAMPTZ
 )
 ```
+
 | Column | `pg_stat_activity` Equivalent | Description |
 | ------ | --------------------------------- | ----------- |
 | `userName VARCHAR(63)` | `usename name` | User Name of user that established the connection |
