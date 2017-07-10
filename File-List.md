@@ -7,13 +7,13 @@ Contains the README and LICENSE files, as well as each ClassDB sub-folder.
 - README.md
 
 ## examples (./examples)
-Contains script files for the shelter example schema. More information can be found on the [[Scripts]] page.
+Contains script files for the shelter example schema. More information can be found on the [Scripts](Scripts) page.
 - createShelterSchema.sql
 - dropShelterSchema.sql
 - populateShelterSchema.sql
 
 ## src (./src)
-Contains the source code for ClassDB. All files need to install ClassDB are in this folder. More information can be found on the [[Scripts]] page.
+Contains the source code for ClassDB. All files need to install ClassDB are in this folder. More information can be found on the [Scripts](Scripts) page.
 - addCatalogMgmt.sql
 - addConnectionMgmt.sql
 - addDDLMonitors.sql
