@@ -1,4 +1,10 @@
+[ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
+
+---
 # Troubleshooting
+
+_Author: Andrew Figueroa_
+
 
 Although ClassDB is designed to be easy to use and cause minimal issues, some problems or concerns could occur during use. This page describes these issues and potential solutions.
 
@@ -30,10 +36,3 @@ Although ClassDB is designed to be easy to use and cause minimal issues, some pr
 
 
 ***
-Andrew Figueroa  
-Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
-
-(C) 2017- DASSL. ALL RIGHTS RESERVED.  
-Licensed to others under CC 4.0 BY-SA-NC: https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.

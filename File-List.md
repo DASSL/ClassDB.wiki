@@ -1,4 +1,10 @@
+[ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
+
+---
 # File List
+
+_Author: Steven Rollo_
+
 This document lists the files located in the ClassDB repository. Each section lists the files in the corresponding folder.
 
 ## Root (./)
@@ -48,10 +54,3 @@ This folder contains a sequence of scripts to test the functionality of ClassDB'
 - testPrivilegesREADME.txt
 
 ---
-Steven Rollo  
-Data Science & Systems Lab (DASSL), Western Connecticut State University (WCSU)
-
-(C) 2017- DASSL. ALL RIGHTS RESERVED.
-Licensed to others under CC 4.0 BY-SA-NC: https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-PROVIDED AS IS. NO WARRANTIES EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
