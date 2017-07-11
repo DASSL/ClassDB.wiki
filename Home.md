@@ -17,7 +17,7 @@ The documentation for the [latest release](https://github.com/DASSL/ClassDB/rele
 
 ## Contributing
 
-Contributions and ideas are welcome. Mail a summary of your thought to `murthys at wcsu dot edu`. Please mention "ClassDB" in the subject line.
+Contributions and ideas are welcome. Mail a summary of your thoughts to `murthys at wcsu dot edu`. Please mention "ClassDB" in the subject line.
 
 ## Legal Stuff
 
