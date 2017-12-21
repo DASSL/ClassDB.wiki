@@ -1,2 +1,2 @@
-[Wiki Home](/)
-[Milestone M2](Milestone-M2)
+* [Wiki Home](./)
+* [Milestone M2](Milestone-M2)
