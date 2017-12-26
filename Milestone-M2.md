@@ -16,3 +16,13 @@ Please add tasks to lists in apppropriate section. If a list or a section does n
 ## Documentation
 
 - [ ] Task 1
+
+## Postgres 10
+
+- [ ] Perform a trial-run of ClassDB on most recent release of PostgreSQL ([10.1](https://www.postgresql.org/docs/10/static/release-10-1.html) as of 12/26/17). Test installation procedure and basic functionality.
+
+- [ ] Perform thorough test of all functionality (including functionality of M2).
+
+- [ ] Update production server to most recent tested release of Postgres.
+
+- [ ] Investigate any new features introduced with version 10 for possible current and future use.
