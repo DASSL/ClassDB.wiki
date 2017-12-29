@@ -19,7 +19,8 @@ Please add tasks to lists in apppropriate section. If a list or a section does n
 
 ## Documentation
 
-- [ ] Task 1
+- [ ] Criteria for when an object is a function vs. a view
+- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema
 
 ## Postgres 10
 
