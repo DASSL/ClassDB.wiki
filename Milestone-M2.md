@@ -11,7 +11,11 @@ Please add tasks to lists in apppropriate section. If a list or a section does n
 
 ## Views
 
-- [ ] Task 1
+- [ ] StudentActivityAll
+- [ ] StudentActivityAnon
+- [ ] MyActivity
+- [ ] StudentTable
+- [ ] StudentTableCount
 
 ## Documentation
 
