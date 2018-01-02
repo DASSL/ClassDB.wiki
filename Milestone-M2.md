@@ -15,20 +15,21 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - M2 defines the schema to support both users and teams, but implements support only for users
   - Future support for teams will use role-based access control: create a role and schema for each team; adding/removing user to/from teams means adding/removing role membership 
 - [ ] ER Schema -- **Kelly**
-  - Entities: `RoleBase`, `User`, `Team`, `DDLActivity`, `ConnectionActivity`
-  - Entity `RoleBase` is a "base class" of sorts for users and teams
-  - Attributes of `RoleBase`: `RoleName`, `FullName`, `ExtraInfo`
+  - Entities: `Role`, `User`, `Team`, `DDLActivity`, `ConnectionActivity`
+  - Entity `Role` is a "base class" of sorts for users and teams
+  - Attributes of `Role`: `RoleName`, `FullName`, `ExtraInfo`
   - `ExtraInfo` represents any additional info instructors wish to maintain
   - Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` 
+  - Attrribute `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE` 
+
 - [ ] Physical design
-  - [ ] Table `RoleBase`: Add attribute `IsTeam` to denote if a row represents a team  -- **Murthy**
+  - [ ] Entity `Role` becomes table `RoleBase`: Add attribute `IsTeam` to denote if a row represents a team  -- **Murthy**
   - No need to store information such as "user type" because a user with appropriate privilege can create/drop users without using our functionality
     - Roles recorded in table `RoleBase` are "known roles": we can only manage known roles
   - [ ] View `User` includes rows in `RoleBase` where `IsTeam` is `FALSE`
     - Adds derived attributes
     - [ ] `IsInstructor`, `IsStudent`, `IsDBManager` are values returned by `pg_catalog.pg_has_role(RoleName,`
                                  `classDBRoleName, 'member')`
-    - [ ] `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE` 
     - [ ] `DDLCount`, `LastDDLObject`, and `LastDDLActivityAtUTC` are aggregates over table `DDLActivity`
     - [ ] `ConnectionCount` and `LastConnectionAtUTC` are aggregates over table `ConnectionActivity`
   - [ ] Views `Instructor`, `Student`, and `DBManager` includes rows in `User` where the appropriate `IsXYZ` flag is `TRUE`
