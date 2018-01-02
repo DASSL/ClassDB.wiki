@@ -76,8 +76,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Documentation
 
-- [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Object-Criteria:-Function-Versus-View-(M2))
-- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Object-Criteria:-ClassDB-Schema-vs.-Public-Schema-(M2))
+- [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Function-Versus-View-%5BObject-Criteria%5D-(M2))
+- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
 
 ## Postgres 10
 
