@@ -21,11 +21,15 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - `ExtraInfo` represents any additional info instructors wish to maintain
   - Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` 
   - Attrribute `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE` 
+  - `DDLActivity` and `ConnectionActivity` are weak entities of `User`
 
 - [ ] Physical design
   - [ ] Entity `Role` becomes table `RoleBase`: Add attribute `IsTeam` to denote if a row represents a team  -- **Murthy**
   - No need to store information such as "user type" because a user with appropriate privilege can create/drop users without using our functionality
     - Roles recorded in table `RoleBase` are "known roles": we can only manage known roles
+  - [ ] Tables for `DDLActivity` and `ConnectionActivity` do not need primary keys --**Murthy**
+    - [ ] The time stamp field in `DDLActivity` is the "statement time stamp"
+    - [ ] The time stamp field in `ConnectionActivity` is the "connection accepted time"
   - [ ] View `User` includes rows in `RoleBase` where `IsTeam` is `FALSE`
     - Adds derived attributes
     - [ ] `IsInstructor`, `IsStudent`, `IsDBManager` are values returned by `pg_catalog.pg_has_role(RoleName,`
@@ -36,7 +40,6 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - Three views in all
     - Each view leaves out the `IsXYZ` flag it tests, because that attribute is `TRUE` by definition for view content
     - All views omit `HasClassDBRole`, because that attribute is `TRUE` by definition for view content
-  - **Choice of primary key for tables `DDLActivity` and `ConnectionActivity`**
 - [ ] Functions to manage roles -- **Murthy**
   - [ ] `createRole(roleName, fullName, isTeam, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
   - [ ] `revokeClassDBRole(userName, classdbRoleName)`
