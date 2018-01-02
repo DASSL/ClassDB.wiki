@@ -4,18 +4,71 @@ The focus is on fixing issues and making sure the documentation is updated as is
 
 The tasks are designed to make it easier for instructors to track/understand student activity, as well as to make it easier for students to examine their own activity.
 
-Please add tasks to lists in apppropriate section. If a list or a section does not exist, add it. Choose a task to work on and write your last name at the end of the task text in bold. When the task is complete, place a check mark the task's list item.
+Please add tasks to lists in appropriate section. If a list or a section does not exist, add it. Choose a task to work on and write your last name at the end of the task text in bold. When the task is complete, place a check mark the task's list item.
 
 ## Issues
 - [ ] Address issues marked for this milestone (no need to re-list issues here)
 
-## Views
+## Features
 
+**User and Team management**
+- M2 defines the schema to support both users and teams, but implements support only for users
+  - Future support for teams will use role-based access control: create a role and schema for each team; adding/removing user to/from teams means adding/removing role membership 
+- [ ] ER Schema -- **Kelly**
+  - Entities: `RoleBase`, `User`, `Team`, `DDLActivity`, `ConnectionActivity`
+  - Entity `RoleBase` is a "base class" of sorts for users and teams
+  - Attributes of `RoleBase`: `RoleName`, `FullName`, `ExtraInfo`
+  - `ExtraInfo` represents any additional info instructors wish to maintain
+  - Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` 
+- [ ] Physical design
+  - [ ] Table `RoleBase`: Add attribute `IsTeam` to denote if a row represents a team  -- **Murthy**
+  - No need to store information such as "user type" because a user with appropriate privilege can create/drop users without using our functionality
+    - Roles recorded in table `RoleBase` are "known roles": we can only manage known roles
+  - [ ] View `User` includes rows in `RoleBase` where `IsTeam` is `FALSE`
+    - Adds derived attributes
+    - [ ] `IsInstructor`, `IsStudent`, `IsDBManager` are values returned by `pg_catalog.pg_has_role(RoleName,`
+                                 `classDBRoleName, 'member')`
+    - [ ] `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE` 
+    - [ ] `DDLCount`, `LastDDLObject`, and `LastDDLActivityAtUTC` are aggregates over table `DDLActivity`
+    - [ ] `ConnectionCount` and `LastConnectionAtUTC` are aggregates over table `ConnectionActivity`
+  - [ ] Views `Instructor`, `Student`, and `DBManager` includes rows in `User` where the appropriate `IsXYZ` flag is `TRUE`
+    - Three views in all
+    - Each view leaves out the `IsXYZ` flag it tests, because that attribute is `TRUE` by definition for view content
+    - All views omit `HasClassDBRole`, because that attribute is `TRUE` by definition for view content
+  - **Choice of primary key for tables `DDLActivity` and `ConnectionActivity`**
+- [ ] Functions to manage roles -- **Murthy**
+  - [ ] `createRole(roleName, fullName, isTeam, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+  - [ ] `revokeClassDBRole(userName, classdbRoleName)`
+    - Applies only to users; not to teams
+    - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
+    - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
+  - [ ] `dropRole(roleName, schemaDisposition, newSchemaOwnerName)`
+    - Drops role and deletes corresponding row from `RoleBase`
+    - `schemaDisposition` says what to do with role's schema: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBStudent`, `reassignToClassDBManager`, `reassignToAnotherRole`,
+    - `newSchemaOwnerName` is the name of the server role the schema is assigned to: used only if `schemaDisposition` is `reassignToAnotherRole`
+
+**Instructor/Student/DBManager management**
+- Functions shown only for student management
+- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+  - Calls `createRole` and then does student-specific things
+- [ ] `revokeStudent(userName)`
+  - Calls `revokeRole` and then does student-specific things
+- [ ] `dropStudent(userName, schemaDisposition, newSchemaOwnerName)`
+  - Calls `dropRole` and then does student-specific things
+- [ ] `dropAllStudents(schemaDisposition, newSchemaOwnerName)`
+  - Calls `dropStudent` for all known students
+- [ ] Similar functions for instructors  
+- [ ] Similar functions for DB managers  
+
+**Additional Views**
 - [ ] StudentActivityAll
 - [ ] StudentActivityAnon
 - [ ] MyActivity
 - [ ] StudentTable
 - [ ] StudentTableCount
+
+**Additional Functions**
+- [ ] ??
 
 ## Documentation
 
@@ -25,6 +78,7 @@ Please add tasks to lists in apppropriate section. If a list or a section does n
 ## Postgres 10
 
 - [ ] Perform a trial-run of ClassDB on most recent release of PostgreSQL ([10.1](https://www.postgresql.org/docs/10/static/release-10-1.html) as of 12/26/17). Test installation procedure and basic functionality.
+  - **Need a checklist of tasks**
 
 - [ ] Perform thorough test of all functionality (including functionality of M2).
 
