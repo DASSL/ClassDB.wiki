@@ -1,4 +1,4 @@
-This page lists the goals and tasks for ClassDB Milestone M2. Tasks completed in this milestone contribute to release/version 1.1.0. 
+This page lists the goals and tasks for ClassDB Milestone M2. Tasks completed in this milestone contribute to release/version 1.1.0.
 
 The focus is on fixing issues and making sure the documentation is updated as issues are fixed and features are added. That is, **no code changes without corresponding changes to documentation**.
 
@@ -13,14 +13,14 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 **User and Team management**
 - M2 defines the schema to support both users and teams, but implements support only for users
-  - Future support for teams will use role-based access control: create a role and schema for each team; adding/removing user to/from teams means adding/removing role membership 
+  - Future support for teams will use role-based access control: create a role and schema for each team; adding/removing user to/from teams means adding/removing role membership
 - [ ] ER Schema -- **Kelly**
   - Entities: `Role`, `User`, `Team`, `DDLActivity`, `ConnectionActivity`
   - Entity `Role` is a "base class" of sorts for users and teams
   - Attributes of `Role`: `RoleName`, `FullName`, `ExtraInfo`
   - `ExtraInfo` represents any additional info instructors wish to maintain
-  - Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` 
-  - Attrribute `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE` 
+  - Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC`
+  - Attrribute `HasClassDBRole` is TRUE if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE`
   - `DDLActivity` and `ConnectionActivity` are weak entities of `User`
 
 - [ ] Physical design
@@ -64,15 +64,57 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Similar functions for instructors  
 - [ ] Similar functions for DB managers  
 
-**Additional Views**
-- [ ] StudentActivityAll
-- [ ] StudentActivityAnon
-- [ ] MyActivity
-- [ ] StudentTable
-- [ ] StudentTableCount
-
 **Additional Functions**
-- [ ] ??
+- These are defined first for referential integrity
+- [ ] ClassDB.getUserActivitySummary(UserName)
+    - Proposed new function for getting an activity summary for a single supplied user
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`
+    - Queries: `ClassDB.User`
+    - Columns:
+        - `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` from `ClassDB.User`
+- [ ] Public.getMyActivitySummary()
+    - Proposed new name for `Public.MyActivity()`. Queries `ClassDB.getUserActivitySummary` for the session user only
+    - The new names leave room for functions / views that display the entire DDL and connection activity logs for each user
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
+    - Queries: `ClassDB.getUserActivitySummary(session_user)`
+    - Columns:
+        - All from `ClassDB.getUserActivitySummary(session_user)`
+
+**Additional Views**
+- [ ] ClassDB.StudentActivityAll
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`
+    - Queries: `ClassDB.User`
+    - Columns:
+        - `UserName`, `LastDDLActivityAtUTC`, `LastDDLOperation`, `LastDDLObject`, `DDLCount`, `LastConnectionAtUTC`,`ConnectionCount` from `ClassDB.User`
+- [ ] ClassDB.StudentActivityAnon
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`
+    - Queries: `ClassDB.StudentActivityAll`
+    - Columns: All from `ClassDB.StudentActivityAll` except `UserName`
+- [ ] Public.MyActivitySummary
+    - Proposed new name for `Public.MyActivity`
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
+    - Queries: `ClassDB.getMyActivitySummary`
+    - Columns: All from `Public.getMyActivitySummary()`
+- [ ] ClassDB.StudentTable
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`
+    - Queries: `ClassDB.User`, `INFORMATION_SCHEMA.Tables`
+    - Columns:
+        - `UserName`: `Table_Schema` from `INFORMATION_SCHEMA.Tables`
+        - `TableName`: `Table_Name` from `INFORMATION_SCHEMA.Tables`
+        - `TableType`: `Table_Type` from `INFORMATION_SCHEMA.Tables`
+- [ ] ClassDB.StudentTableCount
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`
+    - Queries: `ClassDB.User`, `INFORMATION_SCHEMA.Tables`
+    - Columns:
+        - `UserName`: `Table_Schema` from `INFORMATION_SCHEMA.Tables`
+        - `TableCount`: `COUNT(*)` of result
 
 ## Documentation
 
