@@ -64,7 +64,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Similar functions for instructors  
 - [ ] Similar functions for DB managers  
 
-**Additional Functions**
+**Additional Functions** - **Rollo**
 - These are defined first for referential integrity
 - [ ] ClassDB.getUserActivitySummary(UserName)
     - Proposed new function for getting an activity summary for a single supplied user
@@ -82,7 +82,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - Columns:
         - All from `ClassDB.getUserActivitySummary(session_user)`
 
-**Additional Views**
+**Additional Views** - **Rollo**
 - [ ] ClassDB.StudentActivityAll
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`
