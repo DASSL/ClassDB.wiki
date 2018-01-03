@@ -120,14 +120,26 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 - [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Function-Versus-View-%5BObject-Criteria%5D-(M2))
 - [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
+- [ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 1.1.
+
+## Version upgrade
+
+- [ ] Create script to port existing data over from version 1.0 of ClassDB to version 1.1
+  - Alternatively, create "patch" script to upgrade an existing instance of v1.0 to v1.1
 
 ## Postgres 10
 
-- [ ] Perform a trial-run of ClassDB on most recent release of PostgreSQL ([10.1](https://www.postgresql.org/docs/10/static/release-10-1.html) as of 12/26/17). Test installation procedure and basic functionality.
-  - **Need a checklist of tasks**
-
-- [ ] Perform thorough test of all functionality (including functionality of M2).
-
+- [ ] Perform a trial-run of ClassDB on most recent release of PostgreSQL ([10.1](https://www.postgresql.org/docs/10/static/release-10-1.html) as of 12/26/17).
+  - [ ] Test current installation procedure
+  - [ ] Run and verify unit tests
+  - [ ] Run and verify privilege tests
+  - [ ] Import test roster located in `ClassDB/tests/importStudents`
+  - [ ] Perform full system test which involves adding artificial activity and verifying all functionality of ClassDB
+    - No integration or system tests have been defined for ClassDB - this last step may involve the creation of these tests, or at the very least, precisely documenting what steps have been taken and with what data, to the point that they can then be repeated by other contributors. Working through the ClassDB documentation may be helpful in this task. Possible examples of activity may include:
+    - CRUD operations by Student, DBManager, and Instructor roles
+    - Importing and reading user activity
+    - Testing connection management
+    - Testing statement timeouts and connection limits
+    - ...and so on
 - [ ] Update production server to most recent tested release of Postgres.
-
 - [ ] Investigate any new features introduced with version 10 for possible current and future use.
