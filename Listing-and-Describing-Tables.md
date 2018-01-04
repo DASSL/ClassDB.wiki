@@ -14,11 +14,7 @@ ClassDB provides the `public.listTables()` function as an easy way to list all t
 ```sql
 SELECT * FROM listTables();
 ```
-Optionally, a schema name may be provided to the function. The following query lists all tables in the schema `public`:
-```sql
-SELECT * FROM public.listTables('public');
-```
-Internally, both instances of the function execute a query against the `INFORMATION_SCHEMA`.
+Internally, this function executes a query against the `INFORMATION_SCHEMA`.
 
 ### `INFORMATION_SCHEMA.TABLES`
 Querying the [`INFORMATION_SCHEMA.TABLES` view](https://www.postgresql.org/docs/9.6/static/infoschema-tables.html) can also provide a list of all tables in a schema. This may be used on its own, or combined with other `INFORMATION_SCHEMA` queries. It may be helpful to show more advanced students the following query similar to the one used by the `public.listTables()` function:
