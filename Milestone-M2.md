@@ -9,45 +9,41 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Issues
 - [ ] Address issues marked for this milestone (no need to re-list issues here)
 
-## Features
+## User and team management
 
-**User and team management: Database**
+**Database**
 
 - [x] [Design outline (both data and functions)](https://github.com/DASSL/ClassDB/wiki/User-and-Team-Management-(M2)) --**Murthy** 
 - [ ] ER Schema -- **Kelly**
-- [ ] Physical design
+- [ ] addRoleBaseMgmt.sql
   - [x] Table RoleBase --**Murthy**
+- [ ] addUserMgmt.sql
   - [ ] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [ ] View `User`
+- [ ] `addClassDBRolesMgmt.sql`
   - [ ] Views `Instructor`, `Student`, and `DBManager`
 
 **User and team management: Functions**
 
-- [ ] addRoleBaseMgmt.sql -- **Murthy**
-  - [ ] `createRole(roleName, fullName, isTeam, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
-  - [ ] `revokeClassDBRole(userName, classdbRoleName)`
-    - Applies only to users; not to teams
-    - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
-    - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
-  - [ ] `dropRole(roleName, schemaDisposition, newSchemaOwnerName)`
-    - Drops role and deletes corresponding row from `RoleBase`
-    - `schemaDisposition` says what to do with role's schema: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBStudent`, `reassignToClassDBManager`, `reassignToAnotherRole`,
-    - `newSchemaOwnerName` is the name of the server role the schema is assigned to: used only if `schemaDisposition` is `reassignToAnotherRole`
+- [ ] `addRoleBaseMgmt.sql` -- **Murthy**
+  - [x] `createRole`
+  - [x] `revokeClassDBRole`
+  - [x] `dropRole`
 
-**Instructor/Student/DBManager management** 
-- Functions shown only for student management
-- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)` -- **Figueroa**
-  - Calls `createRole` and then does student-specific things
-- [ ] `revokeStudent(userName)`
-  - Calls `revokeRole` and then does student-specific things
-- [ ] `dropStudent(userName, schemaDisposition, newSchemaOwnerName)`
-  - Calls `dropRole` and then does student-specific things
-- [ ] `dropAllStudents(schemaDisposition, newSchemaOwnerName)`
-  - Calls `dropStudent` for all known students
-- [ ] Similar functions for instructors  
-- [ ] Similar functions for DB managers  
+**Instructor/Student/DBManager management: Functions** 
+- [ ] `addClassDBRolesMgmt.sql`
+  - [ ] Functions for students  
+  - [ ] Functions for instructors  
+  - [ ] Functions for DB managers  
 
-**Additional Functions** - **Rollo**
+**Other Functions** 
+- [ ] `addLogMgmt.sql`
+  - [ ] `importLog`
+
+## Views and View-like Functions - **Rollo**
+
+**I recommend moving the details to a separate page as with the User/Team details and make a checklist of tasks here**
+
 - These are defined first for referential integrity
 - [ ] ClassDB.getUserActivitySummary(UserName)
     - Proposed new function for getting an activity summary for a single supplied user
