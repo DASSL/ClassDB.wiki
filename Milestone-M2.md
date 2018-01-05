@@ -43,15 +43,17 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] `addLogMgmt.sql`
   - [ ] `importLog`
 
-## Views and View-like Functions - **Rollo**
-- [Full sepcifications](https://github.com/DASSL/ClassDB/wiki/Views-and-View-like-Functions-(M2))
-- [ ] Function ClassDB.getUserActivitySummary(UserName)
-- [ ] Function Public.getMyActivitySummary()
-- [ ] View ClassDB.StudentActivityAll
-- [ ] View ClassDB.StudentActivityAnon
-- [ ] View Public.MyActivitySummary
-- [ ] View ClassDB.StudentTable
-- [ ] View ClassDB.StudentTableCount
+## Views and View-like Functions -- **Rollo**
+[Full sepcifications](https://github.com/DASSL/ClassDB/wiki/Views-and-View-like-Functions-(M2))
+- [ ] Functions
+    - [x] Function ClassDB.getUserActivitySummary(UserName)
+    - [x] Function Public.getMyActivitySummary()
+- [ ] Views
+    - [x] View ClassDB.StudentActivityAll
+    - [x] View ClassDB.StudentActivityAnon
+    - [x] View Public.MyActivitySummary
+    - [x] View ClassDB.StudentTable
+    - [x] View ClassDB.StudentTableCount
 
 ## Documentation
 
