@@ -28,20 +28,20 @@ M2 defines the schema to support both users and teams, but implements support on
   - All views omit `HasClassDBRole`, because that attribute is `TRUE` by definition for view content
 
 ### Functions
-- [ ] `createRole(roleName, fullName, isTeam, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
-- [ ] `revokeClassDBRole(userName, classdbRoleName)`
-    - Applies only to users; not to teams
-    - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
-    - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
-  - [ ] `dropRole(roleName, schemaDisposition, newSchemaOwnerName)`
-    - Drops role and deletes corresponding row from `RoleBase`
-    - `schemaDisposition` says what to do with role's schema: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBStudent`, `reassignToClassDBManager`, `reassignToAnotherRole`,
-    - `newSchemaOwnerName` is the name of the server role the schema is assigned to: used only if `schemaDisposition` is `reassignToAnotherRole`
+- `createRole(roleName, fullName, isTeam, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+- `revokeClassDBRole(userName, classdbRoleName)`
+  - Applies only to users; not to teams
+  - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
+  - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
+- `dropRole(roleName, okIfClassDBRoleMember, objectsDisposition, newObjectsOwnerName)`
+  - Drops server role and deletes corresponding row from `RoleBase`
+  - `objectsDisposition` says what to do with objects owned by the role: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBManager`, `reassignToAnotherRole`,
+  - `newObjectsOwnerName` is the server role who becomes the new owner of objects: used only if `objectsDisposition` is `reassignToAnotherRole`
 
 **Instructor/Student/DBManager management**
 - Functions shown only for student management
-- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
-  - Calls `createRole` and then does student-specific things
+- [ ] `createStudent(userName, fullName, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+  - Calls `createRole` with `FALSE` for isTeam and then does student-specific things
 - [ ] `revokeStudent(userName)`
   - Calls `revokeRole` and then does student-specific things
 - [ ] `dropStudent(userName, schemaDisposition, newSchemaOwnerName)`
