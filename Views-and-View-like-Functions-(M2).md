@@ -14,8 +14,7 @@
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
     - Queries: `ClassDB.getUserActivitySummary(session_user)`
-    - Columns:
-        - All from `ClassDB.getUserActivitySummary(session_user)`
+    - Columns: All from `ClassDB.getUserActivitySummary(session_user)`
 
 - ClassDB.getUserDDLActivity(UserName)
     - Returns all DDL log entries for the specified user
@@ -32,8 +31,7 @@
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
     - Queries: `ClassDB.getUserDDLActivity(session_user)`
-    - Columns:
-        - All from `ClassDB.getUserDDLActivity(session_user)`
+    - Columns: All from `ClassDB.getUserDDLActivity(session_user)`
 
 - ClassDB.getUserConnectionActivity(UserName)
     - Returns all connection log entries for the specified user
@@ -48,8 +46,7 @@
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
     - Queries: `ClassDB.getUserConnectionActivity(session_user)`
-    - Columns:
-        - All from `ClassDB.getUserConnectionActivity(session_user)`
+    - Columns: All from `ClassDB.getUserConnectionActivity(session_user)`
 
 - ClassDB.getUserActivity(UserName)
     - Returns all DDL and connection log entries for the specified user
@@ -67,8 +64,7 @@
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
     - Queries: `ClassDB.getUserActivity(session_user)`
-    - Columns:
-        - All from `ClassDB.getUserActivity(session_user)`
+    - Columns: All from `ClassDB.getUserActivity(session_user)`
 
 ## Views
 
@@ -76,8 +72,26 @@
     - Proposed new name for `Public.MyActivity`
     - Owned by: `ClassDB`
     - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
-    - Queries: `ClassDB.getMyActivitySummary`
+    - Queries: `Public.getMyActivitySummary`
     - Columns: All from `Public.getMyActivitySummary()`
+
+- Public.MyDDLActivity
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
+    - Queries: `Public.getMyDDLActivity()`
+    - Columns: All from `Public.getMyDDLActivity()`
+
+- Public.MyConnectionActivity
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
+    - Queries: `Public.getMyConnectionActivity()`
+    - Columns: All from `Public.getMyConnectionActivity()`
+
+- Public.MyActivity
+    - Owned by: `ClassDB`
+    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
+    - Queries: `Public.getMyActivity()`
+    - Columns: All from `Public.getMyActivity()`
 
 - ClassDB.StudentActivityAll
     - Owned by: `ClassDB`
