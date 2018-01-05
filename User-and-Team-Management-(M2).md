@@ -28,6 +28,9 @@ M2 defines the schema to support both users and teams, but implements support on
   - All views omit `HasClassDBRole`, because that attribute is `TRUE` by definition for view content
 
 ### Functions
+
+**Basic user management**
+
 - `createRole(roleName, fullName, isTeam, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
 - `revokeClassDBRole(userName, classdbRoleName)`
   - Applies only to users; not to teams
@@ -38,15 +41,18 @@ M2 defines the schema to support both users and teams, but implements support on
   - `objectsDisposition` says what to do with objects owned by the role: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBManager`, `reassignToAnotherRole`,
   - `newObjectsOwnerName` is the server role who becomes the new owner of objects: used only if `objectsDisposition` is `reassignToAnotherRole`
 
-**Instructor/Student/DBManager management**
-- Functions shown only for student management
-- [ ] `createStudent(userName, fullName, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+
+**Instructor/Student/DBManager management** (only student-management shown for illustration)
+
+- `createStudent(userName, fullName, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
   - Calls `createRole` with `FALSE` for isTeam and then does student-specific things
-- [ ] `revokeStudent(userName)`
+- `revokeStudent(userName)`
+  - Asserts userName is a known student
   - Calls `revokeRole` and then does student-specific things
-- [ ] `dropStudent(userName, schemaDisposition, newSchemaOwnerName)`
+- `dropStudent(userName, okIfClassDBRoleMember, objectsDisposition, newObjectsOwnerName)`
+  - Asserts userName is a known student
   - Calls `dropRole` and then does student-specific things
-- [ ] `dropAllStudents(schemaDisposition, newSchemaOwnerName)`
+- `dropAllStudents(objectsDisposition, newObjectsOwnerName)`
   - Calls `dropStudent` for all known students
-- [ ] Similar functions for instructors  
-- [ ] Similar functions for DB managers  
+- Similar functions for instructors  
+- Similar functions for DB managers  
