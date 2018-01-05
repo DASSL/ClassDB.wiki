@@ -34,9 +34,9 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - `schemaDisposition` says what to do with role's schema: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBStudent`, `reassignToClassDBManager`, `reassignToAnotherRole`,
     - `newSchemaOwnerName` is the name of the server role the schema is assigned to: used only if `schemaDisposition` is `reassignToAnotherRole`
 
-**Instructor/Student/DBManager management**
+**Instructor/Student/DBManager management** 
 - Functions shown only for student management
-- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)` -- **Figueroa**
   - Calls `createRole` and then does student-specific things
 - [ ] `revokeStudent(userName)`
   - Calls `revokeRole` and then does student-specific things
