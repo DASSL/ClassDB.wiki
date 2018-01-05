@@ -46,14 +46,23 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Views and View-like Functions -- **Rollo**
 [Full sepcifications](https://github.com/DASSL/ClassDB/wiki/Views-and-View-like-Functions-(M2))
 - [ ] Functions
-    - [x] Function ClassDB.getUserActivitySummary(UserName)
-    - [x] Function Public.getMyActivitySummary()
+    - [x] ClassDB.getUserActivitySummary(UserName)
+    - [x] Public.getMyActivitySummary()
+    - [ ] ClassDB.getUserDDLActivity(UserName)
+    - [ ] Public.getMyDDLActivity()
+    - [ ] ClassDB.getUserConnectionActivity(UserName)
+    - [ ] Public.getMyConnectionActivity()
+    - [ ] ClassDB.getUserActivity(UserName)
+    - [ ] Public.getMyActivity()
 - [ ] Views
-    - [x] View ClassDB.StudentActivityAll
-    - [x] View ClassDB.StudentActivityAnon
-    - [x] View Public.MyActivitySummary
-    - [x] View ClassDB.StudentTable
-    - [x] View ClassDB.StudentTableCount
+    - [x] Public.MyActivitySummary
+    - [ ] Public.MyDDLActivity
+    - [ ] Public.MyConnectionActivity
+    - [ ] Public.MyActivity
+    - [x] ClassDB.StudentActivityAll
+    - [x] ClassDB.StudentActivityAnon
+    - [x] ClassDB.StudentTable
+    - [x] ClassDB.StudentTableCount
 
 ## Documentation
 
