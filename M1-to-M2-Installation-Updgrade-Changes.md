@@ -3,4 +3,3 @@ This page will maintain a list of changes that need to be made to installations 
 ## Data Migration
 
 ## Orphan Functions
-- [ ] `public.listTables(VARCHAR(63))` has been replaced with `public.listTables()`
