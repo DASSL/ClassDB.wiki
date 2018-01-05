@@ -106,9 +106,11 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Version upgrade
 
-- [ ] Create script to port existing data over from version 1.0 of ClassDB to version 1.1
-  - Alternatively, create "patch" script to upgrade an existing instance of v1.0 to v1.1
-  - A list of changes that need to be made during an upgrade is maintained [here](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)
+
+- [ ] [List of changes to be made during an upgrade](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
+- [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 1.1.0
+- [ ] `dropV100Objects.sql`: Script to drop objects specific Version 1.0
+
 
 ## Postgres 10
 
