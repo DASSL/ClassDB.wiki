@@ -23,7 +23,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] `addUserMgmt.sql`
   - [ ] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [ ] View `User`
-- [ ] `addClassDBRolesMgmt.sql`
+- [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
   - [ ] Views `Instructor`, `Student`, and `DBManager`
 
 **Core Functions**
