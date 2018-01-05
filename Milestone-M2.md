@@ -61,25 +61,6 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Version upgrade
 
-
 - [ ] [List of changes to make](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
 - [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 1.1.0
 - [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 1.1.0 
-
-
-## Postgres 10
-
-- [ ] Perform a trial-run of ClassDB on most recent release of PostgreSQL ([10.1](https://www.postgresql.org/docs/10/static/release-10-1.html) as of 12/26/17).
-  - [ ] Test current installation procedure
-  - [ ] Run and verify unit tests
-  - [ ] Run and verify privilege tests
-  - [ ] Import test roster located in `ClassDB/tests/importStudents`
-  - [ ] Perform full system test which involves adding artificial activity and verifying all functionality of ClassDB
-    - No integration or system tests have been defined for ClassDB - this last step may involve the creation of these tests, or at the very least, precisely documenting what steps have been taken and with what data, to the point that they can then be repeated by other contributors. Working through the ClassDB documentation may be helpful in this task. Possible examples of activity may include:
-    - CRUD operations by Student, DBManager, and Instructor roles
-    - Importing and reading user activity
-    - Testing connection management
-    - Testing statement timeouts and connection limits
-    - ...and so on
-- [ ] Update production server to most recent tested release of Postgres.
-- [ ] Investigate any new features introduced with version 10 for possible current and future use.
