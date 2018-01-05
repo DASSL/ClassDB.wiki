@@ -26,3 +26,27 @@ M2 defines the schema to support both users and teams, but implements support on
   - Three views in all
   - Each view leaves out the `IsXYZ` flag it tests, because that attribute is `TRUE` by definition for view content. For example, the view `Student` only contains rows in `User` where `IsStudent` is `TRUE`, and will exclude `IsStudent` from its schema
   - All views omit `HasClassDBRole`, because that attribute is `TRUE` by definition for view content
+
+### Functions
+- [ ] `createRole(roleName, fullName, isTeam, schemaName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+- [ ] `revokeClassDBRole(userName, classdbRoleName)`
+    - Applies only to users; not to teams
+    - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
+    - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
+  - [ ] `dropRole(roleName, schemaDisposition, newSchemaOwnerName)`
+    - Drops role and deletes corresponding row from `RoleBase`
+    - `schemaDisposition` says what to do with role's schema: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBStudent`, `reassignToClassDBManager`, `reassignToAnotherRole`,
+    - `newSchemaOwnerName` is the name of the server role the schema is assigned to: used only if `schemaDisposition` is `reassignToAnotherRole`
+
+**Instructor/Student/DBManager management**
+- Functions shown only for student management
+- [ ] `createStudent(userName, fullName, extraInfo, okIfRoleExists, okIfSchemaExists, initialPwd)`
+  - Calls `createRole` and then does student-specific things
+- [ ] `revokeStudent(userName)`
+  - Calls `revokeRole` and then does student-specific things
+- [ ] `dropStudent(userName, schemaDisposition, newSchemaOwnerName)`
+  - Calls `dropRole` and then does student-specific things
+- [ ] `dropAllStudents(schemaDisposition, newSchemaOwnerName)`
+  - Calls `dropStudent` for all known students
+- [ ] Similar functions for instructors  
+- [ ] Similar functions for DB managers  
