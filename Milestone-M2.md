@@ -34,7 +34,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [x] `dropRole`
 
 **GroupRole-specific Functions** 
-- [ ] `addClassDBRolesMgmt.sql`
+- [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
   - [ ] Functions for students  
   - [ ] Functions for instructors  
   - [ ] Functions for DB managers  
