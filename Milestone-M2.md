@@ -44,59 +44,14 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [ ] `importLog`
 
 ## Views and View-like Functions - **Rollo**
-
-**I recommend moving the details to a separate page as with the User/Team details and make a checklist of tasks here**
-
-- These are defined first for referential integrity
-- [ ] ClassDB.getUserActivitySummary(UserName)
-    - Proposed new function for getting an activity summary for a single supplied user
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`
-    - Queries: `ClassDB.User`
-    - Columns:
-        - `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC` from `ClassDB.User`
-- [ ] Public.getMyActivitySummary()
-    - Proposed new name for `Public.MyActivity()`. Queries `ClassDB.getUserActivitySummary` for the session user only
-    - The new names leave room for functions / views that display the entire DDL and connection activity logs for each user
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
-    - Queries: `ClassDB.getUserActivitySummary(session_user)`
-    - Columns:
-        - All from `ClassDB.getUserActivitySummary(session_user)`
-
-**Additional Views** - **Rollo**
-- [ ] ClassDB.StudentActivityAll
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`
-    - Queries: `ClassDB.User`
-    - Columns:
-        - `UserName`, `LastDDLActivityAtUTC`, `LastDDLOperation`, `LastDDLObject`, `DDLCount`, `LastConnectionAtUTC`,`ConnectionCount` from `ClassDB.User`
-- [ ] ClassDB.StudentActivityAnon
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`
-    - Queries: `ClassDB.StudentActivityAll`
-    - Columns: All from `ClassDB.StudentActivityAll` except `UserName`
-- [ ] Public.MyActivitySummary
-    - Proposed new name for `Public.MyActivity`
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`, `ClassDB_Student`
-    - Queries: `ClassDB.getMyActivitySummary`
-    - Columns: All from `Public.getMyActivitySummary()`
-- [ ] ClassDB.StudentTable
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`
-    - Queries: `ClassDB.User`, `INFORMATION_SCHEMA.Tables`
-    - Columns:
-        - `UserName`: `Table_Schema` from `INFORMATION_SCHEMA.Tables`
-        - `TableName`: `Table_Name` from `INFORMATION_SCHEMA.Tables`
-        - `TableType`: `Table_Type` from `INFORMATION_SCHEMA.Tables`
-- [ ] ClassDB.StudentTableCount
-    - Owned by: `ClassDB`
-    - Accessible to: `ClassDB_Instructor`
-    - Queries: `ClassDB.User`, `INFORMATION_SCHEMA.Tables`
-    - Columns:
-        - `UserName`: `Table_Schema` from `INFORMATION_SCHEMA.Tables`
-        - `TableCount`: `COUNT(*)` of result
+- [Full sepcifications](https://github.com/DASSL/ClassDB/wiki/Views-and-View-like-Functions-(M2))
+- [ ] Function ClassDB.getUserActivitySummary(UserName)
+- [ ] Function Public.getMyActivitySummary()
+- [ ] View ClassDB.StudentActivityAll
+- [ ] View ClassDB.StudentActivityAnon
+- [ ] View Public.MyActivitySummary
+- [ ] View ClassDB.StudentTable
+- [ ] View ClassDB.StudentTableCount
 
 ## Documentation
 
