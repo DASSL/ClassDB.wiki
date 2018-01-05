@@ -1,5 +1,3 @@
-Postgres 10
-
 ClassDB has so far been developed and tested extensively using version 9.6 of PostgreSQL. Although we do not foresee major any issues, ClassDB has not been officially tested using version 10 of PostgresQL.
 
 ## Testing
