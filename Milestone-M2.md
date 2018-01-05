@@ -107,9 +107,9 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Version upgrade
 
 
-- [ ] [List of changes to be made during an upgrade](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
+- [ ] [List of changes to make](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
 - [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 1.1.0
-- [ ] `dropV100Objects.sql`: Script to drop objects specific Version 1.0
+- [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 1.1.0 
 
 
 ## Postgres 10
