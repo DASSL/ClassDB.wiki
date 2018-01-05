@@ -19,7 +19,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 - [ ] ER Schema -- **Kelly**
 - [ ] `addRoleBaseMgmt.sql`
-  - [x] Table RoleBase --**Murthy**
+  - [x] Table `RoleBase` --**Murthy**
 - [ ] `addUserMgmt.sql`
   - [ ] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [ ] View `User`
