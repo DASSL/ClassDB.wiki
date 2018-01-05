@@ -11,26 +11,29 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## User and team management
 
+**Design**
+
+- [x] [Design outline](https://github.com/DASSL/ClassDB/wiki/User-and-Team-Management-(M2)) --**Murthy** 
+
 **Database**
 
-- [x] [Design outline (both data and functions)](https://github.com/DASSL/ClassDB/wiki/User-and-Team-Management-(M2)) --**Murthy** 
 - [ ] ER Schema -- **Kelly**
-- [ ] addRoleBaseMgmt.sql
+- [ ] `addRoleBaseMgmt.sql`
   - [x] Table RoleBase --**Murthy**
-- [ ] addUserMgmt.sql
+- [ ] `addUserMgmt.sql`
   - [ ] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [ ] View `User`
 - [ ] `addClassDBRolesMgmt.sql`
   - [ ] Views `Instructor`, `Student`, and `DBManager`
 
-**User and team management: Functions**
+**Core Functions**
 
 - [ ] `addRoleBaseMgmt.sql` -- **Murthy**
   - [x] `createRole`
   - [x] `revokeClassDBRole`
   - [x] `dropRole`
 
-**Instructor/Student/DBManager management: Functions** 
+**GroupRole-specific Functions** 
 - [ ] `addClassDBRolesMgmt.sql`
   - [ ] Functions for students  
   - [ ] Functions for instructors  
