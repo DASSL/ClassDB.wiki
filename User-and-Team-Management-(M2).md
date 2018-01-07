@@ -55,4 +55,5 @@ M2 defines the schema to support both users and teams, but implements support on
 - `dropAllStudents(objectsDisposition, newObjectsOwnerName)`
   - Calls `dropStudent` for all known students
 - Similar functions for instructors  
-- Similar functions for DB managers  
+- Similar functions for DB managers
+- Functions `IsInstructor(userName)`, `IsStudent(userName)`, and `IsDBManager(userName)`
