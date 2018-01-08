@@ -36,9 +36,9 @@ M2 defines the schema to support both users and teams, but implements support on
   - Applies only to users; not to teams
   - Only revokes role membership from one of the three ClassDB roles: instructor, student, dbmanager
   - Does **not** drop role, because dropping requires additional choices (see function `dropRole`)
-- `dropRole(roleName, okIfClassDBRoleMember, objectsDisposition, newObjectsOwnerName)`
-  - Drops server role and deletes corresponding row from `RoleBase`
-  - `objectsDisposition` says what to do with objects owned by the role: `drop`, `drop cascade`, `reassignToClassDBInstructor`, `reassignToClassDBManager`, `reassignToAnotherRole`,
+- `dropRole(roleName, dropFromServer, okIfClassDBRoleMember, objectsDisposition, newObjectsOwnerName)`
+  - Deletes role's row from `RoleBase` and optionally drops server role (if one exists)
+  - `objectsDisposition` says what to do with objects owned if server role is dropped: `as_is`, `drop`, `drop_cascade`, `assign`, `assign_i`, `assign_m`,
   - `newObjectsOwnerName` is the server role who becomes the new owner of objects: used only if `objectsDisposition` is `reassignToAnotherRole`
 
 
