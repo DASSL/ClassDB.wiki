@@ -40,7 +40,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [ ] Functions for DB managers  
 
 **Other Functions** 
-- [ ] `addLogMgmt.sql` --**Rollo^^
+- [ ] `addLogMgmt.sql` --**Rollo**
   - [ ] `importLog`
   - [ ] DDL logging trigger
 - [ ] Prohibit `DROP SCHEMA` with DDL trigger
