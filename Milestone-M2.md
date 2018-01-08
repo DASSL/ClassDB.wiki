@@ -66,6 +66,13 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] ClassDB.StudentTable
     - [x] ClassDB.StudentTableCount
 
+
+## Uninstall Scripts
+
+- [ ] Ensure any new functions / objects are removed from a ClassDB database by `removeFromDB.sql`
+- [ ] Ensure that `removeFromDB.sql` correctly reassigns user schemas. It will need to use `ClassDB.getSchemaName()`
+
+
 ## Documentation
 
 - [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Function-Versus-View-%5BObject-Criteria%5D-(M2))
