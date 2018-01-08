@@ -50,17 +50,17 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Functions
     - [x] ClassDB.getUserActivitySummary(UserName)
     - [x] Public.getMyActivitySummary()
-    - [ ] ClassDB.getUserDDLActivity(UserName)
-    - [ ] Public.getMyDDLActivity()
-    - [ ] ClassDB.getUserConnectionActivity(UserName)
-    - [ ] Public.getMyConnectionActivity()
-    - [ ] ClassDB.getUserActivity(UserName)
-    - [ ] Public.getMyActivity()
+    - [x] ClassDB.getUserDDLActivity(UserName)
+    - [x] Public.getMyDDLActivity()
+    - [x] ClassDB.getUserConnectionActivity(UserName)
+    - [x] Public.getMyConnectionActivity()
+    - [x] ClassDB.getUserActivity(UserName)
+    - [x] Public.getMyActivity()
 - [ ] Views
     - [x] Public.MyActivitySummary
-    - [ ] Public.MyDDLActivity
-    - [ ] Public.MyConnectionActivity
-    - [ ] Public.MyActivity
+    - [x] Public.MyDDLActivity
+    - [x] Public.MyConnectionActivity
+    - [x] Public.MyActivity
     - [x] ClassDB.StudentActivityAll
     - [x] ClassDB.StudentActivityAnon
     - [x] ClassDB.StudentTable
