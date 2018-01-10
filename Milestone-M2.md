@@ -24,7 +24,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [ ] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [ ] View `User` -- **Kelly**
 - [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
-  - [ ] Views `Instructor`, `Student`, and `DBManager`
+  - [x] Views `Instructor`, `Student`, and `DBManager`
 
 **Core Functions**
 
@@ -35,9 +35,9 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 **GroupRole-specific Functions** 
 - [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
-  - [ ] Functions for students  
-  - [ ] Functions for instructors  
-  - [ ] Functions for DB managers  
+  - [x] Functions for students  
+  - [x] Functions for instructors  
+  - [x] Functions for DB managers  
 
 **Other Functions** 
 - [ ] `addLogMgmt.sql` --**Rollo**
