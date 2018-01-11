@@ -8,14 +8,24 @@ _Authors: Steven Rollo, Sean Murthy_
 The ClassDB user logging system, created with `enableServerLogging.sql`, `addDDLMonitors.sql`, and `addLogMgmt.sql`, records the level of activity of each student user. Two specific metrics are recorded, DDL statements executed, and connections made to the DBMS. The systems for logging each metric are independent, and do not need to be installed together. This document will demonstrate how to work with both logging components.
 
 ## DDL Statement Logging
-ClassDB contains two event triggers that automatically execute a function when a DDL statement is executed. This function modifies four columns in the `classdb.student` table. The following table gives an overview of each column:
+ClassDB contains two event triggers that automatically execute a function when a DDL statement is executed. This function adds a new row to `ClassDB.DDLActivity`, a table which records every DDL operation performed by ClassDB users. The following table describes each column:
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| `lastDDLActivity` | `TIMESTAMP` | Timestamp (in UTC) of the last DDL statement the student executed |
-| `lastDDLOperation` | `VARCHAR(64)` | Tag of the last DDL statement executed, for example `CREATE TABLE` |
-| `lastDDLObject` | `VARCHAR(256)` | Name of the object modified by the last DDL statement executed |
+| `UserName` | `IDDomainName` | The user name of the ClassDB user that performed this DDL operation |
+| `StatementStartedAtUTC` | `TIMESTAMP` | The timestamp (at UTC) at which this DDL operation was started |
+| `DDLOperation` | `VARCHAR` | The DDL operation (ex. `CREATE TABLE`) performed | 
+| `DDLObject` | `VARCHAR` | The schema qualified object created or modified by this DDL operation |
+
+There are also four columns in `ClassDB.User` which show the total number of DDL operations performed by that user, as well as information about the last DDL operation performed by each user. These columns are derived from `ClassDB.DDLActivity`. The following table gives an overview of each column:
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
 | `DDLCount` | `INT` | The total number of DDL statements executed |
+| `LastDDLOperation` | `VARCHAR` |  The latest DDL operation (ex. `CREATE TABLE`) performed |
+| `LastDDLObject` | `VARCHAR` | Name of the object modified by the latest DDL statement executed |
+| `LastDDLActivityATUTC` | `TIMESTAMP` | The timestamp (at UTC) at which the latest DDL operation was started |
+
 
 ## Connection Logging
 Unlike DDL statement logging, connection logging is not fully automated. While each connection to the DBMS is automatically recorded in Postgres' log file, `classdb.importLog()` must be manually executed to update the `classdb.student` table. The Postgres log files records many database activities - only some are related to user connections.  For example, the following line is from an automated database process:
@@ -28,9 +38,9 @@ Connection lines generally appear in pairs, one when a connection first contacts
 2017-07-06 08:57:03.250 EDT,"postgres","postgres",9996,"10.10.10.10:34422",595e339f.270c,2,"",2017-07-06 08:57:03 EDT,2/2681967,0,LOG,00000,"connection authorized: user=postgres database=postgres",,,,,,,,,""
 ```
 
-Note that ClassDB has configured the Postgres instance to store the logs in a CSV format. This allows the `classdb.importLog()` function to easily import the log contents into a temporary table, and then process the log to update student connection information.
+Note that ClassDB has configured the Postgres instance to store the logs in a CSV format. This allows the `ClassDB.importLog()` function to easily import the log contents into a temporary table, and then process the log to update student connection information.
 
-There are two columns in the student table for connection logging, summarized in the following table:
+There are two columns in `ClassDB.User` related to connection logging, summarized in the following table:
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
