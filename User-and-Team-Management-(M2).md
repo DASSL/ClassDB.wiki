@@ -5,7 +5,7 @@ M2 defines the schema to support both users and teams, but implements support on
 - Entity `Role` is a "base class" of sorts for users and teams
 - Attributes of `Role`: `RoleName`, `FullName`, `SchemaName`, `ExtraInfo`
 - `ExtraInfo` represents any additional info instructors wish to maintain
-- Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC`
+- Derived attributes in `User` entity: `IsInstructor`, `IsStudent`, `IsDBManager`, `HasClassDBRole`, `DDLCount`, `LastDDLObject`, `LastDDLOperation`, `LastDDLActivityAtUTC`, `ConnectionCount`, `LastConnectionAtUTC`
   - Attrribute `HasClassDBRole` is `TRUE` if `IsInstructor` or `IsStudent` or `IsDBManager` is `TRUE`
   - `DDLActivity` and `ConnectionActivity` are weak entities of `User`
 
@@ -20,7 +20,7 @@ M2 defines the schema to support both users and teams, but implements support on
     - Adds derived attributes
     - `IsInstructor`, `IsStudent`, `IsDBManager` are values returned by `pg_catalog.pg_has_role(RoleName,`
                                  `classDBRoleName, 'member')`
-    - `DDLCount`, `LastDDLObject`, and `LastDDLActivityAtUTC` are aggregates over table `DDLActivity`
+    - `DDLCount`, `LastDDLObject`, `LastDDLOperation` and `LastDDLActivityAtUTC` are aggregates over table `DDLActivity`
     - `ConnectionCount` and `LastConnectionAtUTC` are aggregates over table `ConnectionActivity`
 - Views `Instructor`, `Student`, and `DBManager` includes rows in `User` where the appropriate `IsXYZ` flag is `TRUE`
   - Three views in all
