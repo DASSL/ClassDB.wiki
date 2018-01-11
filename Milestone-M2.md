@@ -17,7 +17,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 **Database**
 
-- [ ] ER Schema -- **Kelly**
+- [x] ER Schema -- **Kelly**
 - [ ] `addRoleBaseMgmt.sql`
   - [x] Table `RoleBase` --**Murthy**
 - [ ] `addUserMgmt.sql`
