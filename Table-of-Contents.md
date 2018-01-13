@@ -24,6 +24,7 @@
   * [Managing user connections](Managing-User-Connections)
   * [Managing log files](Managing-Log-Files)
 * [Troubleshooting](Troubleshooting)
+* [Version History](Version-History)
 * [Release notes](https://github.com/DASSL/ClassDB/releases)
 * [File list](File-List)
 * [Credits](Credits)
