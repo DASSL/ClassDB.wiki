@@ -7,7 +7,8 @@ _Author: Steven Rollo_
 
 This document lists the files located in the ClassDB repository. Each section lists the files in the corresponding folder.
 
-## Root ### (`./`)
+## Root 
+### (`./`)
 Contains the README and LICENSE files, as well as each ClassDB sub-folder.
 - LICENSE.md
 - README.md
