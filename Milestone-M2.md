@@ -92,12 +92,12 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Removing Users
     - [ ] Roles
     - [ ] Schemas
-    - [ ] Scripts(Scripts) --**Rollo**
+    - [ ] [Scripts](Scripts) --**Rollo**
     - [ ] Setup
     - [ ] Student Limitations
     - [ ] Table of Contents
     - [ ] Troubleshooting
-    - [ ] User Logging(User-Logging) --**Rollo**
+    - [ ] [User Logging](User-Logging) --**Rollo**
     - [ ] Viewing Registered Users
 
 ## Version upgrade
