@@ -85,7 +85,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Adding Users
     - [ ] Changing Passwords
     - [ ] Credits
-    - [ ] File list
+    - [ ] [File list](File-List) --**Rollo**
     - [ ] Introduction
     - [ ] Listing and Describing Tables
     - [ ] [Managing Log Files](Managing-Log-Files) --**Rollo**
@@ -98,7 +98,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Student Limitations
     - [ ] Table of Contents
     - [ ] Troubleshooting
-    - [ ] [User Logging](User-Logging) --**Rollo**
+    - [x] [User Logging](User-Logging) --**Rollo**
     - [ ] Viewing Registered Users
 
 ## Version upgrade
