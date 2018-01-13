@@ -29,10 +29,20 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 
 ### Core Scripts
 
-#### initializeDBCore.sql
+#### addAllDBCore.psql
 - Permissions Required: `superuser`
 
-`initializeDBCore.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema.
+`addAllDBCore.psql` is a psql helper script that runs all of the core database-level installation scripts at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
+
+#### addClassDBRolesMgmtCore.sql
+- Permissions Required: `superuser`
+
+`addClassDBRolesMgmtCore.sql` creates functions for managing ClassDB users.
+
+#### addClassDBRolesViewsCore.sql
+- Permissions Required: `superuser`
+
+`addClassDBRolesViewsCore.sql` creates views displaying each type of ClassDB user.
 
 #### addHelpersCore.sql
 - Permissions Required: `superuser`
@@ -44,41 +54,23 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 
 `addRoleBaseMgmtCore.sql` creates the base ClassDB role system, which all other ClassDB roles are based on.
 
-#### addClassDBRolesMgmtCore.sql
-- Permissions Required: `superuser`
-
-`addClassDBRolesMgmtCore.sql` creates functions for managing ClassDB users.
-
 #### addUserMgmtCore.sql
 - Permissions Required: `superuser`
 
 `addUserMgmtCore.sql` creates tables for logging information about ClassDB users.
 
-#### initializeDBCore.psql
+#### initializeDBCore.sql
 - Permissions Required: `superuser`
 
-`initializeDBCore.psql` is a psql helper script that runs all of the core database-level installation scripts at once.
-
-
-### Recommend Scripts
-
-#### addDDLActivityLoggingReco.sql
-- Permissions Required: `superuser`
-
-`addDDLActivityLoggingReco.sql` provides DDL statement logging for all ClassDB users. This script installs triggers that record every DDL statement performed by a ClassDB user in `ClassDB.DDLActivity`.
-
-#### addDDLActivityLoggingReco.sql
-- Permissions Required: `superuser`
-
-`addDDLActivityLoggingReco.sql` provides DDL statement logging for all ClassDB users. This script installs triggers that record every DDL statement performed by a ClassDB user in `ClassDB.DDLActivity`.
-
-#### addConnectionActivityLoggingReco.sql
-- Permissions Required: `superuser`
-
-`addConnectionActivityLoggingReco.sql` provides a function to record connections made by ClassDB users to the DBMS in `ClassDB.ConnectionActivity`. This function imports Postgres' external server logs to get connection records. `enableConnectionLoggingReco.psql` must also be run in order for connection logging to function.
+`initializeDBCore.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema.
 
 
 ### Optional Scripts
+
+#### addAllDBOpt.psql
+- Permissions Required: `superuser`
+
+`addAllDBOpt.psql` is a psql helper script that runs all of the optional database-level installation scripts at once.
 
 #### addCatalogMgmtOpt.sql
 - Permissions Required: None
@@ -86,10 +78,43 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 `addCatalogMgmtOpt.sql` provides two helper functions intended to be used by students. These functions provide an easy way for a student to list all tables in a schema, and to get information about all columns in a given table.
 
 
+### Recommend Scripts
+
+#### initializeDBReco.psql
+- Permissions Required: `superuser`
+
+`initializeDBReco.psql` is a psql helper script that runs all of the recommend database-level installation scripts at once.
+
+#### addConnectionActivityLoggingReco.sql
+- Permissions Required: `superuser`
+
+`addConnectionActivityLoggingReco.sql` provides a function to record connections made by ClassDB users to the DBMS in `ClassDB.ConnectionActivity`. This function imports Postgres' external server logs to get connection records. `enableConnectionLoggingReco.psql` must also be run in order for connection logging to function.
+
+#### addConnectionMgmtReco.sql
+- Permissions Required: `superuser`
+
+`addConnectionMgmtReco.sql` provides several function allowing instructors and dbmanagers to monitor and shutdown connections to the Postgres server.
+
+#### addDDLActivityLoggingReco.sql
+- Permissions Required: `superuser`
+
+`addDDLActivityLoggingReco.sql` provides DDL statement logging for all ClassDB users. This script installs triggers that record every DDL statement performed by a ClassDB user in `ClassDB.DDLActivity`.
+
+#### addFrequentViewsReco.sql
+- Permissions Required: `superuser`
+
+`addFrequentViewsReco.sql` provides several views accessible to ClassDB users summarizing user data and activity.
+
+
 
 ## Server-Level
 
 ### Core Scripts
+
+#### addAllServerCore.psql
+- Permissions Required: `superuser`
+
+`addAllServerCore.psql` is a psql helper script that install all of the core server-level components at once.
 
 #### prepareServerCore.sql
 - Permissions Required: `superuser`
@@ -103,13 +128,13 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 
 These roles are explained in detail in the [Roles overview](Roles).
 
-#### addAllServerCore.psql
-- Permissions Required: `superuser`
-
-`addAllServerCore.psql` is a psql helper script that install all of the core server-level components at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
-
 
 ### Recommend Scripts
+
+#### addAllServerReco.psql
+- Permissions Required: `superuser`
+
+`addAllServerReco.psql` is a psql helper script that install all of the recommend server-level components at once.
 
 #### enableConnectionLoggingReco.psql and disableConnectionLoggingReco.psql
 - Permissions Required: `superuser`
