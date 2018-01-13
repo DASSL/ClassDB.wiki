@@ -25,10 +25,10 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 
 
 ## Core Scripts
-There are seven ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. Two additional scripts are provided to install all of the server and database level components, respectively.
 
-### prepareServerCore.sql
-- Level: Server
+### Server-Level
+
+#### prepareServerCore.sql
 - Permissions Required: `superuser`
 
 `prepareServerCore.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
@@ -40,44 +40,54 @@ There are seven ClassDB scripts that are required for ClassDB to function. These
 
 These roles are explained in detail in the [Roles overview](Roles).
 
-### initializeDBCore.sql
-- Level: Database
+#### addAllServerCore.psql
+- Permissions Required: `superuser`
+
+`addAllServerCore.psql` is a psql helper script that install all of the core server-level components at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
+
+### Database-Level
+
+#### initializeDBCore.sql
 - Permissions Required: `superuser`
 
 `initializeDBCore.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema.
 
-### addHelpersCore.sql
+#### addHelpersCore.sql
 - Level: Database
 - Permissions Required: `superuser`
 
 `addHelpers.sql` creates several helper functions that are used internally by ClassDB.
 
-### addRoleBaseMgmtCore.sql
+#### addRoleBaseMgmtCore.sql
 - Level: Database
 - Permissions Required: `superuser`
 
 `addRoleBaseMgmtCore.sql` creates the base ClassDB role system, which all other ClassDB roles are based on.
 
-### addClassDBRolesMgmtCore.sql
+#### addClassDBRolesMgmtCore.sql
 - Level: Database
 - Permissions Required: `superuser`
 
 `addClassDBRolesMgmtCore.sql` creates functions for managing ClassDB users.
 
-### addUserMgmtCore.sql
+#### addUserMgmtCore.sql
 - Level: Database
 - Permissions Required: `superuser`
 
 `addUserMgmtCore.sql` creates tables for logging information about ClassDB users.
 
-### initializeDBCore.psql
+#### initializeDBCore.psql
 - Level: Database
 - Permissions Required: `superuser`
 
-'initializeDBCore.psql' is a helper script that runs all of the core database-level installation scripts at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
+'initializeDBCore.psql' is a psql helper script that runs all of the core database-level installation scripts at once.
+
+## Recommend Scripts
+
+
+
 
 ## Optional Scripts
-There are four optional components provided with ClassDB. These scripts provide useful additions, but are not required for the core functionality of ClassDB.
 
 ### addCatalogMgmt.sql
 - Permissions Required: None
