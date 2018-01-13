@@ -23,10 +23,35 @@ Contains script files for the shelter example schema. More information can be fo
 
 ## src (./src)
 Contains the source code for ClassDB. All files need to install ClassDB are in this folder. More information can be found on the [Scripts](Scripts) page.
-- `./src`
+- `./src/`
+  - `db/`
     - `removeAllFromDB.sql`
-
-
+    - `core/`
+      - `initializeDBCore.sql`
+      - `addAllDBCore.psql`
+      - `addClassDBRolesMgmtCore.sql`
+      - `addClassDBRolesViewsCore.sql`
+      - `addHelpersCore.sql`
+      - `addRoleBaseMgmtCore.sql`
+      - `addUserMgmtCore.sql`
+    - `opt/`
+      - `addAllDBOpt.psql`
+      - `addCatalogMgmtOpt.sql`
+    - `reco/`
+      - `addFrequentViewsReco.sql`
+      - `addAllDBReco.psql`
+      - `addConnectionActivityLoggingReco.sql`
+      - `addConnectionMgmtReco.sql`
+      - `addDDLActivityLoggingReco.sql`
+  - `server/`
+    - `removeAllFromServer.sql`
+    - `core/`
+      - `prepareServerCore.sql`
+      - `addAllServerCore.psql`
+    - `reco/`
+      - `enableConnectionLoggingReco.psql`
+      - `addAllServerReco.psql`
+      - `disableConnectionLoggingReco.psql`
 
 ## tests (./tests)
 This folder contains scripts to test the functionality of ClassDB, along with the privileges sub-folder
