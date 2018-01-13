@@ -102,8 +102,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [User Logging](User-Logging) --**Rollo**
     - [ ] Viewing Registered Users
 
-~~## Version upgrade
+~~## Version upgrade~~
 
-- [ ] [List of changes to make](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
-- [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 2.0.0
-- [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 2.0.0~~
+~~- [ ] [List of changes to make](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**~~
+~~- [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 2.0.0~~
+~~- [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 2.0.0~~
