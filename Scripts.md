@@ -53,31 +53,26 @@ These roles are explained in detail in the [Roles overview](Roles).
 `initializeDBCore.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema.
 
 #### addHelpersCore.sql
-- Level: Database
 - Permissions Required: `superuser`
 
 `addHelpers.sql` creates several helper functions that are used internally by ClassDB.
 
 #### addRoleBaseMgmtCore.sql
-- Level: Database
 - Permissions Required: `superuser`
 
 `addRoleBaseMgmtCore.sql` creates the base ClassDB role system, which all other ClassDB roles are based on.
 
 #### addClassDBRolesMgmtCore.sql
-- Level: Database
 - Permissions Required: `superuser`
 
 `addClassDBRolesMgmtCore.sql` creates functions for managing ClassDB users.
 
 #### addUserMgmtCore.sql
-- Level: Database
 - Permissions Required: `superuser`
 
 `addUserMgmtCore.sql` creates tables for logging information about ClassDB users.
 
 #### initializeDBCore.psql
-- Level: Database
 - Permissions Required: `superuser`
 
 'initializeDBCore.psql' is a psql helper script that runs all of the core database-level installation scripts at once.
