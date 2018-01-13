@@ -69,8 +69,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Uninstall Scripts
 
-- [ ] Ensure any new functions / objects are removed from a ClassDB database by `removeFromDB.sql`
-- [ ] Ensure that `removeFromDB.sql` correctly reassigns user schemas. It will need to use `ClassDB.getSchemaName()`
+- [x] Ensure any new functions / objects are removed from a ClassDB database by `removeFromDB.sql`
+- ~~[ ] Ensure that `removeFromDB.sql` correctly reassigns user schemas. It will need to use `ClassDB.getSchemaName()`~~ Not needed with new role base system
 
 
 ## Documentation
