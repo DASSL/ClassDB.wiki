@@ -24,28 +24,10 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 | `reco` | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
 
 
-## Core Scripts
 
-### Server-Level
+## Database-Level
 
-#### prepareServerCore.sql
-- Permissions Required: `superuser`
-
-`prepareServerCore.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
-
-- `classdb_instructor`
-- `classdb_student`
-- `classdb_dbmanager`
-- `classdb`
-
-These roles are explained in detail in the [Roles overview](Roles).
-
-#### addAllServerCore.psql
-- Permissions Required: `superuser`
-
-`addAllServerCore.psql` is a psql helper script that install all of the core server-level components at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
-
-### Database-Level
+### Core Scripts
 
 #### initializeDBCore.sql
 - Permissions Required: `superuser`
@@ -77,33 +59,66 @@ These roles are explained in detail in the [Roles overview](Roles).
 
 'initializeDBCore.psql' is a psql helper script that runs all of the core database-level installation scripts at once.
 
-## Recommend Scripts
+
+### Recommend Scripts
+
+#### addDDLActivityLoggingReco.sql
+- Permissions Required: `superuser`
+
+`addDDLActivityLoggingReco.sql` provides DDL statement logging for all ClassDB users. This script installs triggers that record every DDL statement performed by a ClassDB user in `ClassDB.DDLActivity`.
+
+#### addDDLActivityLoggingReco.sql
+- Permissions Required: `superuser`
+
+`addDDLActivityLoggingReco.sql` provides DDL statement logging for all ClassDB users. This script installs triggers that record every DDL statement performed by a ClassDB user in `ClassDB.DDLActivity`.
+
+#### addConnectionActivityLoggingReco.sql
+- Permissions Required: `superuser`
+
+`addConnectionActivityLoggingReco.sql` provides a function to record connections made by ClassDB users to the DBMS in `ClassDB.ConnectionActivity`. This function imports Postgres' external server logs to get connection records. `enableConnectionLoggingReco.psql` must also be run in order for connection logging to function.
 
 
+### Optional Scripts
 
-
-## Optional Scripts
-
-### addCatalogMgmt.sql
+#### addCatalogMgmtOpt.sql
 - Permissions Required: None
 
-`addCatalogMgmt.sql` provides two helper functions intended to be used by students. These functions provide an easy way for a student to list all tables in a schema, and to get information about all columns in a given table. It should be run once per database.
+`addCatalogMgmtOpt.sql` provides two helper functions intended to be used by students. These functions provide an easy way for a student to list all tables in a schema, and to get information about all columns in a given table.
 
-### addDDLMonitors.sql
+
+
+## Server-Level
+
+### Core Scripts
+
+#### prepareServerCore.sql
 - Permissions Required: `superuser`
 
-`addDDLMonitors.sql` provides the DDL statement logging for Student users. This facility stores information about the last DDL statement performed and the total number of DDL statements performed by each Student user in the `classdb.student` table. It should be run once per database.
+`prepareServerCore.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
 
-### enableServerLogging.sql
+- `classdb_instructor`
+- `classdb_student`
+- `classdb_dbmanager`
+- `classdb`
+
+These roles are explained in detail in the [Roles overview](Roles).
+
+#### addAllServerCore.psql
 - Permissions Required: `superuser`
 
-`enableServerLogging.sql` modifies the Postgres logging system configuration. These changes cause Postgres to log connections made to the DBMS. It should be run once per Postgres instance.
+`addAllServerCore.psql` is a psql helper script that install all of the core server-level components at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
 
-### addLogMgmt.sql
+
+### Recommend Scripts
+
+#### enableConnectionLoggingReco.psql and disableConnectionLoggingReco.psql
 - Permissions Required: `superuser`
 
-`addLogMgmt.sql` provides connection logging using the external Postgres log file. A procedure is provided to analyze the log file, and store the last connection time and total number of connections for each Student user in `classdb.student`.
-It should be run once per database.
+ `enableConnectionLoggingReco.psql` modifies the Postgres logging system configuration. These changes cause Postgres to log connections made to the DBMS in the external server logs. This is intended to be used with `addConnectionActivityLoggingReco.sql` to log connections made by ClassDB users to the DBMS.
+ `disableConnectionLoggingReco.psql` turns off server connection logging. Thus, it only needs to be run if you want to disable connection logging after running `enableConnectionLoggingReco.psql`.
+ We recomend that psql be used to run these scripts.
+
+
 
 ## Example Schema
 ClassDB also includes an example schema called `Shelter`. This schema contains a system for managing adoptions at a fictional animal shelter. It is intended as an example students can refer to. The schema is read-only for Students, while Instructors and DBManagers have read and write access. This example schema is not required, and is only intended as a teaching aid.
@@ -123,15 +138,17 @@ This script populates the shelter schema with sample data. Any user with write a
 
 This script removes the `shelter` schema and all objects contained within. It should be run once per database.
 
+
+
 ## Uninstall Scripts
 The following scripts are used to remove ClassDB components from a database or instance.
 
-### removeFromDB.sql
+### removeAllFromDB.sql
 
-`removeFromDB.sql` removes all ClassDB database level components from a single database. This includes the ClassDB schema and all contained objects, the catalog management functions, and the DDL monitoring triggers. It also preserves all user schemas by changing their owner from ClassDB to the appropriate user.
+`removeAllFromDB.sql` removes all ClassDB database level components from a single database. This includes the ClassDB schema and all contained objects, the catalog management functions, and the DDL monitoring triggers. It makes efforts to not interfere with user data - user schemas are not removed, and the uninstall will fail if there are user-created objects dervided from ClassDB objects.
 
-### removeFromServer.sql
+### removeAllFromServer.sql
 
-`removeFromServer.sql` removes all ClassDB server level components. This includes all the ClassDB roles. `removeFromDB.sql` must be run on all database ClassDB is installed on before `removeFromServer.sql` can be used.
+`removeAllFromServer.sql` removes all ClassDB server level components. This includes all the ClassDB roles. `removeAllFromDB.sql` must be run on all database ClassDB is installed on before `removeAllFromServer.sql` can be used.
 
 ---
