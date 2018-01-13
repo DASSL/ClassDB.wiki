@@ -25,44 +25,56 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 
 
 ## Core Scripts
-There are five ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. An additional script is provided to help automate this process by executing four of the five required scripts.
+There are seven ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. Two additional scripts are provided to install all of the server and database level components, respectively.
 
-### prepareServer.sql
+### prepareServerCore.sql
+- Level: Server
 - Permissions Required: `superuser`
 
-`prepareServer.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
+`prepareServerCore.sql` performs server level configuration for ClassDB, and should be run once per Postgres instance. It creates the four user roles that are used by ClassDB:
 
-- Instructor
-- Student
-- DBManager
-- ClassDB
+- `classdb_instructor`
+- `classdb_student`
+- `classdb_dbmanager`
+- `classdb`
 
 These roles are explained in detail in the [Roles overview](Roles).
 
-### initializeDB.sql
+### initializeDBCore.sql
+- Level: Database
 - Permissions Required: `superuser`
 
-`initializeDB.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema. It should be run once per database.
+`initializeDBCore.sql` sets appropriate permissions for each ClassDB role on the current database, and creates the ClassDB schema.
 
-### addHelpers.sql
+### addHelpersCore.sql
+- Level: Database
 - Permissions Required: `superuser`
 
-`addHelpers.sql` creates several helper functions that are used internally by ClassDB. It should be run once per database
+`addHelpers.sql` creates several helper functions that are used internally by ClassDB.
 
-### addConnectionMgmt.sql
+### addRoleBaseMgmtCore.sql
+- Level: Database
 - Permissions Required: `superuser`
 
-`addConnectionMgmt.sql` creates functions used to view and terminate user connections. This is used in conjunction with a connection limit for Student users. It should be run once per database.
+`addRoleBaseMgmtCore.sql` creates the base ClassDB role system, which all other ClassDB roles are based on.
 
-### addUserMgmt.sql
+### addClassDBRolesMgmtCore.sql
+- Level: Database
 - Permissions Required: `superuser`
 
-`addUserMgmt.sql` creates all procedures used to manage ClassDB users, and sets up appropriate access controls for user schemas. It should be run once per database.
+`addClassDBRolesMgmtCore.sql` creates functions for managing ClassDB users.
 
-### prepareDB.psql
+### addUserMgmtCore.sql
+- Level: Database
 - Permissions Required: `superuser`
 
-'prepareDB.psql' is a helper script that runs all of the database level installation scripts at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
+`addUserMgmtCore.sql` creates tables for logging information about ClassDB users.
+
+### initializeDBCore.psql
+- Level: Database
+- Permissions Required: `superuser`
+
+'initializeDBCore.psql' is a helper script that runs all of the core database-level installation scripts at once. It uses psql meta-commands to do this, so it must be run using psql. The `.psql` file extension was added to help distinguish it from normal sql scripts.
 
 ## Optional Scripts
 There are four optional components provided with ClassDB. These scripts provide useful additions, but are not required for the core functionality of ClassDB.
