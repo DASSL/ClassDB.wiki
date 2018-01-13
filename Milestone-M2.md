@@ -89,12 +89,12 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [File list](File-List) --**Rollo**
     - [ ] Introduction
     - [ ] Listing and Describing Tables
-    - [ ] [Managing Log Files](Managing-Log-Files) --**Rollo**
+    - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [ ] Managing User Connections
     - [ ] Removing Users
     - [ ] [Roles](Roles) -- **Figueroa**
     - [ ] Schemas
-    - [ ] [Scripts](Scripts) --**Rollo**
+    - [x] [Scripts](Scripts) --**Rollo**
     - [ ] Setup
     - [ ] Student Limitations
     - [ ] Table of Contents
