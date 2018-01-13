@@ -15,8 +15,8 @@ This page list changes that has occurred in each release of ClassDB.
 - Views have been added to display either all ClassDB users or only users of a certain type
 - Many frequent user views have been added allowing ClassDB users to view their activity within the database
 - Several frequent user views have been added to display summaries of student activity to instructors
+- Most user activity views now return activity time stamps at the server's local time
 - ClassDB can now record all instances of DDL and Connection activity from all users
-
 - The uninstall scripts no longer forcefully remove user objects that may depend on ClassDB objects
 - The `src` directory has been reorganized to clarify script usage
 
