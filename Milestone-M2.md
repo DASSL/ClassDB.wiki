@@ -1,4 +1,4 @@
-This page lists the goals and tasks for ClassDB Milestone M2. Tasks completed in this milestone contribute to release/version 1.1.0.
+This page lists the goals and tasks for ClassDB Milestone M2. Tasks completed in this milestone contribute to release/version 2.0.0.
 
 The focus is on fixing issues and making sure the documentation is updated as issues are fixed and features are added. That is, **no code changes without corresponding changes to documentation**.
 
@@ -78,7 +78,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Function-Versus-View-%5BObject-Criteria%5D-(M2))
 - [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
 - [ ] Description of each frequent user view
-- [ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 1.1.
+- [ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Update existing doc pages for M2 (feel free to add links as you start updating a page:
     - [ ] Home
@@ -104,5 +104,5 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Version upgrade
 
 - [ ] [List of changes to make](https://github.com/DASSL/ClassDB/wiki/M1-to-M2-Installation-Updgrade-Changes)  --**Rollo**
-- [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 1.1.0
-- [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 1.1.0 
+- [ ] `portV100Data.sql`: Script to port data from Version 1.0 to Version 2.0.0
+- [ ] `dropV100Objects.sql`: Script to drop Version 1.0 that are no longer used in Version 2.0.0
