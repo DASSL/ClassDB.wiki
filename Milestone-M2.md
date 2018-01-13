@@ -79,6 +79,26 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
 - [ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 1.1.
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
+- [ ] Update existing doc pages for M2 (feel free to add links as you start updating a page:
+    - [ ] Home
+    - [ ] Adding Users
+    - [ ] Changing Passwords
+    - [ ] Credits
+    - [ ] File list
+    - [ ] Introduction
+    - [ ] Listing and Describing Tables
+    - [ ] [Managing Log Files](Managing-Log-Files) --**Rollo**
+    - [ ] Managing User Connections
+    - [ ] Removing Users
+    - [ ] Roles
+    - [ ] Schemas
+    - [ ] Scripts(Scripts) --**Rollo**
+    - [ ] Setup
+    - [ ] Student Limitations
+    - [ ] Table of Contents
+    - [ ] Troubleshooting
+    - [ ] User Logging(User-Logging) --**Rollo**
+    - [ ] Viewing Registered Users
 
 ## Version upgrade
 
