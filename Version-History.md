@@ -12,7 +12,7 @@ This page list changes that has occurred in each release of ClassDB.
 - Changed ClassDB role management API - changes are incompatible with v1.0.0
 - All ClassDB roles are now based on `RoleBase`
 - All instances of ClassDB roles are stored within the same table, reducing code duplication
-- Views have been added to display either all ClassDB users or only users of a certain type (ex. instructors or students)
+- Views have been added to display either all ClassDB users or only users of a certain type
 - Many frequent user views have been added allowing ClassDB users to view their activity within the database
 - Several frequent user views have been added to display summaries of student activity to instructors
 - ClassDB can now record all instances of DDL and Connection activity from all users
