@@ -91,7 +91,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [ ] Managing User Connections
     - [ ] Removing Users
-    - [ ] Roles -- **Figueroa**
+    - [ ] [Roles](Roles) -- **Figueroa**
     - [ ] Schemas
     - [ ] [Scripts](Scripts) --**Rollo**
     - [ ] Setup
