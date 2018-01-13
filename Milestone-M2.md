@@ -79,7 +79,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
 - [ ] Description of each frequent user view
 - ~~[ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.~~
-- [ ] Version history of ClassDB --**Rollo**
+- [ ] [Version history](Version-History) of ClassDB --**Rollo**
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Update existing doc pages for M2 (feel free to add links as you start updating a page:
     - [ ] Home
