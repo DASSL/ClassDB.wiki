@@ -57,7 +57,7 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 #### initializeDBCore.psql
 - Permissions Required: `superuser`
 
-'initializeDBCore.psql' is a psql helper script that runs all of the core database-level installation scripts at once.
+`initializeDBCore.psql` is a psql helper script that runs all of the core database-level installation scripts at once.
 
 
 ### Recommend Scripts
