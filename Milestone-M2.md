@@ -86,7 +86,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Adding Users
     - [ ] Changing Passwords
     - [ ] Credits
-    - [ ] [File list](File-List) --**Rollo**
+    - [x] [File list](File-List) --**Rollo**
     - [ ] Introduction
     - [ ] Listing and Describing Tables
     - [ ] [Managing Log Files](Managing-Log-Files) --**Rollo**
