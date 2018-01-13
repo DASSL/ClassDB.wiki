@@ -5,11 +5,27 @@
 
 _Author: Steven Rollo_
 
-This documents the scripts included in ClassDB. A description of each script, what permissions it requires, and when to use it are provided.
+This documents the scripts included in ClassDB. A description of each script, what permissions it requires, and when to use it are provided. The directory structure of the ClassDB repository is also provided.
 
-## Required Scripts
-There are five ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including
-configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. An additionall script is provided to help automate this process by executing four of the five required scripts.
+## Directory Structure
+The `src` folder is organized in a hierarchy designed to clarify the usage of each ClassDB script. There are two top level directories:
+
+| Name | Description |
+| ---- | ----------- |
+| `db` | The scripts in this folder contain the database-level components of ClassDB. They must be run once per database. |  
+| `server` | The scripts in this folder contain the server-level components of ClassDB. They only need to be ran once per server. |
+
+Each of these directories contains up to three sub-directories. Additionally, each contains the uninstall script for components located in the sub-directories.
+
+| Name | Description |
+| ---- | ----------- |
+| `core` | These scripts install components that are required for ClassDB to function |
+| `opt` | These scripts install components that are useful, but are not necessary to use ClassDB to its full potential |
+| `reco` | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
+
+
+## Core Scripts
+There are five ClassDB scripts that are required for ClassDB to function. These scripts install the core functionality of ClassDB, including configuration of user permissions and procedures to create and manage users. In order to install the required components, you must have access to a superuser account. An additional script is provided to help automate this process by executing four of the five required scripts.
 
 ### prepareServer.sql
 - Permissions Required: `superuser`
