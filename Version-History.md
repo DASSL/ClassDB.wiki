@@ -18,7 +18,7 @@ This page list changes that has occurred in each release of ClassDB.
 - ClassDB can now record all instances of DDL and Connection activity from all users
 
 - The uninstall scripts no longer forcefully remove user objects that may depend on ClassDB objects
-- The `src` has been reorganized to clarify script usage
+- The `src` directory has been reorganized to clarify script usage
 
 
 ## [v1.0.0](https://github.com/DASSL/ClassDB/releases/tag/v1.0.0)
