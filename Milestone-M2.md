@@ -75,11 +75,11 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Documentation
 
-- [ ] Criteria for when an object is a function vs. a view [(link to wip page)](Object-Type-Criteria)
-- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](Schema-Placement-Criteria)
+- [x] Criteria for when an object is a function vs. a view [(link to wip page)](Object-Type-Criteria)
+- [x] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](Schema-Placement-Criteria)
 - [ ] [Description](Frequent-User-Views) of each frequent user view
 - ~~[ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.~~
-- [ ] [Version history](Version-History) of ClassDB --**Rollo**
+- [x] [Version history](Version-History) of ClassDB --**Rollo**
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] Home
