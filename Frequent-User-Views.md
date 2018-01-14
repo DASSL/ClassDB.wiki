@@ -64,7 +64,7 @@ This view displays the total number of tables each student has created. All info
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | `UserName` | `VARCHAR` | The student's user name |
-| `table_count` | `BIGINT` | The number of tables in the student's schema |
+| `StudentTableCount` | `BIGINT` | The number of tables in the student's schema |
 
 
 
