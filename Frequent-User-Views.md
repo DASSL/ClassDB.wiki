@@ -53,16 +53,17 @@ This view displays a list of all tables and views owned by students. All informa
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| `table_schema` | `VARCHAR` | The schema the table is in |
-| `table_name` | `VARCHAR` | The name of the table |
-| `table_type` | `VARCHAR` | The type of the table (table or view) |
+| `UserName` | `VARCHAR` | Student owning the table |
+| `SchemaName` | `VARCHAR` | The schema the table is in |
+| `TableName` | `VARCHAR` | The name of the table |
+| `TableType` | `VARCHAR` | The type of the table (table or view) |
 
 ### `ClassDB.StudentTableCount`
 This view displays the total number of tables each student has created. All information is taken from `ClassDB.Student` and `INFORMATION_SCHEMA.TABLES`.
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| `table_schema` | `VARCHAR` | The student's schema |
+| `UserName` | `VARCHAR` | The student's user name |
 | `table_count` | `BIGINT` | The number of tables in the student's schema |
 
 
