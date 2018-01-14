@@ -108,3 +108,40 @@ This view displays a list of the user's DDL activities by calling `public.getMyD
 | `StatementStartedAt` | `TIMESTAMP` | The time (at local time) the DDL operation was started |
 | `DDLOperation` | `VARCHAR` | The DDL operation the user performed (ex. `CREATE TABLE`) |
 | `DDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the user's DDL operation |
+
+
+### User Connection Activity
+The following three objects return a list of a user's connection activities. All three objects have the same return schema.
+
+#### `ClassDB.getUserConnectionActivity(VARCHAR)` [Instructor]
+This function returns a list of connection activities for a given user.
+
+#### `public.getMyConnectionActivity()` [All Users]
+This function returns a list of connection activities for the invoking user by calling `ClassDB.getUserConnectionActivity()`
+
+#### `public.MyConnectionActivity` [All Users]
+This view displays a list of the user's connection activities by calling `public.getMyConnectionActivity()`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `ConnectionAcceptedAt` | `TIMESTAMP` | The time (at local time) the connection was accepted by the server |
+
+
+### Combined User Activity
+The following three objects return a combined list of a user's connection and DDL activities. All three objects have the same return schema.
+
+#### `ClassDB.getUserActivity(VARCHAR)` [Instructor]
+This function returns a list of connection and DDL activities for a given user.
+
+#### `public.getMyActivity()` [All Users]
+This function returns a list of connection and DDL activities for the invoking user by calling `ClassDB.getUserActivity()`
+
+#### `public.MyActivity` [All Users]
+This view displays a list of the user's connection and DDL activities by calling `public.getMyActivity()`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `ActivityAt` | `TIMESTAMP` | The time (at local time) the activity occured |
+| `ActivityType` | `VARCHAR` | The type of activity - either `DDL` or `Connection` |
+| `DDLOperation` | `VARCHAR` | The DDL operation the user performed (ex. `CREATE TABLE`). Always `NULL` for connection activities |
+| `DDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the user's DDL operation. Always `NULL` for connection activities |
