@@ -49,7 +49,7 @@ This view displays all of the student data from `ClassDB.StudentActivityAll` in 
 | `LastConnectonAt` | `TIMESTAMP` | The time (at local time) of the last connection the student made to the server |
 
 ### `ClassDB.StudentTable`
-This view displays a list of all tables and views owned by students. All information is taken from `ClassDB.Student` and `INFORMATION_SCHEMA.TABLES`.
+This view displays a list of all tables and views owned by students. All information is taken from `pg_catalog.pg_tables` and `pg_catalog.pg_views`.
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
@@ -59,12 +59,12 @@ This view displays a list of all tables and views owned by students. All informa
 | `TableType` | `VARCHAR` | The type of the table (table or view) |
 
 ### `ClassDB.StudentTableCount`
-This view displays the total number of tables each student has created. All information is taken from `ClassDB.Student` and `INFORMATION_SCHEMA.TABLES`.
+This view displays the total number of tables and view each student currently owns. This view uses an aggregate query over `ClassDB.StudentTable` to get the table count.
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | `UserName` | `VARCHAR` | The student's user name |
-| `StudentTableCount` | `BIGINT` | The number of tables in the student's schema |
+| `StudentTableCount` | `BIGINT` | The number of tables and views the student owns |
 
 
 
