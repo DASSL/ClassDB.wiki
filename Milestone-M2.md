@@ -83,7 +83,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] Home
-    - [ ] Adding Users
+    - [ ] Adding Users --**Figueroa**
     - [x] Changing Passwords --**Rollo**
     - [ ] Credits
     - [x] [File list](File-List) --**Rollo**
