@@ -90,7 +90,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Introduction
     - [x] Listing and Describing Tables --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
-    - [ ] Managing User Connections
+    - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] Removing Users
     - [ ] [Roles](Roles) -- **Figueroa**
     - [ ] Schemas
