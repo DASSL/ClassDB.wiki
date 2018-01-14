@@ -95,7 +95,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] [Roles](Roles) -- **Figueroa**
     - [ ] Schemas
     - [x] [Scripts](Scripts) --**Rollo**
-    - [ ] [Setup](Setup) --**Rollo** 
+    - [x] [Setup](Setup) --**Rollo** 
     - [ ] Student Limitations
     - [ ] Table of Contents
     - [ ] Troubleshooting
