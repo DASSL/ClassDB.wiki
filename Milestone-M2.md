@@ -93,7 +93,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] Removing Users
     - [ ] [Roles](Roles) -- **Figueroa**
-    - [x] Schemas --**Rollo**
+    - [x] [Schemas](Schemas) --**Rollo**
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
     - [x] [Student Limitations](Student-Limitations) --**Rollo**
