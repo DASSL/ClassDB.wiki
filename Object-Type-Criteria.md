@@ -1,3 +1,8 @@
+[ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
+
+---
+# Object Type Criteria
+
 ClassDB implements several objects for displaying summary data about the current ClassDB database. These views include instructor focused data, such as listing all recent student activity, and student focused data, such as listing the recent activity for the current user. These objects are implemented as either functions or views based on which users should be allowed access to set of data each object contains. The criteria we used to determine if an object should be a function or a view are listed below.
 
 1) Unless there is a need for the object to be a function, it should be a view. This simplifies development and maintenance of the object. 
