@@ -103,7 +103,7 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 #### addFrequentViewsReco.sql
 - Permissions Required: `superuser`
 
-`addFrequentViewsReco.sql` provides several views accessible to ClassDB users summarizing user data and activity.
+`addFrequentViewsReco.sql` provides several views accessible to ClassDB users summarizing user data and activity. A detailed description of each can be found [here](Frequent-User-Views).
 
 
 

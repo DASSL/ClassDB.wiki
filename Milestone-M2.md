@@ -75,8 +75,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Documentation
 
-- [ ] Criteria for when an object is a function vs. a view [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/Function-Versus-View-%5BObject-Criteria%5D-(M2))
-- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](https://github.com/DASSL/ClassDB/wiki/ClassDB-Schema-Versus-Public-Schema-%5BObject-Criteria%5D-(M2))
+- [ ] Criteria for when an object is a function vs. a view [(link to wip page)](Object-Type-Criteria)
+- [ ] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](Schema-Placement-Criteria)
 - [ ] Description of each frequent user view
 - ~~[ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.~~
 - [ ] [Version history](Version-History) of ClassDB --**Rollo**
@@ -90,7 +90,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Introduction
     - [x] Listing and Describing Tables --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
-    - [ ] Managing User Connections
+    - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] Removing Users
     - [ ] [Roles](Roles) -- **Figueroa**
     - [ ] Schemas
