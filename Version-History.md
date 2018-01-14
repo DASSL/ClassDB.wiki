@@ -5,7 +5,7 @@
 
 _Author: Steven Rollo_
 
-This page list changes that has occurred in each release of ClassDB.
+This page lists changes between each version of ClassDB.
 
 ## [v2.0.0](https://github.com/DASSL/ClassDB/releases/tag/v2.0.0)
 - Resolved many outstanding issues. See [here](https://github.com/DASSL/ClassDB/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22M2+%28V+2.0.0%29%22+) for a full list
