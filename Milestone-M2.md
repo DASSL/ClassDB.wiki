@@ -23,7 +23,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] `addUserMgmt.sql`
   - [x] Tables `DDLActivity` and `ConnectionActivity` --**Murthy**
   - [x] View `User` -- **Kelly**
-- [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
+- [x] `addClassDBRolesMgmt.sql` -- **Figueroa**
   - [x] Views `Instructor`, `Student`, and `DBManager`
 
 **Core Functions**
@@ -34,7 +34,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [x] `dropRole`
 
 **GroupRole-specific Functions** 
-- [ ] `addClassDBRolesMgmt.sql` -- **Figueroa**
+- [x] `addClassDBRolesMgmt.sql` -- **Figueroa**
   - [x] Functions for students  
   - [x] Functions for instructors  
   - [x] Functions for DB managers  
@@ -92,7 +92,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] Removing Users
-    - [ ] [Roles](Roles) -- **Figueroa**
+    - [x] [Roles](Roles) -- **Figueroa**
     - [x] [Schemas](Schemas) --**Rollo**
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
