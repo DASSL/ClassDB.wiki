@@ -5,7 +5,7 @@ This wiki page contains a flowchart representing the proposed checks and corresp
 
 [Exported HTML version](UserandSchemaChecks20180114-2246.html)
 
-## Checks
+## Checks - Outdated
 
 - _Does role 'usr' exist in pg_catalog.pg_roles?_ - Implemented in M1 by calling `classdb.isRoleDefined(roleName)`
   - Sidenote: This function name is now somewhat unclear, may want to rename to something such as `isServerRoleDefined(roleName)`
@@ -39,7 +39,7 @@ classdb_0102=# SELECT * FROM pg_catalog.pg_namespace;
 ```
 See documentation for [`pg_namespace`](https://www.postgresql.org/docs/9.6/static/catalog-pg-namespace.html), and [`pg_authid`](https://www.postgresql.org/docs/9.6/static/catalog-pg-authid.html)
 
-## Actions
+## Actions  - Outdated
 
 - _createRole('usr'...) called_ - Sample call, `'usr'` is the role that is currently being attempted to be added to ClassDB. This is called whenever an Instructor, DBManager, Student is to be created
 
@@ -47,7 +47,7 @@ See documentation for [`pg_namespace`](https://www.postgresql.org/docs/9.6/stati
 
 - _Create schema 'usr' and assign schema to role 'usr'_ - Implemented in M1, No changes needed for M2 (currently)
 
-## Messages
+## Messages  - Outdated
 
 In M1, only `NOTICE`s are raised in _some _non-default scenarios, and the conditions in which they are raised in are not strictly defined. M2 seeks to define when these messages are raised, and document the conditions that led up to them.
 
