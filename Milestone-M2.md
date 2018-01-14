@@ -96,9 +96,9 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Schemas
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
-    - [ ] Student Limitations
+    - [ ] Student Limitations --**Rollo**
     - [ ] Table of Contents
-    - [ ] Troubleshooting
+    - [ ] [Troubleshooting](Troubleshooting) --No updated needed?
     - [x] [User Logging](User-Logging) --**Rollo**
     - [x] Viewing Registered Users --**Rollo**
 
