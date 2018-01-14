@@ -23,6 +23,7 @@
   * [Monitoring user activity](User-Logging)
   * [Managing user connections](Managing-User-Connections)
   * [Managing log files](Managing-Log-Files)
+  * [Using Frequent User Views](Frequent-User-Views)
 * [Troubleshooting](Troubleshooting)
 * [Version History](Version-History)
 * [Release notes](https://github.com/DASSL/ClassDB/releases)
