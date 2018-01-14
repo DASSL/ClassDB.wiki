@@ -100,7 +100,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] Table of Contents
     - [x] [Troubleshooting](Troubleshooting) --No updated needed?
     - [x] [User Logging](User-Logging) --**Rollo**
-    - [x] Viewing Registered Users --**Rollo**
+    - [x] [Viewing Registered Users](Viewing-Registered-Users) --**Rollo**
 
 ~~## Version upgrade~~
 
