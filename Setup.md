@@ -74,10 +74,10 @@ If you want to install individual components instead, see the next sections.
 
 ## Verifying Installation
 The following queries can be used to quickly verify that each component has been installed correctly:
-1. Server Core Components: Executing the following query should return four rows, once matching each role in the `WHERE` clause.
+1. Server Core Components: Executing the following query should return `4`:
 ```sql
-SELECT * FROM pg_roles
-WHERE rolname = 'classdb_instructor
+SELECT COUNT(*) FROM pg_roles
+WHERE rolname = 'classdb_instructor'
    OR rolname = 'classdb_student'
    OR rolname = 'classdb_dbmanager'
    OR rolname = 'classdb';
@@ -98,15 +98,16 @@ WHERE schema_name = 'classdb';
 ```sql
 SELECT COUNT(*)
 FROM pg_event_trigger
-WHERE evtname = 'triggerDDLCommandSqlDrop'
-   OR evtname = 'triggerDDLCommandEnd';
+WHERE evtname = 'triggerddlcommandsqldrop'
+   OR evtname = 'triggerddlcommandend';
 ```
 
-6. Frequent User Views: While connected to the ClassDB datase, the following query should return `8`:
+6. Frequent User Views: While connected to the ClassDB datase, the following query should return `4`:
 ```sql
 SELECT COUNT(*)
 FROM ClassDB.listOwnedObjects('classdb')
-WHERE Schema = 'public';
+WHERE Schema = 'public'
+AND   Kind   = 'View';
 ```
 
 7. Catalog Management Functions: While connected to the ClassDB database, you should be able to execute the functions `public.listTables()` and
