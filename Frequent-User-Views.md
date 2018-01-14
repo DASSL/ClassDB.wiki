@@ -21,7 +21,7 @@ Using these criteria, we developed the solution summarized below:
 
 A summary of the Frequent User Views developed is below. Objects that work together to provide the same `view` are grouped together.
 
-## Instructor and DBManager Views
+## Instructor Views
 
 ### `ClassDB.StudentActivityAll`
 This view displays a list of all students in the current database, along with a summary of their connection and DDL activity. All data is taken from `ClassDB.Student`.
@@ -35,3 +35,76 @@ This view displays a list of all students in the current database, along with a 
 | `LastDDLActivityAt` | `TIMESTAMP` | The time (at local time) the student last performed a DDL operation |
 | `ConnectionCount` | `BIGINT` | The total number of times the student has connected to the server |
 | `LastConnectonAt` | `TIMESTAMP` | The time (at local time) of the last connection the student made to the server |
+
+### `ClassDB.StudentActivityAnon`
+This view displays all of the student data from `ClassDB.StudentActivityAll` in an anonymized fasion. User names are ommitted, and the schema qualification is removed from `LastDDLObject`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `DDLCount` | `BIGINT` | The total number of DDL operations the student has performed |
+| `LastDDLOperation` | `VARCHAR` | The last DDL operation the student performed (ex. `CREATE TABLE`) |
+| `LastDDLObject` | `VARCHAR` | The name of the object modified by the student's last DDL operation. The schema qualification is explicitly removed. |
+| `LastDDLActivityAt` | `TIMESTAMP` | The time (at local time) the student last performed a DDL operation |
+| `ConnectionCount` | `BIGINT` | The total number of times the student has connected to the server |
+| `LastConnectonAt` | `TIMESTAMP` | The time (at local time) of the last connection the student made to the server |
+
+### `ClassDB.StudentTable`
+This view displays a list of all tables and views owned by students. All information is taken from `ClassDB.Student` and `INFORMATION_SCHEMA.TABLES`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `table_schema` | `VARCHAR` | The schema the table is in |
+| `table_name` | `VARCHAR` | The name of the table |
+| `table_type` | `VARCHAR` | The type of the table (table or view) |
+
+### `ClassDB.StudentTableCount`
+This view displays the total number of tables each student has created. All information is taken from `ClassDB.Student` and `INFORMATION_SCHEMA.TABLES`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `table_schema` | `VARCHAR` | The student's schema |
+| `table_count` | `BIGINT` | The number of tables in the student's schema |
+
+
+
+## Views For All ClassDB Users
+
+### User Activity Summary
+The following three objects return a ClassDB user's activity summary. This summary is similar to the one presented in `ClassDB.StudentActivityAll`. All three objects have the same return schema.
+
+#### `ClassDB.getUserActivitySummary(VARCHAR)` [Instructor]
+This function returns the activity summary for the specified user.
+
+#### `public.getMyActivitySummary()` [All Users]
+This function returns the activity summary of the invoking user by calling `ClassDB.getUserActivitySummary()`
+
+#### `public.MyActivitySummary` [All Users]
+This view displays the querying user's activity summary by calling `public.getMyActivitySummary()`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `DDLCount` | `BIGINT` | The total number of DDL operations the student has performed |
+| `LastDDLOperation` | `VARCHAR` | The last DDL operation the student performed (ex. `CREATE TABLE`) |
+| `LastDDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the student's last DDL operation |
+| `LastDDLActivityAt` | `TIMESTAMP` | The time (at local time) the student last performed a DDL operation |
+| `ConnectionCount` | `BIGINT` | The total number of times the student has connected to the server |
+| `LastConnectonAt` | `TIMESTAMP` | The time (at local time) of the last connection the student made to the server |
+
+
+### User DDL Activity
+The following three objects return a list of a user's DDL activities. All three objects have the same return schema.
+
+#### `ClassDB.getUserDDLActivity(VARCHAR)` [Instructor]
+This function returns a list of DDL activities for a given user.
+
+#### `public.getMyDDLActivity()` [All Users]
+This function returns a list of DDL activities for the invoking user by calling `ClassDB.getUserDDLActivity()`
+
+#### `public.MyDDLActivity` [All Users]
+This view displays a list of the user's DDL activities by calling `public.getMyDDLActivity()`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `StatementStartedAt` | `TIMESTAMP` | The time (at local time) the DDL operation was started |
+| `DDLOperation` | `VARCHAR` | The DDL operation the user performed (ex. `CREATE TABLE`) |
+| `DDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the user's DDL operation |
