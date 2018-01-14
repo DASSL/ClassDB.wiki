@@ -80,7 +80,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [x] [Description](Frequent-User-Views) of each frequent user view
 - ~~[ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.~~
 - [x] [Version history](Version-History) of ClassDB --**Rollo**
-- [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
+- [x] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] Home
     - [ ] Adding Users --**Figueroa**
