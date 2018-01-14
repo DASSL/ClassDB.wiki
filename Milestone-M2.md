@@ -47,7 +47,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Views and View-like Functions -- **Rollo**
 [Full sepcifications](https://github.com/DASSL/ClassDB/wiki/Views-and-View-like-Functions-(M2))
-- [ ] Functions
+- [x] Functions
     - [x] ClassDB.getUserActivitySummary(UserName)
     - [x] Public.getMyActivitySummary()
     - [x] ClassDB.getUserDDLActivity(UserName)
@@ -56,7 +56,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] Public.getMyConnectionActivity()
     - [x] ClassDB.getUserActivity(UserName)
     - [x] Public.getMyActivity()
-- [ ] Views
+- [x] Views
     - [x] Public.MyActivitySummary
     - [x] Public.MyDDLActivity
     - [x] Public.MyConnectionActivity
@@ -77,7 +77,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 - [x] Criteria for when an object is a function vs. a view [(link to wip page)](Object-Type-Criteria)
 - [x] Criteria for when an object is placed in the classdb schema vs. the public schema [(link to wip page)](Schema-Placement-Criteria)
-- [ ] [Description](Frequent-User-Views) of each frequent user view
+- [x] [Description](Frequent-User-Views) of each frequent user view
 - ~~[ ] Describe procedure for upgrading from version 1.0 of ClassDB to version 2.0.~~
 - [x] [Version history](Version-History) of ClassDB --**Rollo**
 - [ ] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
