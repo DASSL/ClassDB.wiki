@@ -3,7 +3,7 @@
 ---
 # Schemas
 
-_Author: Andrew Figueroa_
+_Author: Andrew Figueroa, Steven Rollo_
 
 Every user in an instance of ClassDB receives their own [schema](https://www.postgresql.org/docs/9.6/static/ddl-schemas.html "PostgreSQL.org - Schemas"), where they can perform operations on database objects that they have created. By default, this schema is created with the same name as the user's database username. This "personal" schema is referred to as the `$user` schema.
 
