@@ -8,3 +8,5 @@ ClassDB implements several objects for displaying summary data about the current
 
 4) Considering criteria 1 and 2, all objects that are accessible to instructors and students that access objects in the ClassDB schema must be functions. As students cannot access objects in the ClassDB schema, it is necessary to execute these functions as ClassDB.
 
+5) Any object intended for user by end-users, particularly students, should be accessible as a view. If the object requires elevated permissions, it is acceptable to create both a function, and a view that queries that function.
+
