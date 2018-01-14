@@ -84,7 +84,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] Home
     - [ ] Adding Users
-    - [ ] Changing Passwords
+    - [x] Changing Passwords --**Rollo**
     - [ ] Credits
     - [x] [File list](File-List) --**Rollo**
     - [ ] Introduction
@@ -93,12 +93,12 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] Removing Users
     - [ ] [Roles](Roles) -- **Figueroa**
-    - [ ] Schemas
+    - [x] Schemas --**Rollo**
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
-    - [ ] Student Limitations --**Rollo**
+    - [x] [Student Limitations](Student-Limitations) --**Rollo**
     - [ ] Table of Contents
-    - [ ] [Troubleshooting](Troubleshooting) --No updated needed?
+    - [x] [Troubleshooting](Troubleshooting) --No updated needed?
     - [x] [User Logging](User-Logging) --**Rollo**
     - [x] Viewing Registered Users --**Rollo**
 
