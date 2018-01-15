@@ -14,7 +14,7 @@ Successful execution of each user-creation function ensures that the user being 
 - Has a schema that they own assigned to them
 - Is recorded internally by ClassDB.
 
-Depending on the function arguments given, this may involve ClassDB creating a server role and database schema for the new user.
+Depending on the function arguments given, and state of the server and database that an instance of ClassDB is running on, this may involve ClassDB creating a server role and database schema for the new user.
 
 Regardless of the group role(s) they are a part of, every user name must be unique among all users/roles on the server, even among users/roles not created through ClassDB. By default, role names are not case sensitive internally, and are folded down to lowercase. A user name may be enclosed in double quotes to preserver case. See [Postgres documentation](https://www.postgresql.org/docs/9.6/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers. In either case, clients will require the case to match what is stored internally.
 
