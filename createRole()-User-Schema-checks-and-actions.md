@@ -1,9 +1,9 @@
 This wiki page contains a flowchart representing the proposed checks and corresponding actions that will be done during the creation of a ClassDB user/role in M2.
 
 ## Flow chart
-![Flowchart.png](UpdatedUserandSchemaChecks20180114-1909EST.png)
+![Flowchart.png](createRoleFlowchart.png)
 
-[Exported HTML version](UpdatedUserandSchemaChecks20180114-1909EST.html)
+[Exported HTML version](createRoleFlowchart.html)
 
 ## Checks - Outdated
 
