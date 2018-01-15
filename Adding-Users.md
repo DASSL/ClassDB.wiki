@@ -5,15 +5,66 @@
 
 _Authors: Andrew Figueroa, Sean Murthy_
 
-ClassDB provides three functions to add database users: one for each [user role ClassDB defines](Roles). The functions are located in the `classdb` schema and can be executed by Instructors and DBManagers.
+ClassDB provides three functions to add users to an instance of ClassDB: one for each [group role ClassDB defines](Roles). The functions are located in the `classdb` schema and can be executed by instructors and DB managers. All three functions have an identical set of parameters.
 
-Each user-creation function creates a user on the server in which ClassDB is installed and makes the new user a member of the corresponding role. It also creates a [`$user` schema](https://github.com/DASSL/ClassDB/wiki/Schemas "ClassDB Wiki - Schemas") for each user within the database where the function is executed, assigns appropriate privileges for the user on that schema, and appropriately registers them in an internal table ClassDB maintains.
+Successful execution of each user-creation function ensures that the user being created:
 
-Regardless of the role, every user name must be unique among all users on the server, even among users not created through ClassDB. By default, user names are not case sensitive internally, and are folded down to lowercase. A user name may be enclosed in double quotes to preserver case. See [Postgres documentation](https://www.postgresql.org/docs/9.6/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers. In either case, clients will require the case to match what is stored internally.
+- Exists on the server in which ClassDB is installed
+- Has appropriate privileges for their group role
+- Has a schema that they own assigned to them
+- Is recorded internally by ClassDB.
 
-In all cases, an initial password may be optionally supplied. If the initial password is not supplied, it is set to the same value as the user name. Whether an explicit initial password is provided or a default initial password is used, every user should [change their password](Changing Passwords) soon after first log in.
+Depending on the function arguments given, this may involve ClassDB creating a server role and database schema for the new user.
 
-## Instructors
+Regardless of the group role(s) they are a part of, every user name must be unique among all users/roles on the server, even among users/roles not created through ClassDB. By default, role names are not case sensitive internally, and are folded down to lowercase. A user name may be enclosed in double quotes to preserver case. See [Postgres documentation](https://www.postgresql.org/docs/9.6/static/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS) for details on user names and other PostgreSQL identifiers. In either case, clients will require the case to match what is stored internally.
+
+If the user being created does not exist on the server, then ClassDB will create a server role and set a password for the user. An initial password may be optionally supplied. If an initial password is not supplied, the user's password is set to the same value as the user name. Whether an explicit initial password is provided or a default initial password is used, every user should [change their password](Changing-Passwords) soon after first log in.
+
+To remove users that were added to ClassDB, see [Removing Users](Removing-Users). Otherwise, to only revoke the ClassDB group roles that have been assigned to them, see [Revoking Roles](Revoking-Roles).
+
+## Functions
+
+The following are partial definitions of the three functions used to create users. Data types of parameters may have been modified from their internal referential representation to their effective types.
+
+```
+ClassDB.createStudent(userName VARCHAR(63),
+                      fullName VARCHAR,
+                      schemaName VARCHAR(63) DEFAULT NULL,
+                      extraInfo VARCHAR DEFAULT NULL,
+                      okIfRoleExists BOOLEAN DEFAULT TRUE,
+                      okIfSchemaExists BOOLEAN DEFAULT TRUE,
+                      initialPwd VARCHAR(128) DEFAULT NULL)
+
+ClassDB.createInstructor(userName VARCHAR(63),
+                         fullName VARCHAR,
+                         schemaName VARCHAR(63) DEFAULT NULL,
+                         extraInfo VARCHAR DEFAULT NULL,
+                         okIfRoleExists BOOLEAN DEFAULT TRUE,
+                         okIfSchemaExists BOOLEAN DEFAULT TRUE,
+                         initialPwd VARCHAR(128) DEFAULT NULL)
+
+ClassDB.createDBManager(userName VARCHAR(63),
+                        fullName VARCHAR,
+                        schemaName VARCHAR(63) DEFAULT NULL,
+                        extraInfo VARCHAR DEFAULT NULL,
+                        okIfRoleExists BOOLEAN DEFAULT TRUE,
+                        okIfSchemaExists BOOLEAN DEFAULT TRUE,
+                        initialPwd VARCHAR(128) DEFAULT NULL)
+```
+
+## Parameters
+
+| Parameter Name     | Effective Data Type | Default Value                 | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|--------------------|---------------------|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `userName`         | `VARCHAR(63)`       | None - **required parameter** | The username that the user will use to connect to the server instance. This value should follow the rules for SQL Identifiers in Postgres.<br/><br/>If a no server role matches `userName`, then a server role is created with this name.<br/><br/>If a server role matching `userName` does exists on the server, then if `okIfRoleExists` is false, an EXCEPTION is raised. Otherwise, if `okIfRoleExists` is true, the function will raise a NOTICE, but continue creating the user.<br/><br/>Regardless of the value of `okIfRoleExists`, if the role already exists on the server, the password for the role is not changed.                                                                                            |
+| `fullName`         | `VARCHAR`           | None - **required parameter** | The user's given name, or some other identifying information that should be stored for later reference.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `schemaName`       | `VARCHAR(63)`       | `NULL`                        | The name of the schema that should be assigned to the user being created. This value should follow the rules for SQL Identifiers in Postgres. If `NULL`, the default value, then `userName` is used as the schema name.<br/><br/>If a schema matching `schemaName` does not exists in the database ClassDB is installed in, it is created and ownership of the schema is assigned to the role matching `userName`.<br/><br/>If a schema matching `schemaName` does exist in the databse, then if `okIfSchemaExists` is false, an EXCEPTION is raised. Otherwise, if `okifSchemaExists` is true, then it is verified that the user being created has ownership of that schema. If they do not, an EXCEPTION is raised. |
+| `extraInfo`        | `VARCHAR`           | `NULL`                        | Any additional information that is desired to be stored.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `okIfRoleExists`   | `BOOLEAN`           | `TRUE`                        | If TRUE, then no EXCEPTION is raised by the function if a role matching `userName` already exists on the server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `okIfSchemaExists` | `BOOLEAN`           | `TRUE`                        | If TRUE, then no EXCEPTION is raised by the function if a schema matching `schemaName` already exists on the server AND the role matching `userName` is the owner of the schema.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `initialPwd`       | `VARCHAR(128)`      | `NULL`                        | An initial password to set for the role. If NULL, the default value, then the folded value of `userName` is used as the initial password. This value is only used if a server role is created by ClassDB, so if the role already existed on the server, then the password for the role is not modified.                                                                                                                                                                                                                                                                                                                                                                                               |
+
+## Examples
 
 Function `createInstructor` creates an Instructor. This function takes three parameters:
 
@@ -21,7 +72,6 @@ Function `createInstructor` creates an Instructor. This function takes three par
 - `instructorName` - **Required** - The instructor's given name. This name is stored for later reference
 - `initialPwd` - **Optional** - The instructor's initial password
 
-### Examples
 Execute the following query to create an instructor with username "caldwellj", given name "Jessica Caldwell", and the default initial password (their username).
 
 ```
