@@ -60,93 +60,60 @@ ClassDB.createDBManager(userName VARCHAR(63),
 | `fullName`: `VARCHAR`                 | None - **required parameter** | The user's given name, or some other identifying information that should be stored for later reference.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `schemaName`: `VARCHAR(63)`           | `NULL`                        | The name of the schema that should be assigned to the user being created. This value should follow the rules for SQL Identifiers in Postgres. If `NULL`, the default value, then `userName` is used as the schema name.<br/><br/>If a schema matching `schemaName` does not exists in the database ClassDB is installed in, it is created and ownership of the schema is assigned to the role matching `userName`.<br/><br/>If a schema matching `schemaName` does exist in the databse, then if `okIfSchemaExists` is false, an EXCEPTION is raised. Otherwise, if `okifSchemaExists` is true, then it is verified that the user being created has ownership of that schema. If they do not, an EXCEPTION is raised. |
 | `extraInfo`: `VARCHAR`                | `NULL`                        | Any additional information that is desired to be stored.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `okIfRoleExists`: `BOOLEAN`           | `TRUE`                        | If TRUE, then no EXCEPTION is raised by the function if a role matching `userName` already exists on the server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `okIfSchemaExists`: `BOOLEAN`         | `TRUE`                        | If TRUE, then no EXCEPTION is raised by the function if a schema matching `schemaName` already exists on the server AND the role matching `userName` is the owner of the schema.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `initialPwd`: `VARCHAR(128)`          | `NULL`                        | An initial password to set for the role. If NULL, the default value, then the folded value of `userName` is used as the initial password. This value is only used if a server role is created by ClassDB, so if the role already existed on the server, then the password for the role is not modified.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `okIfRoleExists`: `BOOLEAN`           | `TRUE`                        | If `TRUE`, then no EXCEPTION is raised by the function if a role matching `userName` already exists on the server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `okIfSchemaExists`: `BOOLEAN`         | `TRUE`                        | If `TRUE`, then no EXCEPTION is raised by the function if a schema matching `schemaName` already exists on the server AND the role matching `userName` is the owner of the schema.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `initialPwd`: `VARCHAR(128)`          | `NULL`                        | An initial password to set for the role. If `NULL`, the default value, then the folded value of `userName` is used as the initial password. This value is only used if a server role is created by ClassDB, so if the role already existed on the server, then the password for the role is not modified.                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 ## Examples
 
-Function `createInstructor` creates an Instructor. This function takes three parameters:
+To create an instructor with a username of "caldwellj" and a given name of "Jessica Caldwell", the following query can be run:
 
-- `instructorUserName` - **Required** - The username the instructor will use to connect to the server instance
-- `instructorName` - **Required** - The instructor's given name. This name is stored for later reference
-- `initialPwd` - **Optional** - The instructor's initial password
-
-Execute the following query to create an instructor with username "caldwellj", given name "Jessica Caldwell", and the default initial password (their username).
-
-```
-SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell');
+```sql
+SELECT ClassDB.createInstructor('caldwellj', 'Jessica Caldwell');
 ```
 
-Execute the following query to create the same user as above, but with an initial password of "LV8jzugmfFBF":
+Assuming that the server-level role and database schema did not exist prior to running the query, the following will be true after executing:
 
-```
-SELECT classdb.createInstructor('caldwellj', 'Jessica Caldwell', 'LV8jzugmfFBF');
-```
+- A server-level role 'caldwellj' was [created with LOGIN privileges](https://www.postgresql.org/docs/9.6/static/sql-createrole.html) and a password of 'caldwellj'
+- The role was granted the [`classdb_instructor` privilege](Roles)
+- A [schema](https://www.postgresql.org/docs/9.6/static/ddl-schemas.html) named 'caldwellj' was created in the database, and the recently created role 'caldwellj' was assigned ownership of this schema
+- The instructor is recorded within ClassDB, and will now show up [in corresponding views](https://github.com/DASSL/ClassDB/wiki/Viewing-Registered-Users)
 
-In both the examples shown above, the user name is not case sensitive. To make the user name case-sensitive instead, execute the following query. This instructor will need to use the exact string `CaldwellJ` as user name at log in:
+If we wanted to be sure that the server-level role and database schema did not exist prior to creating the user, the following query can be run instead:
 
-```
-SELECT classdb.createInstructor('"CaldwellJ"', 'Jessica Caldwell', 'LV8jzugmfFBF');
-```
-
-## Students
-Function `createStudent` creates a Student. This function takes four parameters:
-
-- `studentUserName` - **Required** - The username the student will use to connect to the server instance
-- `studentName` - **Required** - The student's given name. This name is stored for later reference
-- `schoolID` - **Optional** - The school issued ID assigned to the Student. If provided, it is stored for later reference
-- `initialPwd` - **Optional** - The student's initial password
-
-### Examples
-Execute the following query to create a student with username "bell001", given name "Emmett Bell", no school-issued ID, and the default initial password (their username).
-
-```
-SELECT classdb.createStudent('bell001', 'Emmett Bell');
+```sql
+SELECT ClassDB.createInstructor('caldwellj', 'Jessica Caldwell', NULL, NULL, FALSE, FALSE);
 ```
 
-Execute the following query to create the same user as above, but with a school-issued ID "B584452" and the default initial password:
+If the server role `caldwellj` or the database schema `caldwellj` already existed, then running the query would raise an EXCEPTION.
 
-```
-SELECT classdb.createStudent('bell001', 'Emmett Bell', 'B584452');
-```
+To create a student named "Emmett Bell" with a username of "bell001", while storing their email address in extra info, the following query can be run:
 
-Execute the following query to create the same student, but with an initial password of "w18nwMcK&606":
-
+```sql
+SELECT ClassDB.createStudent('bell001', 'Emmett Bell', NULL, 'bell001@example.edu');
 ```
-SELECT classdb.createStudent('bell001', 'Emmett Bell', 'B584452', 'w18nwMcK&606');
-```
+To also assign them a default password of "changeMe" (all passwords are case-sensitive) while still allowing the server role and schema to exist prior, use:
 
-Finally, execute the following query to create the same student with the same explicit initial password, but not provide a school-issued ID:
-
-```
-SELECT classdb.createStudent('bell001', 'Emmett Bell', NULL, 'w18nwMcK&606');
+```sql
+SELECT ClassDB.createStudent('bell001', 'Emmett Bell', NULL, 'bell001@example.edu', TRUE, TRUE, 'changeMe');
 ```
 
-## DBManagers
+In both the examples shown above, the userName parameter did not preserve case, so running:
 
-Function `createDBManager` creates a DBManager. This function takes two parameters:
-
-- `managerUserName` - **Required** - The username the dbmanager will use to connect to the server instance
-- `initialPwd` - **Optional** - The dbmanager's initial password
-
-### Examples
-Execute the following query to create a dbmanager with username "martine", and the default initial password (their username).
-
-```
-SELECT classdb.createDBManager('martine');
+```sql
+SELECT ClassDB.createInstructor('CaldwellJ', 'Jessica Caldwell');
 ```
 
-Execute the following query to create the same user as above, but with an initial password of "Cid8&88#M8Y8":
+Would have still created a server role and database schema named `caldwellj`. This is due to folding that occurs with SQL identifiers. To preserve case, double quotes should be used inside of the outer single quotes:
 
-```
-SELECT classdb.createDBManager('martine', 'Cid8&88#M8Y8');
+```sql
+SELECT ClassDB.createInstructor('"CladwellJ"', 'Jessica Caldwell');
 ```
 
-In both the examples shown above, the user name is not case sensitive. To make the user name case-sensitive instead, execute the following query. This dbmanager will need to use the exact string `Martine` as user name at log in:
+This would create a server role and database schema named `CaldwellJ`.
 
-```
-SELECT classdb.createDBManager('"Martine"', 'Cid8&88#M8Y8');
-```
+Creating DB managers follows an identical pattern to creating instructors and students, just with the use of the `createDBManager()` function instead.
+
+It is possible to assign multiple group roles to a user. To do so, simply run the appropriate `createStudent()`, `createInstructor()`, or `createDBManager()` functions in any order. Note that it is necessary for the `okIfRoleExists` and `okIfSchemaExists` to be `TRUE` when assigning a second (or third) role.
 
 ***
