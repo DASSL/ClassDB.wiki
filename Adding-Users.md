@@ -116,4 +116,14 @@ Creating DB managers follows an identical pattern to creating instructors and st
 
 It is possible to assign multiple group roles to a user. To do so, simply run the appropriate `createStudent()`, `createInstructor()`, or `createDBManager()` functions in any order. Note that it is necessary for the `okIfRoleExists` and `okIfSchemaExists` to be `TRUE` when assigning a second (or third) role.
 
+## Additional Info and Troubleshooting
+
+Internally, all three functions call the `ClassDB.createRole()` function, and then perform specific tasks for the group role that the user is being placed into. This `ClassDB.createRole()` function takes in a similar set of parameters from the three functions detailed above, but also adds an `isTeam` BOOLEAN parameter, which is `FALSE` when creating users, the functionality behind this extra parameter is currently not implemented in Version 2.0.
+
+Although `ClassDB.createRole()` is never called by the end-user, analyzing the checks and messages it outputs can be useful in evaluating ClassDB's behavior, and determining the possible cause of any errors that occur. In order to facilitate this process, a flowchart has been created that shows this sequence of checks and the events that occur as a result:
+
+_Click on image to view in full size_
+
+[![createRoleFlowchart](createRoleFlowchart_small.png)](createRoleFlowchart.png)
+
 ***
