@@ -98,7 +98,7 @@ To also assign them a default password of "changeMe" (all passwords are case-sen
 SELECT ClassDB.createStudent('bell001', 'Emmett Bell', NULL, 'bell001@example.edu', TRUE, TRUE, 'changeMe');
 ```
 
-In both the examples shown above, the userName parameter did not preserve case, so running:
+In the examples shown above, the userName parameter did not preserve case, so running:
 
 ```sql
 SELECT ClassDB.createInstructor('CaldwellJ', 'Jessica Caldwell');
