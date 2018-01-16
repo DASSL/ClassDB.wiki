@@ -120,7 +120,7 @@ It is possible to assign multiple group roles to a user. To do so, simply run th
 
 Internally, all three functions call the `ClassDB.createRole()` function, and then perform specific tasks for the group role that the user is being placed into. This `ClassDB.createRole()` function takes in a similar set of parameters from the three functions detailed above, but also adds an `isTeam` `BOOLEAN` parameter, which is always `FALSE` when creating users. The functionality behind this extra parameter is not yet implemented in ClassDB.
 
-Although `ClassDB.createRole()` is never called by the end-user, analyzing the checks and messages it outputs can be useful in evaluating ClassDB's behavior, and determining the possible cause of any errors that occur during user creation. In order to facilitate this process, a flowchart has been created that shows this sequence of checks and the events that occur as a result:
+Although `ClassDB.createRole()` is never directly called by the end-user, analyzing the checks it performs and the messages it outputs can be useful in evaluating ClassDB's behavior.  It can also be used to determine the possible cause of any errors that occur during user creation. In order to facilitate this process, a flowchart has been created that shows this sequence of checks and the events that occur as a result:
 
 _Click on image to view in full size_
 
