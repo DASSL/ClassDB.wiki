@@ -124,6 +124,6 @@ Although `ClassDB.createRole()` is never directly called by the end-user, analyz
 
 _Click on image to view in full size_
 
-[![createRoleFlowchart](createRoleFlowchart_small.png)](createRoleFlowchart.png)
+[![createRoleFlowchart](ClassDBRoleCreationProcess_small.png)](ClassDBRoleCreationProcess.png)
 
 ***
