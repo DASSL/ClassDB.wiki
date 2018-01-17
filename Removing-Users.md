@@ -5,60 +5,60 @@
 
 _Authors: Andrew Figueroa, Steven Rollo_
 
-Users can be removed by calling the appropriate ClassDB function for the type of user being removed. Dropping a user will drop their `$user` schema and the objects contained within, remove them from the server, and unregister them from the classdb.Instructor or classdb.Student tables if appropriate. It is not possible to remove the role that is currently being used. To remove the last ClassDB user (which will be an Instructor or DBManager), it is necessary to call the appropriate drop function from the role that ran the setup script or a superuser.
+Users can be removed by calling the appropriate ClassDB function for the type of user being removed. These are `dropStudent()`, `dropInstructor()`, and `dropDBManager()`, for students, instructors, and DB managers respectively. However, there remain two important decisions that have to be made when removing a user:
 
-## Instructors
+- What should be done with the server role associated with their user name?
+- What should be done with their assigned schema and any other objects they may own?
 
-Instructors can be dropped by calling the `dropInstructor()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
+ClassDB allows the end-user to decide what should be done for each of these two questions. Regardless of the decision made, successful execution of one of the drop user functions will mean that the user is no longer registered as a user in ClassDB's records.
 
-- `userName` - The user name of the Instructor that is being removed
+Before dropping a user, it is a good idea to ensure that they do not have any connections to the database that ClassDB is installed in. See [Managing User Connections](Managing-User-Connections) for information on viewing currently connected users.
 
-To remove an Instructor with a user name of "caldwellj", the following query should be executed:
 
-```sql
-SELECT classdb.dropInstructor('caldwellj');
-```
+## Removing From Server
 
-Removing an Instructor will also remove their entry from the `classdb.Instructor` table (unregistering them), and drop their `$user` schema. If the Instructor owned any objects that were not in their `$user` schema (such as those in the `public` schema), those objects will become "orphans", and ownership of those objects will be passed onto the ClassDB_Instructor role.
+Although under all circumstances, successfully dropping a user removes them from ClassDB's records, it may be desired to keep their server-level roles. This can be chosen by through the value of the `dropFromServer` parameter. If `FALSE`, the default value, then the server-level role for the user being dropped is kept. Otherwise, if it set to `TRUE`, then the server-level role is dropped in addition to the user being removed from ClassDB's records.
 
-## Students
+If the `dropFromServer` option is TRUE, then is not possible to drop the role that is currently being used to perform the drop. This means that to remove the last ClassDB user (which will be an instructor or DB manager), it is necessary to call the appropriate drop function from the role that ran the setup script or a superuser.
 
-Students can be dropped by calling the `dropStudent()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
+Removing the server-level role from a user also restricts the options available for object disposition, namely, the `as_is` and `drop` options are no longer available, since those require the server-level role to continue existing. Instead `drop_c` or one of the assign options must be used.
 
-- `userName` - The user name of the Student that is being removed
+In some cases it may not be possible to also drop the server-level role from the user, such as if their role owns objects located in other databases.
 
-To remove a Student with a user name of "bell001", the following query should be executed:
+## Object Disposition
 
-```sql
-SELECT classdb.dropStudent('bell001');
-```
+Rather than always dropping all of the objects owned by the user being dropped, ClassDB offers several options to decide what to do with these objects. These are specified with the `objectDisposition` parameter when calling one of the drop user functions, and the `newObjectsOwnerName` parameter if `assign` is used as the object disposition option.
 
-Removing a Student will also remove their entry from the `classdb.Student` table (unregistering them), and drop their `$user` schema.
+| Option     | Description                                                                                                                                                                                |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `as_is`    | Do nothing with the objects that are owned by the user, leaving them as the owner of these objects. This can only be used if `dropFromServer` is `FALSE`.                                    |
+| `drop`     | Restrictively drops the objects owned by the user, meaning objects which are depended on by any other database objects are not dropped. This can only be used if `dropFromServer` is `FALSE` |
+| `drop_c`   | Drop Cascade: In addition to dropping objects that the user owns, also drops objects that depend on any objects that the user owns                                                                       |
+| `assign`   | Reassigns objects owned by the user being dropped to the role specified by the `newObjectsOwnerName` parameter                                                                             |
+| `assign_i` | Reassigns objects owned by the user being dropped to the `classdb_instructor` role                                                                                                         |
+| `assign_m` | Reassigns objects owned by the user being dropped to the `classdb_dbmanager` role                                                                                                          |
 
-### Dropping all students
+Underscores (`_`) can be replaced with dashes (`-`) for any of the options that contain them. Additionally, `assign` can be replaced with `xfer`. For example, `drop_c` and `drop-c` are equivalent and `assign_i` and `xfer_i` are equivalent.
 
-In order to easily remove all students registered in an instance of ClassDB, a function for dropping all Students has been provided: `dropAllStudents()`. This function does not take any parameters and can be run by either an Instructor or DBManager.
+Note when using `drop_c`: Due to the nature of the cascade option and the fact that the object disposition is carried out under the execution context of the `classdb` role, using the `drop_c` option can lead to the possibility of dropping of objects that might want to be maintained.
 
-It can be run by executing the following query:
+## Examples
 
-```sql
-SELECT classdb.dropAllStudents();
-```
-
-Only students registered in the current ClassDB database will be removed.
-
-## DBManagers
-
-DBManagers can be dropped by calling the `dropDBManager()` function. This function takes one parameter, which follows the case sensitivity rules described in the [Adding Users](Adding-Users) documentation:
-
-- `userName` - The user name of the DBManager that is being removed
-
-To remove a DBManager with a user name of "martine", the following query should be executed:
+To drop a student from ClassDB that has a user name of `bell001`:
 
 ```sql
-SELECT classdb.dropDBManager('martine');
+SELECT ClassDB.dropStudent('bell001');
 ```
 
-Removing a DBManager will also drop their `$user` schema.
+This would remove the corresponding entry in ClassDB, and reassign ownership of the objects owned by the `bell001` role to the `classdb_instructor` role, but leave a server-level role named `bell001`.
+
+To also remove the `bell001` role from the server, the following should be run instead:
+
+```sql
+SELECT ClassDB.dropStudent('bell001', TRUE);
+```
+
+All functions follow the case sensitivity rules described in the [Adding Users](Adding-Users) documentation.
+
 
 ***
