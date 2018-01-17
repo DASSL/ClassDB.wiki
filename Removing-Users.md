@@ -5,7 +5,7 @@
 
 _Authors: Andrew Figueroa, Steven Rollo_
 
-Users can be removed by calling the appropriate ClassDB function for the type of user being removed. These are `dropStudent()`, `dropInstructor()`, and `dropDBManager()`, for students, instructors, and DB managers respectively. However, there remain two important decisions that have to be made when removing a user:
+Users can be removed by calling the appropriate ClassDB function for the type of user being removed. These are `ClassDB.dropStudent()`, `ClassDB.dropInstructor()`, and `ClassDB.dropDBManager()`, for students, instructors, and DB managers respectively. However, there remain two important decisions that have to be made when removing a user:
 
 - What should be done with the server role associated with their user name?
 - What should be done with their assigned schema and any other objects they may own?
