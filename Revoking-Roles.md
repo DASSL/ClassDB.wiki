@@ -40,13 +40,13 @@ The following would revoke the student role from a user with a user name of 'bel
 SELECT ClassDB.revokeStudent('bell001');
 ```
 
-Suppose there was a multi-role user with the user name of 'martinl', who was both a Student and DBManager (the most common scenario). If we wanted to only revoke the DBManager role from the user, then only the following statement would be run:
+Suppose there was a multi-role user with the user name of 'martinl', who was both a Student and DBManager (the most common scenario). To only revoke the DBManager role from the user, then only the following statement should be run:
 
 ```sql
 SELECT ClassDB.revokeDBManager('martinl')
 ```
 
-The user would no longer have DB manager privileges, but maintain their student privileges.
+After running the statement, the user would no longer have DB manager privileges within ClassDB, but would maintain their student privileges.
 
 All functions follow the case sensitivity rules described in the [Adding Users](Adding-Users) documentation.
 
