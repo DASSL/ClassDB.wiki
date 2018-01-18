@@ -52,6 +52,8 @@ All functions follow the case sensitivity rules described in the [Adding Users](
 
 ## Additional Notes
 
+In order to revoke the role from a user, the corresponding server-level role should exist, they must be a user that is known to ClassDB, and they must have the corresponding role that is being attempted to be revoked. Otherwise, a corresponding NOTICE will be raised. For more information on determining whether this is true or not, see the [Viewing Registered Users](Viewing-Registered-Users) page.
+
 With an unmodified installation of ClassDB, only users who are registered as one of ClassDB's group roles are able to connect to a database that ClassDB is installed in. ([Superusers](https://www.postgresql.org/docs/current/static/sql-createrole.html) are always able to connect to any database.) This means that if all ClassDB group roles have been revoked from a user, they will not be able to connect a database where ClassDB is installed, even if their server-role still exists and they are registered within ClassDB as a known user. To restore their access, they can be re-granted a ClassDB group role through the [user creation process](Adding-Users), or they can be [manually granted the `CONNECT` privilege](https://www.postgresql.org/docs/9.6/static/sql-grant.html) on the database by a superuser or the database owner.
 
 ***
