@@ -9,7 +9,7 @@ Revoking a role involves revoking one of the group roles that the user had assig
 
 After a user has a group role successfully revoked, they will still appear in the `User` view, but will not show as having the group role that was revoked, nor will they appear in the corresponding `Student`, `Instructor`, or `DBManager` view.
 
-In ClassDB, revoking a role from a user _only _involves removing the privileges (and possibly restrictions, in the case of students) that correspond to one of [ClassDB's group roles](Roles) that the user had assigned to them.
+In ClassDB, revoking a role from a user _only_ involves removing the privileges (and possibly restrictions, in the case of students) that correspond to one of [ClassDB's group roles](Roles) that the user had assigned to them.
 
 To do any of the following, the user must be [dropped](Dropping-Roles) instead:
 
