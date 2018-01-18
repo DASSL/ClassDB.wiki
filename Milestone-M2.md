@@ -92,7 +92,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] [Removing Users](Removing-Users) --**Figueroa**
-    - [ ] Revoking Roles - _New page_ --**Figueroa**
+    - [ ] [Revoking Roles](Revoking-Roles) - _New page_ --**Figueroa**
     - [x] [Roles](Roles) -- **Figueroa**
     - [x] [Schemas](Schemas) --**Rollo**
     - [x] [Scripts](Scripts) --**Rollo**
