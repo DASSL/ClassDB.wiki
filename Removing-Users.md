@@ -5,7 +5,7 @@
 
 _Authors: Andrew Figueroa, Steven Rollo_
 
-Users can be removed by calling the appropriate ClassDB function for the type of user being removed. These are `ClassDB.dropStudent()`, `ClassDB.dropInstructor()`, and `ClassDB.dropDBManager()`, for students, instructors, and DB managers respectively. However, there remain two important decisions that have to be made when removing a user:
+Users can be removed (also referred to as "dropped") by calling the appropriate ClassDB function for the type of user being removed. These are `ClassDB.dropStudent()`, `ClassDB.dropInstructor()`, and `ClassDB.dropDBManager()`, for students, instructors, and DB managers respectively. However, there remain two important decisions that have to be made when removing a user:
 
 - What should be done with the server role associated with their user name?
 - What should be done with their assigned schema and any other objects they may own?
@@ -14,6 +14,29 @@ ClassDB allows the end-user to decide what should be done for each of these two 
 
 Before dropping a user, it is a good idea to ensure that they do not have any connections to the database that ClassDB is installed in. See [Managing User Connections](Managing-User-Connections) for information on viewing currently connected users.
 
+## Functions
+
+The following are partial definitions of the three functions used to revoke users from ClassDB. Data types of parameters have been modified from their internal referential representation to their effective types.
+
+```
+ClassDB.dropStudent(userName VARCHAR(63),
+                    dropFromServer BOOLEAN DEFAULT FALSE,
+                    okIfRemainsClassDBRoleMember BOOLEAN DEFAULT TRUE,
+                    objectsDisposition VARCHAR DEFAULT 'assign_i',
+                    newObjectsOwnerName VARCHAR(63) DEFAULT NULL)
+
+ClassDB.dropInstructor(userName VARCHAR(63),
+                       dropFromServer BOOLEAN DEFAULT FALSE,
+                       okIfRemainsClassDBRoleMember BOOLEAN DEFAULT TRUE,
+                       objectsDisposition VARCHAR DEFAULT 'assign_i',
+                       newObjectsOwnerName VARCHAR(63) DEFAULT NULL)
+
+ClassDB.dropDBManager(userName VARCHAR(63),
+                      dropFromServer BOOLEAN DEFAULT FALSE,
+                      okIfRemainsClassDBRoleMember BOOLEAN DEFAULT TRUE,
+                      objectsDisposition VARCHAR DEFAULT 'assign_i',
+                      newObjectsOwnerName VARCHAR(63) DEFAULT NULL)
+```
 
 ## Removing From Server
 
