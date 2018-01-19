@@ -15,6 +15,7 @@
 * [Scripts](Scripts)
 * [Common tasks](Common-Tasks)
   * [Adding users](Adding-Users)
+  * [Revoking roles](Revoking-Roles)
   * [Removing users](Removing-Users)
   * [Viewing users](Viewing-Registered-Users)
   * [Changing and resetting passwords](Changing-Passwords)
