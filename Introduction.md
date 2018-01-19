@@ -62,11 +62,10 @@ Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance a
 long as the instance is ["fully owned"](Setup).
 
 ## Quick Start
-The [installation document](Setup) provides the details, but at a high-level, the
-core components of ClassDB are installed in just three steps (see examples below):
-1. Add ClassDB to database server: run `addAllServerCore.psql` as a superuser
+The [installation document](Setup) provides the details, but at a high-level, a full installation of ClassDB requires just three steps (see examples below):
+1. Add ClassDB to database server: run `addAllToServer.psql` as a superuser
 2. Create the database to be managed using ClassDB: see example below
-3. Add ClassDB to the database: run `addAllDBCore.psql` as superuser
+3. Add ClassDB to the database: run `addAllToDB.psql` as superuser
 
 ClassDB may be added to any number of servers, and to any number of databases in
 a server: perform Step 1 once for each server which contains the database(s) to
@@ -86,12 +85,12 @@ command line, but the scripts may also be run from inside the psql shell using t
 The example SQL queries shown may be executed in any Postgres client.
 
 #### Add ClassDB to a server
-Use psql to execute the contents of the script file `addAllServerCore.psql`.
+Use psql to execute the contents of the script file `addAllToServer.psql`.
 (The filename extension is indeed `.psql`.) The location of this script (and other
 files) is documented in the [file list](File-List).
 
 ```
-psql -h <host> -p <port> -U <aSuperuserName> -f addAllServerCore.psql
+psql -h <host> -p <port> -U <aSuperuserName> -f addAllToServer.psql
 ```
 
 #### Create a database
@@ -103,10 +102,10 @@ CREATE DATABASE databaseName WITH OWNER = ClassDB;
 ```
 
 #### Add ClassDB to a database
-Use psql to execute the contents of the script file `addAllDBCore.psql`.
+Use psql to execute the contents of the script file `addAllToDB.psql`.
 
 ```
-psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f addAllDBCore.psql
+psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f addAllToDB.psql
 ```
 
 #### Add an instructor
