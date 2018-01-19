@@ -25,6 +25,7 @@ Contains script files for the shelter example schema. More information can be fo
 Contains the source code for ClassDB. All files need to install ClassDB are in this folder. More information can be found on the [Scripts](Scripts) page.
 - `./src/`
   - `db/`
+    - `addAllToDB.psql`
     - `removeAllFromDB.sql`
     - `core/`
       - `initializeDBCore.sql`
@@ -44,6 +45,7 @@ Contains the source code for ClassDB. All files need to install ClassDB are in t
       - `addConnectionMgmtReco.sql`
       - `addDDLActivityLoggingReco.sql`
   - `server/`
+    - `addAllToServer.psql`
     - `removeAllFromServer.sql`
     - `core/`
       - `prepareServerCore.sql`
