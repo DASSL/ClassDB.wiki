@@ -32,7 +32,7 @@ The following sections outline how to install ClassDB components. Core component
 
 
 ### Full Installation
-ClassDB provides two convince scripts that install all ClassDB components. If you wish to install all components, you may simply run these two scripts, and then skip to the `Verifying Installation` section.'
+ClassDB provides two convince scripts that install all ClassDB components. If you wish to install all components, you may simply run these two scripts, and then skip to the `Verifying Installation` section.
 1. Run `src/server/addAllToServer.psql`. Since this is a server level component, it may be installed while connected to any database on the DBMS
 2. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All `DB` scripts should be run while connected to this database
 3. Run `src/db/addAlTolDB.psql`
