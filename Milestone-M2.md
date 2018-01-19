@@ -87,7 +87,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] Changing Passwords --**Rollo**
     - [ ] [Credits](Credits)
     - [x] [File list](File-List) --**Rollo**
-    - [ ] [Introduction](Introduction)
+    - [x] [Introduction](Introduction) --Quick-start has been updated with `addAllToXYZ.psql` scripts
     - [x] Listing and Describing Tables --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
