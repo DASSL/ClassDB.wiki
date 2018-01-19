@@ -63,9 +63,9 @@ long as the instance is ["fully owned"](Setup).
 
 ## Quick Start
 The [installation document](Setup) provides the details, but at a high-level, a full installation of ClassDB requires just three steps (see examples below):
-1. Add ClassDB to database server: run `addAllToServer.psql` as a superuser
+1. Add ClassDB to database server: run [`addAllToServer.psql`](Scripts#server-level) as a superuser
 2. Create the database to be managed using ClassDB: see example below
-3. Add ClassDB to the database: run `addAllToDB.psql` as superuser
+3. Add ClassDB to the database: run [`addAllToDB.psql`](Scripts#database-level) as superuser
 
 ClassDB may be added to any number of servers, and to any number of databases in
 a server: perform Step 1 once for each server which contains the database(s) to
