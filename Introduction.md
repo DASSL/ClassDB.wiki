@@ -80,10 +80,8 @@ functions in the context of the appropriate database.
 The examples show the use of [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html)
 to run script files. They show the use of `-f` switch to run scripts from the
 command line, but the scripts may also be run from inside the psql shell using the
-`\ir` meta-command. 
-
-All scripts are described in the [Scripts page](Scripts) and their locations are shown in the 
-[file list](File-List).
+`\ir` meta-command. The scripts are described in the [Scripts page](Scripts) and 
+their locations are shown in the [file list](File-List).
 
 The example SQL queries shown may be executed in any Postgres client.
 
