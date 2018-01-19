@@ -27,9 +27,19 @@ To install ClassDB, the script for each of the components must be executed. A us
 
 There are two levels to the ClassDB installation: server level components and database level components. Server level components only need to be installed once for the entire Postgres installation. Database level components need to be installed on each database you want to use ClassDB on. Thus, the database level scripts may need to be run multiple times.
 
-The following sections outline how to install each ClassDB component. Core components must be installed, while recommend and optional components are not required. Note that some components require executing multiple scripts to install. To run each script, simply connect to the Postgres server and database ClassDB is to be installed on, and run the specified scripts. Some scripts may be run using the client of your choice, while some must be run through Postgres' command line client, [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html). To run a script though psql, execute the following command, substituting appropriate values inside the angle brackets:
+The following sections outline how to install ClassDB components. Core components must be installed, while recommend and optional components are not required. Additionally, scripts are provided to install all components (required, recommended, and optional). Note that some components require executing multiple scripts to install. To run each script, simply connect to the Postgres server and database ClassDB is to be installed on, and run the specified scripts. Some scripts may be run using the client of your choice, while some must be run through Postgres' command line client, [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html). To run a script though psql, execute the following command, substituting appropriate values inside the angle brackets:
 `psql -h <host> -p <port> -U <aSuperuserName> -d <someDatabaseName> -f <scriptName>`
 
+
+### Full Installation
+ClassDB provides two convince scripts that install all ClassDB components. If you wish to install all components, you may simply run these two scripts, and then skip to the `Verifying Installation` section.'
+1. Run `src/server/addAllToServer.psql`. Since this is a server level component, it may be installed while connected to any database on the DBMS
+2. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All `DB` scripts should be run while connected to this database
+3. Run `src/db/addAlTolDB.psql`
+ 
+
+## Individual Components
+The following sections detail how to install individual ClassDB components. 
 
 ### Core Components [Required]
 
@@ -37,7 +47,7 @@ The following sections outline how to install each ClassDB component. Core compo
 1. Run `src/server/core/addAllServerCore.psql`. Since this is a server level component, it may be installed while connected to any database on the DBMS
 
 #### Database Core
-1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All further scripts should be run while connected to this database
+1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All `DB` scripts should be run while connected to this database
 2. Run `src/db/core/addAllDBCore.psql`
 
 
@@ -73,36 +83,28 @@ If you want to install individual components instead, see the next sections.
 
 
 ## Verifying Installation
-The following queries can be used to quickly verify that each component has been installed correctly:
-1. Server Core Components: Executing the following query should return `4`:
-```sql
-SELECT COUNT(*) FROM pg_roles
-WHERE rolname = 'classdb_instructor'
-   OR rolname = 'classdb_student'
-   OR rolname = 'classdb_dbmanager'
-   OR rolname = 'classdb';
-```
+ClassDB provides many test scripts to verify that each component is working correctly. These scripts are found in the `tests` folder, and may be run in the same manner as the installation scripts. Please see the script source code or README files for more details about each script.
 
-2. Database Core Components: Once connected to the ClassDB database, executing the following query should return `1`:
-```sql
-SELECT COUNT(*)
-FROM INFORMATION_SCHEMA.SCHEMATA
-WHERE schema_name = 'classdb';
-```
+### Core Components:
+The following scripts test the core components of ClassDB:
+1. `testRoleBaseMgmt.sql`
+2. `testUserMgmt.sql`
+3. `testHelpers.sql`
+4. `testClassDBRolesMgmt.sql`
 
-3. Connection Activity Logging: While connected to the ClassDB database, you should be able to execute the function `ClassDB.importLog()`.
+Additionally, the Privileges test suite tests thoroughly tests that the access controls for each ClassDB role are working correctly. Note that this test is somewhat more involved to run than the previous tests. Please see `tests/privileges/testPrivilegesREADME.txt` for more information.
 
-4. Connection Management Functions: While connected to the ClassDB database, you should be able to execute the function `ClassDB.listUserConnections('<username>')`
+### Connection Activity Logging
+To test connection activity logging, run `testAddConnectionActivityLogging.psql`. Note that this script requires some manual user interaction, see the source code for more information.
 
-5. DDL Activity Logging: While connected to the ClassDB database, the following query should return `2`:
-```sql
-SELECT COUNT(*)
-FROM pg_event_trigger
-WHERE evtname = 'triggerddlcommandsqldrop'
-   OR evtname = 'triggerddlcommandend';
-```
+### Connection Management Functions 
+While connected to the ClassDB database, you should be able to execute the function `ClassDB.listUserConnections('<username>')`.
 
-6. Frequent User Views: While connected to the ClassDB datase, the following query should return `4`:
+### DDL Activity Logging
+To test DDL activity logging, run `testAddDDLActivityLogging.sql`.
+
+### Frequent User Views 
+While connected to the ClassDB database, the following query should return `4`:
 ```sql
 SELECT COUNT(*)
 FROM ClassDB.listOwnedObjects('classdb')
@@ -110,7 +112,8 @@ WHERE Schema = 'public'
 AND   Kind   = 'View';
 ```
 
-7. Catalog Management Functions: While connected to the ClassDB database, you should be able to execute the functions `public.listTables()` and
+### Catalog Management Functions
+While connected to the ClassDB database, you should be able to execute the functions `public.listTables()` and
 `public.describe('<tableName>')`.
 
 ## Removal
