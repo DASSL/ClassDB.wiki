@@ -80,14 +80,17 @@ functions in the context of the appropriate database.
 The examples show the use of [psql](https://www.postgresql.org/docs/9.6/static/app-psql.html)
 to run script files. They show the use of `-f` switch to run scripts from the
 command line, but the scripts may also be run from inside the psql shell using the
-`\ir` meta-command.
+`\ir` meta-command. 
+
+All scripts are described in the [Scripts page](Scripts) and their locations are shown in the 
+[file list](File-List).
 
 The example SQL queries shown may be executed in any Postgres client.
 
+
 #### Add ClassDB to a server
 Use psql to execute the contents of the script file `addAllToServer.psql`.
-(The filename extension is indeed `.psql`.) The location of this script (and other
-files) is documented in the [file list](File-List).
+(The filename extension is indeed `.psql`.) 
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -f addAllToServer.psql
