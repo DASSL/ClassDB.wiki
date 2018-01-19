@@ -50,12 +50,15 @@ The following objects display activity summaries for either ClassDB users or stu
 #### `ClassDB.getUserActivitySummary(VARCHAR)`
 This function returns the activity summary for the specified user.
 
-#### `ClassDB.getStudentSummary(VARCHAR)`
-This function returns the activity summary for the specified student. 
+#### `ClassDB.getStudentActivitySummary(VARCHAR)`
+This function returns the activity summary for the specified student.
+
+### `ClassDB.StudentActivitySummary`
+This view displays activity summaries for all students using `ClassDb.getStudentActivitySummary()`.
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
-| `UserName
+| `UserName` | `ClassDB.IDNameDomain` | The user name of the user |
 | `DDLCount` | `BIGINT` | The total number of DDL operations the user has performed |
 | `LastDDLOperation` | `VARCHAR` | The last DDL operation the user performed (ex. `CREATE TABLE`) |
 | `LastDDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the user's last DDL operation |
@@ -65,13 +68,13 @@ This function returns the activity summary for the specified student.
 
 
 ### Anonymized Student Activity Summaries
-These objects display anonymized activity summaries for ClassDB students. Usernames are not displayed in the query results, and schema names are removed. Both objects have the same return schema.
+These objects display anonymized activity summaries for ClassDB students. Usernames are not displayed in the query results, and schema names are removed. All functions take a single parameter, the user name to get activity records for. Additionally, supplying the default parameter of `NULL` will return activity records for either all ClassDB users of students. Both objects have the same return schema.
 
-#### `ClassDB.getStudentSummaryAnon(VARCHAR)`
+#### `ClassDB.getStudentActivitySummaryAnon(VARCHAR)`
 This function returns an anonymized activity summary for the specified user.
 
-#### `ClassDB.StudentSummaryAnon`
-This view displays the result of `ClassDB.getStudentSummaryAnon()`.
+#### `ClassDB.StudentActivitySummaryAnon`
+This view displays anonymized activity summaries for all students using `ClassDB.getStudentSummaryAnon()`.
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
@@ -83,16 +86,54 @@ This view displays the result of `ClassDB.getStudentSummaryAnon()`.
 | `LastConnectonAt` | `TIMESTAMP` | The time (at local time) of the last connection the student made to the server |
 
 
+### User and Student Activity Records
+The following objects display all connection and DDL activity records for either ClassDB users or students. All objects have the same return schema. All functions take a single parameter, the user name to get activity records for. Additionally, supplying the default parameter of `NULL` will return activity records for either all ClassDB users of students.
+
+#### `ClassDB.getUserActivity(VARCHAR)`
+This function returns all activity records for the specified user.
+
+#### `ClassDB.getStudentActivity(VARCHAR)`
+This function returns all activity records for the specified student.
+
+### `ClassDB.StudentActivity`
+This view displays activity records for all students using `ClassDB.getStudentActivity()`.
+
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `UserName` | `ClassDB.IDNameDomain` | The user name of the user |
+| `ActivityAt` | `TIMESTAMP` | The time (at local time) the activity occured |
+| `ActivityType` | `VARCHAR` | The type of activity - either `DDL` or `Connection` |
+| `DDLOperation` | `VARCHAR` | The DDL operation the user performed (ex. `CREATE TABLE`). Always `NULL` for connection activities |
+| `DDLObject` | `VARCHAR` | The schema-qualified name of the object modified by the user's DDL operation. Always `NULL` for connection activities |
+
+
+### Anonymized Student Activity Records
+These objects display anonymized activity records for ClassDB students. Usernames are not displayed in the query results, and schema names are removed. All functions take a single parameter, the user name to get activity records for. Additionally, supplying the default parameter of `NULL` will return activity records for either all ClassDB users of students. Both objects have the same return schema.
+
+#### `ClassDB.getStudentActivityAnon(VARCHAR)`
+This function returns an anonymized activity summary for the specified user.
+
+#### `ClassDB.StudentActivityAnon`
+This view displays anonymized activity records for all students using `ClassDB.getStudentActivityAnon()`.
+
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| `ActivityAt` | `TIMESTAMP` | The time (at local time) the activity occured |
+| `ActivityType` | `VARCHAR` | The type of activity - either `DDL` or `Connection` |
+| `DDLOperation` | `VARCHAR` | The DDL operation the user performed (ex. `CREATE TABLE`). Always `NULL` for connection activities |
+| `DDLObject` | `VARCHAR` | The sname of the object modified by the user's DDL operation. The schema name is explicitly remove to protect privacy. Always `NULL` for connection activities |
+
 
 ## Views For All ClassDB Users
 
 ### User Activity Summary
-The following two objects return the current user's activity summary. Both objects have the same return schema.
+The following objects return the current user's activity summary. Both objects have the same return schema.
 
-#### `public.getMyActivitySummary()` [All Users]
+#### `public.getMyActivitySummary()`
 This function returns the activity summary of the invoking user by calling `ClassDB.getUserActivitySummary(SESSION_USER)`
 
-#### `public.MyActivitySummary` [All Users]
+#### `public.MyActivitySummary`
 This view displays the querying user's activity summary by calling `public.getMyActivitySummary()`.
 
 | Column | Type | Description |
@@ -106,15 +147,12 @@ This view displays the querying user's activity summary by calling `public.getMy
 
 
 ### User DDL Activity
-The following three objects return a list of a user's DDL activities. All three objects have the same return schema.
+The following objects return a list of a user's DDL activities. Both objects have the same return schema.
 
-#### `ClassDB.getUserDDLActivity(VARCHAR)` [Instructor]
-This function returns a list of DDL activities for a given user.
+#### `public.getMyDDLActivity()`
+This function returns a list of DDL activities for the invoking user.
 
-#### `public.getMyDDLActivity()` [All Users]
-This function returns a list of DDL activities for the invoking user by calling `ClassDB.getUserDDLActivity()`
-
-#### `public.MyDDLActivity` [All Users]
+#### `public.MyDDLActivity`
 This view displays a list of the user's DDL activities by calling `public.getMyDDLActivity()`.
 
 | Column | Type | Description |
@@ -125,15 +163,12 @@ This view displays a list of the user's DDL activities by calling `public.getMyD
 
 
 ### User Connection Activity
-The following three objects return a list of a user's connection activities. All three objects have the same return schema.
+The following objects return a list of a user's connection activities. Both objects have the same return schema.
 
-#### `ClassDB.getUserConnectionActivity(VARCHAR)` [Instructor]
-This function returns a list of connection activities for a given user.
+#### `public.getMyConnectionActivity()`
+This function returns a list of connection activities for the invoking user.
 
-#### `public.getMyConnectionActivity()` [All Users]
-This function returns a list of connection activities for the invoking user by calling `ClassDB.getUserConnectionActivity()`
-
-#### `public.MyConnectionActivity` [All Users]
+#### `public.MyConnectionActivity`
 This view displays a list of the user's connection activities by calling `public.getMyConnectionActivity()`.
 
 | Column | Type | Description |
@@ -142,15 +177,12 @@ This view displays a list of the user's connection activities by calling `public
 
 
 ### Combined User Activity
-The following three objects return a combined list of a user's connection and DDL activities. All three objects have the same return schema.
+The following objects return a combined list of a user's connection and DDL activities. Both objects have the same return schema.
 
-#### `ClassDB.getUserActivity(VARCHAR)` [Instructor]
-This function returns a list of connection and DDL activities for a given user.
+#### `public.getMyActivity()`
+This function returns a list of connection and DDL activities for the invoking user.
 
-#### `public.getMyActivity()` [All Users]
-This function returns a list of connection and DDL activities for the invoking user by calling `ClassDB.getUserActivity()`
-
-#### `public.MyActivity` [All Users]
+#### `public.MyActivity`
 This view displays a list of the user's connection and DDL activities by calling `public.getMyActivity()`.
 
 | Column | Type | Description |
