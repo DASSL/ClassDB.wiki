@@ -19,7 +19,7 @@ Using these criteria, we developed the solution summarized below:
   2. A function in the `public` schema executable by students, using `SECURITY DEFINER` to maintain access to `ClassDB`
   3. A view in the `public` schema the presents the public function as a view
 
-A summary of the Frequent User Views developed is below. Objects that work together to provide the same `view` are grouped together.
+A summary of the Frequent User Views developed is below. Objects that work together to provide the same 'view' are grouped together.
 
 ## Instructor Views
 
