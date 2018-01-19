@@ -82,12 +82,12 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [x] [Version history](Version-History) of ClassDB --**Rollo**
 - [x] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
-    - [ ] Home
+    - [ ] [Home](Home) --No updated needed?
     - [x] [Adding Users](Adding-Users) --**Figueroa**
     - [x] Changing Passwords --**Rollo**
-    - [ ] Credits
+    - [ ] [Credits](Credits)
     - [x] [File list](File-List) --**Rollo**
-    - [ ] Introduction
+    - [ ] [Introduction](Introduction)
     - [x] Listing and Describing Tables --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
@@ -98,7 +98,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
     - [x] [Student Limitations](Student-Limitations) --**Rollo**
-    - [ ] Table of Contents
+    - [ ] [Table of Contents](Table-Of-Contents)
     - [x] [Troubleshooting](Troubleshooting) --No updated needed?
     - [x] [User Logging](User-Logging) --**Rollo**
     - [x] [Viewing Registered Users](Viewing-Registered-Users) --**Rollo**
