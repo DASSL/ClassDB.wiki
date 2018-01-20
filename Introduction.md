@@ -82,8 +82,9 @@ to run script files. They show the use of `-f` switch to run scripts from the
 command line, but the scripts may also be run from inside the psql shell using the
 `\ir` meta-command. The location of each script file is shown in the [file list](File-List).
 
-The example SQL queries shown may be executed in any Postgres client.
-
+The example SQL queries shown may be executed in any Postgres client. All queries, except the 
+one to create the database, should all be executed in the context of the database where ClassDB
+is to be used.
 
 #### Add ClassDB to a server
 Use psql to execute the contents of the script file `addAllToServer.psql`.
@@ -106,8 +107,8 @@ CREATE DATABASE databaseName WITH OWNER = ClassDB;
 #### Add ClassDB to a database
 Use psql to execute the contents of the script file `addAllToDB.psql`. This script must 
 be run in the context of the database (and each database) where ClassDB is to be used. 
-(That is, the value of the `-d` switch should be the name of the database where ClassDB 
-is to be used.)
+That is, the value of the `-d` switch should be the name of the database where ClassDB 
+is to be used.
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f addAllToDB.psql
