@@ -5,7 +5,7 @@
 
 _Authors: Andrew Figueroa, Sean Murthy_
 
-ClassDB provides three functions to add users to an instance of ClassDB: one for each [group role ClassDB defines](Roles). The functions are located in the `classdb` schema and can be executed by instructors and DB managers. All three functions have an identical set of parameters.
+ClassDB provides three functions to add users to an instance of ClassDB; one for each [group role ClassDB defines](Roles). The functions are located in the `classdb` schema and can be executed by instructors and DB managers. All three functions have an identical set of parameters.
 
 Successful execution of each user-creation function ensures that the user being created:
 
