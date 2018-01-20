@@ -15,8 +15,8 @@ data.
 
 ## Conceptual Design
 
-The following figure shows a conceptual design of role data as an ER diagram. Click on the 
-image to see a full-size version of the ER diagram.
+The following figure shows a conceptual design of role data as an ER diagram. See a 
+[full-size  version of the ER diagram](ER-Schema.png).
 
 ![ER-Schema-small.png](ER-Schema-small.png)
 
