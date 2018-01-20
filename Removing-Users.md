@@ -94,9 +94,12 @@ SELECT ClassDB.dropStudent('bell001', TRUE);
 Suppose it was required to remove `bell001` both from ClassDB and the server, while reassign the objects that `bell001` owned to a user with the user name of `calwellj`, the following could be run:
 
 ```sql
-SELECT ClassDB.dropStudent('bell001', TRUE, 'assign', 'caldwellj');
+SELECT ClassDB.dropStudent('bell001', TRUE, TRUE, 'assign', 'caldwellj');
 ```
 
+Note that since the value for the third parameter, `okIfRemainsClassDBRoleMember`, was `TRUE`, this user would be dropped even if they also had another ClassDB role. If we wanted to ensure that they were not, a value of `FALSE` would be used instead.
+
+Usage of these functions is identical for removing instructors and DB managers, apart from having to use `ClassDB.dropInstructor()` or `ClassDB.dropDBManager()` instead of `ClassDB.dropStudent()`.
 
 ## Additional Information
 
