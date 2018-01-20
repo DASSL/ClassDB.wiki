@@ -10,6 +10,7 @@ The following is a list of common tasks that occur while using or managing an in
 ## Tasks
 
 * [Adding users](Adding-Users) - Add Instructors, Students, and optionally, DBManagers to an instance of ClassDB
+* [Revoking roles](Revoking-Roles) - Revoke a ClassDB group role from a user
 * [Removing users](Removing-Users) - Remove users from an instance of ClassDB
 * [Viewing users](Viewing-Registered-Users) - Obtain a list of users who are registered in the current instance of ClassDB
 * [Changing and resetting passwords](Changing-Passwords) - Change the password for the current user, and reset forgotten passwords
