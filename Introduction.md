@@ -87,7 +87,7 @@ The example SQL queries shown may be executed in any Postgres client.
 
 #### Add ClassDB to a server
 Use psql to execute the contents of the script file `addAllToServer.psql`.
-(The filename extension is indeed `.psql`.) The script can be run in the
+(The filename extension is indeed `.psql`.) This script may be run in the
 context of any database, and it needs to be run only once on any server 
 where ClassDB is to be used. 
 
@@ -104,9 +104,10 @@ CREATE DATABASE databaseName WITH OWNER = ClassDB;
 ```
 
 #### Add ClassDB to a database
-Use psql to execute the contents of the script file `addAllToDB.psql`. The script must 
-be run in the context of each database where ClassDB is to be used. (That is, the value
-of the `-d` switch should be the name of the database where ClassDB is to be used.)
+Use psql to execute the contents of the script file `addAllToDB.psql`. This script must 
+be run in the context of the database (and each database) where ClassDB is to be used. 
+(That is, the value of the `-d` switch should be the name of the database where ClassDB 
+is to be used.)
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f addAllToDB.psql
