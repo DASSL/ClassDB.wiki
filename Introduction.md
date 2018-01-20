@@ -62,10 +62,10 @@ Windows 10 and Ubuntu Server 16.04, but it should run in any Postgres instance a
 long as the instance is ["fully owned"](Setup).
 
 ## Quick Start
-The [installation document](Setup) provides the details, but at a high-level, a full installation of ClassDB requires just three steps (see examples below):
+The [Setup page](Setup) provides details, but at a high-level, a full installation of ClassDB requires just three steps (see examples below):
 1. Add ClassDB to database server: run [`addAllToServer.psql`](Scripts#server-level) as a superuser
 2. Create the database to be managed using ClassDB: see example below
-3. Add ClassDB to the database: run [`addAllToDB.psql`](Scripts#database-level) as superuser
+3. Add ClassDB to the database created in Step 2: run [`addAllToDB.psql`](Scripts#database-level) as superuser
 
 ClassDB may be added to any number of servers, and to any number of databases in
 a server: perform Step 1 once for each server which contains the database(s) to
@@ -87,7 +87,9 @@ The example SQL queries shown may be executed in any Postgres client.
 
 #### Add ClassDB to a server
 Use psql to execute the contents of the script file `addAllToServer.psql`.
-(The filename extension is indeed `.psql`.) 
+(The filename extension is indeed `.psql`.) The script can be run in the
+context of any database, and it needs to be run only once on any server 
+where ClassDB is to be used. 
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -f addAllToServer.psql
@@ -102,7 +104,9 @@ CREATE DATABASE databaseName WITH OWNER = ClassDB;
 ```
 
 #### Add ClassDB to a database
-Use psql to execute the contents of the script file `addAllToDB.psql`.
+Use psql to execute the contents of the script file `addAllToDB.psql`. The script must 
+be run in the context of each database where ClassDB is to be used. (That is, the value
+of the `-d` switch should be the name of the database where ClassDB is to be used.)
 
 ```
 psql -h <host> -p <port> -U <aSuperuserName> -d <targetDatabaseName> -f addAllToDB.psql
