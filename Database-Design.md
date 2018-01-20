@@ -7,7 +7,7 @@ _Authors: Steven Rollo_
 
 _Click on image to view in full size_
 
-[![ER-Schema](ER-Schema_small.png)](ER-Schema.png)
+[![ER-Schema](ER-Schema-small.png)](ER-Schema.png)
 
 
 
