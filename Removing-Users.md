@@ -42,7 +42,7 @@ ClassDB.dropDBManager(userName VARCHAR(63),
 
 | Parameter | Default Value | Notes |
 |-------------------------------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `userName`: `VARCHAR(63)` | None - **required parameter** | The userName of the user to be removed |
+| `userName`: `VARCHAR(63)` | None - **required parameter** | The user name of the user to be removed |
 | `dropFromServer`: `BOOLEAN` | `FALSE` | Whether or not the user's corresponding server-level role should be removed from the server. See the [Removing From Server](#removing-from-server) section for more information |
 | `okIfRemainsClassDBRoleMember`: `BOOLEAN` | `TRUE` | Whether or not it is acceptable that the user has a ClassDB role other than the one that is specified by the function used to remove the user.<br/><br/>If `FALSE`, then attempting to remove a multi-role user will fail |
 | `objectsDisposition`: `VARCHAR` | `'assign'` | The action to take with the objects the user owns. See the [Objects Disposition](#objects-disposition) section for more information |
