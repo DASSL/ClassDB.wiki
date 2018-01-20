@@ -71,7 +71,7 @@ ClassDB may be added to any number of servers, and to any number of databases in
 a server: perform Step 1 once for each server which contains the database(s) to
 be managed; perform Steps 2 and 3 for each database to be managed.
 
-After installation is complete, all tasks are performed by simply invoking ClassDB
+After the installation is complete, all tasks are performed by simply invoking ClassDB
 functions in the context of the appropriate database.
 
 
