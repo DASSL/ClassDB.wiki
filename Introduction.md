@@ -131,6 +131,6 @@ parameters related to users.
 whose login name is `bell001`.
 
 ```sql
-SELECT classDB.resetPassword('bell001');
+SELECT ClassDB.resetPassword('bell001');
 ```
 ---
