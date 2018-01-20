@@ -26,7 +26,7 @@
   * [Managing log files](Managing-Log-Files)
   * [Frequent User Views](Frequent-User-Views)
 * [Design Choices](Design-Choices)
-  * [Database Design](Database-Design)
+  * [Data Design](Data-Design)
   * [Views and Functions](Views-and-Functions)
   * [Object Placement](Object-Placement)
 * [Troubleshooting](Troubleshooting)
