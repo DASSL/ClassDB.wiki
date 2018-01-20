@@ -83,7 +83,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [x] Update [role creation flowchart](https://github.com/DASSL/ClassDB/wiki/createRole()-User-Schema-checks-and-actions) to match latest system behavior
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] [Home](Home) --No updated needed?
-    - [x] [Adding Users](Adding-Users) --**Figueroa**
+    - [ ] [Adding Users](Adding-Users) --**Figueroa** --Page was heavily modified, could someone review? (Check off when done)
     - [x] Changing Passwords --**Rollo**
     - [ ] [Credits](Credits)
     - [x] [File list](File-List) --**Rollo**
@@ -91,8 +91,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] Listing and Describing Tables --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
-    - [x] [Removing Users](Removing-Users) --**Figueroa**
-    - [x] [Revoking Roles](Revoking-Roles) - _New page_ --**Figueroa**
+    - [ ] [Removing Users](Removing-Users) --**Figueroa** --Page was heavily modified, could someone review? (Check off when done)
+    - [ ] [Revoking Roles](Revoking-Roles) - --**Figueroa** --New page, could someone review? (Check off when done)
     - [x] [Roles](Roles) -- **Figueroa**
     - [x] [Schemas](Schemas) --**Rollo**
     - [x] [Scripts](Scripts) --**Rollo**
