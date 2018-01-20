@@ -5,7 +5,7 @@
 
 _Author: Steven Rollo_
 
-A common activity for both students and instructors is listing all tables in a schema, and describing individual columns in a table. This document will explain how to use the ClassDB meta functions for this purpose. These functions provide a simple way to perform these operations, and are intended to be used by students. This document will also demonstrate other ways to perform these operations, such as querying the `INFORMATION_SCHEMA`.
+A common activity for both students and instructors is listing all tables in a schema, and describing individual columns in a table. This document will explain how to use the ClassDB catalog management functions for this purpose. These functions provide a simple way to perform these operations, and are intended to be used by students. This document will also demonstrate other ways to perform these operations, such as querying the `INFORMATION_SCHEMA`.
 
 ## Listing Tables
 This section will show four different methods to list all tables in a given schema.
