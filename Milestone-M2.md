@@ -84,7 +84,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [ ] Check and update existing doc pages for M2, where necessary (feel free to add links as you start updating a page):
     - [ ] [Home](Home) --No updated needed?
     - [ ] [Adding Users](Adding-Users) --**Figueroa** --Page was heavily modified, could someone review? (Check off when done)
-    - [x] Changing Passwords --**Rollo**
+    - [x] [Changing Passwords](Changing-Passwords) --**Rollo**
     - [ ] [Credits](Credits)
     - [x] [File list](File-List) --**Rollo**
     - [x] [Introduction](Introduction) --Quick-start has been updated with `addAllToXYZ.psql` scripts
