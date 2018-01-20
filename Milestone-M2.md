@@ -88,7 +88,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [ ] [Credits](Credits)
     - [x] [File list](File-List) --**Rollo**
     - [x] [Introduction](Introduction) --Quick-start has been updated with `addAllToXYZ.psql` scripts
-    - [x] Listing and Describing Tables --**Rollo**
+    - [x] [Listing and Describing Tables](Listing-And-Describing-Tables) --**Rollo**
     - [x] [Managing Log Files](Managing-Log-Files) --**Rollo**
     - [x] [Managing User Connections](Managing-User-Connections) --**Rollo**
     - [ ] [Removing Users](Removing-Users) --**Figueroa** --Page was heavily modified, could someone review? (Check off when done)
