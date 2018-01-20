@@ -1,7 +1,7 @@
 [ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
 
 ---
-# Schema Placement Criteria
+# Object Placement
 
 _Author: Steven Rollo_
 
