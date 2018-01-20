@@ -1,7 +1,7 @@
 [ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
 
 ---
-# Object Type Criteria
+# Views and Functions
 
 _Author: Steven Rollo_
 
