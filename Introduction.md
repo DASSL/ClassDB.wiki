@@ -117,10 +117,10 @@ SELECT ClassDB.createInstructor('caldwellj', 'Jessica Caldwell');
 ```
 #### Add a student
 Create a student whose login name will be `bell001` and their given name is
-`Emmet Bell`.
+`Emmett Bell`.
 
 ```sql
-SELECT ClassDB.createStudent('bell001', 'Emmet Bell');
+SELECT ClassDB.createStudent('bell001', 'Emmett Bell');
 ```
 Expanded versions of the [functions to create users](Adding-Users#functions) are
 available to store more information about users as well as to customize certain
@@ -131,6 +131,6 @@ parameters related to users.
 whose login name is `bell001`.
 
 ```sql
-SELECT classdb.resetPassword('bell001');
+SELECT classDB.resetPassword('bell001');
 ```
 ---
