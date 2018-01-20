@@ -98,8 +98,8 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Scripts](Scripts) --**Rollo**
     - [x] [Setup](Setup) --**Rollo** 
     - [x] [Student Limitations](Student-Limitations) --**Rollo**
-    - [ ] [Table of Contents](Table-Of-Contents) --Looks done, others should double check
-    - [x] [Troubleshooting](Troubleshooting) --No updated needed?
+    - [x] [Table of Contents](Table-Of-Contents) --Looks done, others should double check --Updated "Required Components" link, looks good now
+    - [x] [Troubleshooting](Troubleshooting) --No updated needed? --Looks good
     - [x] [User Logging](User-Logging) --**Rollo**
     - [x] [Viewing Registered Users](Viewing-Registered-Users) --**Rollo**
 
