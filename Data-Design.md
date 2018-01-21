@@ -32,7 +32,7 @@ to the `Team` entity in the ER diagram. However, table `RoleBase` does contain a
 `isTeam` to distinguish between users and teams (and this field is in use). Specifically, a user 
 is identified by a value of `FALSE` for the `isTeam` field.
 
-ClassDB also maintains the tables ConnectionActivity and DDLActivity respectively to [log 
+ClassDB also maintains the tables `ConnectionActivity` and `DDLActivity` respectively to [log 
 connections and DDL operations](User-Logging) by users.
 
 ***
