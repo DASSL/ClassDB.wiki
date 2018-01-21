@@ -100,7 +100,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
     - [x] [Student Limitations](Student-Limitations) --**Rollo**
     - [x] [Table of Contents](Table-Of-Contents) --Looks done, others should double check --Updated "Required Components" link, looks good now
     - [x] [Troubleshooting](Troubleshooting) --No updated needed? --Looks good
-    - [x] [User Logging](User-Logging) --**Rollo**
+    - [x] [User Logging](Activity-Logging) --**Rollo**
     - [x] [Viewing Registered Users](Viewing-Registered-Users) --**Rollo**
 
 ~~## Version upgrade~~

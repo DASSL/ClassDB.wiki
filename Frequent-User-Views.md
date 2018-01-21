@@ -9,7 +9,7 @@ ClassDB v2.0.0 adds several 'Frequent User Views', a set of functions and views 
 
 A summary of the Frequent User Views developed is below. Objects that provide different interfaces to the same information are grouped together. For example, the function `ClassDB.getStudentActivitySummary()` and the view `ClassDB.StudentActivitySummary`.
 
-Note that much of information displaed by the Frequent User Views is collected by the [DDL and connection activity logging components](User-Logging). These components must be installed for most of these views to display any information. See the [setup](Setup#component-installation) page for more information.
+Note that much of information displaed by the Frequent User Views is collected by the [DDL and connection activity logging components](Activity-Logging). These components must be installed for most of these views to display any information. See the [setup](Setup#component-installation) page for more information.
 
 
 ## Instructor Views
