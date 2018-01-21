@@ -1,7 +1,7 @@
 [ClassDB Home](Home) \| [Table of Contents](Table-of-Contents)
 
 ---
-# Actityiv Logging
+# Activity Logging
 
 _Authors: Steven Rollo, Sean Murthy_
 
