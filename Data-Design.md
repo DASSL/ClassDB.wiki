@@ -29,7 +29,7 @@ view called [`User`](Viewing-Registered-Users) over the `RoleBase` table.
 
 ClassDB does not presently support teams and thus there are no database objects corresponding 
 to the `Team` entity in the ER diagram. However, table `RoleBase` does contain a Boolean field 
-`isTeam` to distinguish between users and teams, and that field is used. Specifically, a user 
+`isTeam` to distinguish between users and teams (and this field is in use). Specifically, a user 
 is identified by a value of `FALSE` for the `isTeam` field.
 
 ClassDB also maintains the tables ConnectionActivity and DDLActivity respectively to [log 
