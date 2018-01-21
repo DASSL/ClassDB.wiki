@@ -15,17 +15,19 @@ over role data.
 
 ## Conceptual Design
 
-The following figure shows an ER diagram with a conceptual design of role data ClassDB maintains.
-See a [full-size version of the diagram](ER-Schema.png). Download the source [HTML document](ER-Schema.html)
+The following figure shows an ER diagram with a conceptual design of role data ClassDB maintains. Download the source [HTML document](ER-Schema.html)
 for viewing in [draw.io](https://draw.io).
 
-![ER-Schema-small.png](ER-Schema-small.png)
+_Click on figure to view in full size_
+
+[![ER-Schema-small.png](ER-Schema-small.png)](ER-Schema.png)
+
 
 ## Physical Design
 
 ClassDB maintains all its data, views, functions, and other objects in a schema named `ClassDB`. 
-Within that schema, it maintains role data in a single table named `RoleBase` and defines a 
-view called [`User`](Viewing-Registered-Users) over the `RoleBase` table.  
+Within that schema, it maintains role data in a single table named `RoleBase` and defines [a 
+view called `User`](Viewing-Registered-Users) over the `RoleBase` table.  
 
 ClassDB does not presently support teams and thus there are no database objects corresponding 
 to the `Team` entity in the ER diagram. However, table `RoleBase` does contain a Boolean field 
