@@ -15,10 +15,9 @@ over role data.
 
 ## Conceptual Design
 
-The following figure shows an ER diagram with a conceptual design of role data ClassDB maintains. Download the source [HTML document](ER-Schema.html)
+The following figure shows an ER diagram with a conceptual design of role data ClassDB maintains. 
+Click on the figure to view the full-size diagram. Download the source [HTML document](ER-Schema.html)
 for viewing in [draw.io](https://draw.io).
-
-_Click on figure to view in full size_
 
 [![ER-Schema-small.png](ER-Schema-small.png)](ER-Schema.png)
 
