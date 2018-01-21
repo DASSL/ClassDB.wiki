@@ -17,7 +17,7 @@ over role data.
 
 The following figure shows an ER diagram with a conceptual design of role data ClassDB maintains.
 See a [full-size version of the diagram](ER-Schema.png). Download the source [HTML document](ER-Schema.html)
-for viewing and editing in [draw.io](https://draw.io).
+for viewing the diagram in [draw.io](https://draw.io).
 
 ![ER-Schema-small.png](ER-Schema-small.png)
 
