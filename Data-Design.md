@@ -10,7 +10,7 @@ of the data ClassDB maintains for (and in) each database in which the ClassDB fu
 is added.
 
 At a high level, ClassDB maintains some basic data about all [roles](Roles) created 
-using its API. It also provides some [views and functions](Frequent-User-Views) over role 
+using its API. It also defines some [views and functions](Frequent-User-Views) over role 
 data.
 
 ## Conceptual Design
