@@ -25,14 +25,14 @@ for viewing and editing in [draw.io](https://draw.io).
 
 ClassDB maintains all its data, views, functions, and other objects in a schema named `ClassDB`. 
 Within that schema, it maintains role data in a single table named `RoleBase` and defines a 
-view called `User` over the `RoleBase` table.  
+view called [`User`](Viewing-Registered-Users) over the `RoleBase` table.  
 
-ClassDB does not presently support teams and thus there is no table or view related to the `Team` 
-entity shown in the ER diagram. However, table RoleBase does contain a Boolean field `isTeam` to 
-distinguish between users and teams, and that field is used. Specifically, a user is identified 
-by a value of `FALSE` for the `isTeam` field.
+ClassDB does not presently support teams and thus there are no database objects related to the 
+`Team` entity shown in the ER diagram. However, table `RoleBase` does contain a Boolean field 
+`isTeam` to distinguish between users and teams, and that field is used. Specifically, a user 
+is identified by a value of `FALSE` for the `isTeam` field.
 
-ClassDB also maintains the tables ConnectionActivity and DDLActivity respectively to [log](User-Logging) 
-connections user create to the server and the DDL operations they perform.
+ClassDB also maintains the tables ConnectionActivity and DDLActivity respectively to [log 
+connections and DDL operations](User-Logging) by users.
 
 ***
