@@ -124,8 +124,6 @@ Although `ClassDB.createRole()` is never directly called by end users, analyzing
 
 The following figure shows a flowchart of checks made and actions taken during user creation. Click on the figure to view the full-size chart. Download the source [HTML document](ClassDBRoleCreationProcess.html) for viewing in [draw.io](https://draw.io).
 
-_Click on image to view in full size_
-
 [![createRoleFlowchart](ClassDBRoleCreationProcess_small.png)](ClassDBRoleCreationProcess.png)
 
 ***
