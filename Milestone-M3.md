@@ -1,6 +1,6 @@
 This page lists the goals and tasks for ClassDB Milestone M3. Tasks completed in this milestone contribute to release/version 2.x (exact version number TBD).
 
-The focus is on fixing issues and making sure the documentation is updated as issues are fixed and features are added. That is, in general, **no code changes without corresponding changes to documentation**.
+Please attempt to add documentation as issues are fixed and features are added. 
 
 Please add tasks to lists in appropriate section. If a list or a section does not exist, add it. Choose a task to work on and write your last name at the end of the task text in bold. When the task is complete, place a check mark the task's list item.
 
