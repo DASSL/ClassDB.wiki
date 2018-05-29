@@ -5,6 +5,8 @@ Please attempt to add documentation as issues are fixed and features are added.
 Please add tasks to lists in appropriate section. If a list or a section does not exist, add it. Choose a task to work on and write your last name at the end of the task text in bold. When the task is complete, place a check mark the task's list item.
 
 ## Issues
+- [ ] Add issues
+  - [ ] Review [comments to PR 150](https://github.com/DASSL/ClassDB/pull/150) for possible issues
 - [ ] Address issues marked for this milestone (no need to re-list issues here)
 
 ## User and Team management
