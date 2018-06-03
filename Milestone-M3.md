@@ -41,6 +41,17 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 **Other Functions** 
 - [ ] Prohibit `DROP SCHEMA` with DDL trigger
 
+## Logging
+
+**Connection logging**
+
+- [ ] Log disconnections ([log_disconnections](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html))
+- [ ] Add functions `isConnectionLoggingEnabled` and `isLoggingCollectorEnabled` to return the current state of connection `log_connections` and `logging_collector` respectively
+
+**DDL logging**
+
+- [ ] Add function `isDDLoggingEnabled` to return the current state of DDL logging
+
 ## Uninstall Scripts
 
 - [ ] Ensure any new functions / objects are removed from a ClassDB database
