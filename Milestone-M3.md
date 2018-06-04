@@ -63,5 +63,5 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Postgres Version upgrade
 
 ## Updating from Version 2.0
-- [ ] Remove ClassDB.PostgresLog (now a temporary table)
-- [ ] Remove ClassDB.importConnectionLog(DATE) (return type changed)
+- [ ] Remove `ClassDB.PostgresLog` (now a temporary table)
+- [ ] Remove `ClassDB.importConnectionLog(DATE)` (return type changed)
