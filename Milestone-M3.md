@@ -15,7 +15,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 - [ ] Possible use of OIDs to more reliably manage users, schemas, and other objects
   - Upon some research, there seems to be a potential issue with using OIDs as identifiers: they are likely to change if a server/DB is restored from a backup, since they depend on the order that objects (including non-ClassDB objects) are first created. - Figueroa
-- [ ] Teams
+- [ ] Teams -- **Figueroa** (A Wiki page will be created to describe teams)
 
 **Database**
 
