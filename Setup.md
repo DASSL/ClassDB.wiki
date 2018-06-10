@@ -138,6 +138,6 @@ The uninstaller will not attempt to remove any objects except the ones listed ab
 There is an additional case where this script may fail. If an Instructor or DBManager creates objects in the public schema, and is subsequently dropped, those objects will be assigned to `ClassDB_Instructor` or `ClassDB_DBManager`, respectively. These objects are considered 'orphan' objects, and will not be touched by the removal script. This will cause the script to fail, because it will be unable to fully remove permissions of the ClassDB roles. A user encountering this error can run `classdb.listOrphans()`, which will provide a list of these objects. They must be either dropped or assigned to a non-ClassDB role before the removal script will execute successfully.
 
 ### Removing from Server
-`src/server/removeAllFromServer.sql` removes the server level components of ClassDB. This drops the ClassDB roles from the server. `removeAlllFromDB.sql` must be run in every database ClassDB was installed in before `removeAllFromServer.sql` can be run. Once run, ClassDB will have been completely removed from the instance.
+`src/server/removeAllFromServer.sql` removes the server level components of ClassDB. This drops the ClassDB roles from the server. `removeAllFromDB.sql` must be run in every database ClassDB was installed in before `removeAllFromServer.sql` can be run. Once run, ClassDB will have been completely removed from the instance.
 
 ---
