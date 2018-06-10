@@ -40,7 +40,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [ ] Functions for teams
 
 **Other Functions** 
-- [ ] Prohibit `DROP SCHEMA` with DDL trigger
+- [x] Prohibit `DROP SCHEMA` with DDL trigger - **Murthy**
 
 ## Logging
 
