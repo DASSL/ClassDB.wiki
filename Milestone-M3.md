@@ -9,39 +9,54 @@ Please add tasks to lists in appropriate section. If a list or a section does no
   - [ ] Review [comments to PR 150](https://github.com/DASSL/ClassDB/pull/150) for possible issues
 - [ ] Address issues marked for this milestone (no need to re-list issues here)
 
-## User and Team management
+## Team management
 
-**Design**
+### Create a team
+- [ ] Add function `createTeam` to `addClassDBRolesMgmtCore.sql`
+  - Same signature as `createStudent`, except first parameter is `teamName` and perhaps leave out parameter `fullName`
+  - Call `createRole` to create server role: no change anticipated to `createRole`
+  - Grant role `ClassDB_Team` to the team role
+  - Grant instructors privileges to the team's schema: exactly (?) as is done with new student roles
+  - No need to set connection limit or statement timeout 
+
+### Revoke a team
+- [ ] Revise function `revokeClassDBRole` to test isRoleKnown() instead of testing isUser()
+- [ ] Add function `revokeTeam` to `addClassDBRolesMgmtCore.sql`
+  - Similar functionality as `revokeStudent` except no changing connection limit or statement timeout
+
+### Drop a team
+- [ ] Add function `dropTeam` to `addClassDBRolesMgmtCore.sql`
+  - Same signature as `dropStudent`, except first parameter is `teamName`
+  - Same functionality as `dropStudent` except call `revokeTeam` instead of `revokeStudent`
+- [ ] Add function `dropAllTeams` to `addClassDBRolesMgmtCore.sql`
+
+### Manage team membership
+- [ ] Add function `addToTeam(studentName, teamName)` to `addClassDBRolesMgmtCore.sql`
+  - Assert `studentName` and `teamName` are actual student and team
+  - Grant team to student
+- [ ] Add function `removeFromTeam(studentName, teamName)` to `addClassDBRolesMgmtCore.sql`
+  - Assert `studentName` and `teamName` are actual student and team
+  - Remove student from team: details?
+- [ ] Add function `removeAllFromTeam(teamName)` to `addClassDBRolesMgmtCore.sql`
+  - Assert `teamName` is an actual team
+  - Call `removeFromTeam(studentName, teamName)` for each member of team
+
+### Views 
+
+Add new view definitions to `addClassDBRolesViewsCore.sql`.
+
+- [ ] Team: similar to view User except for teams
+  - TeamName, MemberCount. It is possible to add aggregate DDLCount _etc._, but probably later 
+- [ ] TeamMember: teams and members
+  - TeamName, MemberName. will probably discover additional attributes as we implement
+ 
+### Documentation
+- [ ] Describe behavior of teams in Wiki page (possible future Docs page) -- **Figueroa**
+
+## User management
 
 - [ ] Possible use of OIDs to more reliably manage users, schemas, and other objects
   - Upon some research, there seems to be a potential issue with using OIDs as identifiers: they are likely to change if a server/DB is restored from a backup, since they depend on the order that objects (including non-ClassDB objects) are first created. - Figueroa
-- [ ] Teams 
-  - [ ] Describe behavior of teams in Wiki page (possible future Docs page) -- **Figueroa**
-
-**Database**
-
-- [ ] ER Schema
-- [ ] `addRoleBaseMgmt.sql`
-  - [ ] Table `RoleBase` --**Murthy**
-- [ ] `addUserMgmt.sql`
-  - [ ] Tables `DDLActivity` and `ConnectionActivity`
-  - [ ] Views `User` and `Team`
-- [ ] `addClassDBRolesMgmt.sql`
-  - [ ] Views `Instructor`, `Student`, and `DBManager`
-
-**Core Functions**
-
-- [ ] `addRoleBaseMgmt.sql`
-  - [ ] `createRole`
-  - [ ] `revokeClassDBRole`
-  - [ ] `dropRole`
-
-**GroupRole-specific Functions** 
-- [ ] `addClassDBRolesMgmt.sql`
-  - [ ] Functions for teams
-
-**Other Functions** 
-- [x] Prohibit `DROP SCHEMA` with DDL trigger - **Murthy**
 
 ## Logging
 
