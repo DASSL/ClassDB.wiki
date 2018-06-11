@@ -61,7 +61,7 @@ ClassDB provides two utility scripts for automatically installing all recommend 
 If you want to install individual components instead, see the next sections.
 
 #### Connection Activity Logging
-1. Run `src/server/reco/enableConnectionLoggingReco.psql`. This script is sever level, and need only be run once per Postgres server
+1. Run `src/server/reco/enableConnectionLoggingReco.psql`. This script is sever level, and need only be run once per Postgres server. Note, you will need to restart your Postgres instance if prompted. (see [Managing Log Files](Managing-Log-Files) for additional information)
 2. Run `src/db/reco/addConnectionActivityLoggingReco.sql`
 - Note: If you wish to disable connection logging in the future, run `src/server/reco/disableConnectionLoggingReco.psql`. Like `enableConnectionLoggingReco.psql`, this script only needs to be run once per Postgres instance
 
