@@ -23,7 +23,7 @@ ALTER SYSTEM SET logging_collector TO 'on'
 | `log_filename TO 'postgresql-%m.%d.log'` | Sets the log file name.  `%m` and `%d` are placeholders for the current month and day, respectively |
 | `logging_collector TO 'on'` | Causes Postgres to direct all log output to external files |
 
-Note that if `logging_collector` is initially set to `off`, a server restart is required after setting it to `on`. `enableConnectionLoggingReco.psql` informs users if this step is required. All other settings are updated a runtime using pg_reload_conf()`. 
+Note that if `logging_collector` is initially set to `off`, a server restart is required after setting it to `on`. `enableConnectionLoggingReco.psql` informs users if this step is required. All other settings are updated at runtime using pg_reload_conf()`. 
 
 The above log_filename setting creates one log file for each day of the year.  Postgres automatically rotates the log every day, writing to the appropriate file. For example, on a June 5th, Postgres will write to the log file `postgresql-6.5.log`. At midnight on June 6th, Postgres will stop writing to that file, and begin writing to `postgresql-6.6.log`. Existing files will be truncated and reused. With this system, a maximum of 366 logs will be stored at any given time, one for each possible day of the year.
 
