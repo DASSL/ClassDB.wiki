@@ -62,12 +62,12 @@ Add new view definitions to `addClassDBRolesViewsCore.sql`.
 
 **Connection logging**
 
-- [ ] Log disconnections ([log_disconnections](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html))
-- [ ] Add functions `isConnectionLoggingEnabled` and `isLoggingCollectorEnabled` to return the current state of connection `log_connections` and `logging_collector` respectively
+- [ ] Log disconnections ([log_disconnections](https://www.postgresql.org/docs/9.6/static/runtime-config-logging.html)) --**Rollo**
+- [ ] Add functions `isConnectionLoggingEnabled` and `isLoggingCollectorEnabled` to return the current state of connection `log_connections` and `logging_collector` respectively --**Rollo**
 
 **DDL logging**
 
-- [ ] Add function `isDDLoggingEnabled` to return the current state of DDL logging
+- [ ] Add function `isDDLoggingEnabled` to return the current state of DDL logging --**Rollo**
 
 ## Uninstall Scripts
 
