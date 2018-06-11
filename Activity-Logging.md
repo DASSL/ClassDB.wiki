@@ -28,7 +28,7 @@ There are also four columns in `ClassDB.User` which show the total number of DDL
 
 
 ## Connection Activity Logging
-ClassDB is also able to record each connection made to the server by ClasDB users. Unlike DDL statement logging, connection logging is not fully automated. While each connection to the DBMS is automatically recorded in Postgres' log file, `ClassDB.importLog()` must be manually executed to update the connection activity log. The Postgres log files record many database activities - only some are related to user connections.  For example, the following line is from an automated database process:
+ClassDB is also able to record each connection made to the server by ClasDB users. Unlike DDL statement logging, connection logging is not fully automated. While each connection to the DBMS is automatically recorded in Postgres' log file, `ClassDB.importConnectionLog()` must be manually executed to update the connection activity log. The Postgres log files record many database activities - only some are related to user connections.  For example, the following line is from an automated database process:
 ```
 2017-07-06 02:49:01.234 EDT,,,5052,,59492bbe.13bc,9063,,2017-06-20 10:05:50 EDT,,0,LOG,00000,"checkpoint starting: time",,,,,,,,,""
 ```
@@ -58,9 +58,11 @@ Additionally, `ClassDB.User` contains two columns related to connection logging,
 ## Importing the Connection Logs
 Any Instructor or DBManager has permissions to import the connection logs. To import the connection logs and update the connection activity table, simply execute:
 ```sql
-SELECT ClassDB.importLog();
+SELECT ClassDB.importConnectionLog();
 ```
-The procedure is slightly different the first time you import the logs. `ClassDB.importLog()` checks the newest connection date in `ClassDB.ConnectionActivity` to figure out which files to import. If no Student has previously connected, this information is not present. The function accepts an optional `DATE` parameter for this situation. When supplied, all logs between the given date and current date will be imported. Again, this is only necessary if no Student has a lastConnection date. If the following query returns NULL, it confirms that no student has a connection recorded:
+The procedure is slightly different the first time you import the logs. `ClassDB.importConnectionLog()` checks the newest connection date in `ClassDB.ConnectionActivity` to figure out which files to import. If no connection activity data is present, the function will only try to import the log from the current date. To manually select which logs should be imported, an optional `DATE` parameter can be supplied to `ClassDB.importConnectionLog()`. When supplied, all logs between the given date and current date will be imported. 
+
+If the following query returns NULL, it confirms that no connection activity is present:
 ```sql
 date((SELECT ClassDB.ChangeTimeZone(MAX(AcceptedAtUTC))
       FROM ClassDB.ConnectionActivity))
