@@ -11,35 +11,10 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ## Team management
 
-### Create a team
-- [ ] Add function `createTeam` to `addClassDBRolesMgmtCore.sql`
-  - Same signature as `createStudent`, except first parameter is `teamName` and `fullName` is optional
-  - Call `createRole` to create server role: no change anticipated to `createRole`
-  - Grant role `ClassDB_Team` to the team role
-  - Grant instructors privileges to the team's schema: exactly (?) as is done with new student roles
-  - No need to set connection limit or statement timeout 
-
-### Revoke a team
-- [ ] Revise function `revokeClassDBRole` to test isRoleKnown() instead of testing isUser()
-- [ ] Add function `revokeTeam` to `addClassDBRolesMgmtCore.sql`
-  - Similar functionality as `revokeStudent` except no changing connection limit or statement timeout
-
-### Drop a team
-- [ ] Add function `dropTeam` to `addClassDBRolesMgmtCore.sql`
-  - Same signature as `dropStudent`, except first parameter is `teamName`
-  - Same functionality as `dropStudent` except call `revokeTeam` instead of `revokeStudent`
-- [ ] Add function `dropAllTeams` to `addClassDBRolesMgmtCore.sql`
-
-### Manage team membership
-- [ ] Add function `addToTeam(studentName, teamName)` to `addClassDBRolesMgmtCore.sql`
-  - Assert `studentName` and `teamName` are actual student and team
-  - Grant team to student
-- [ ] Add function `removeFromTeam(studentName, teamName)` to `addClassDBRolesMgmtCore.sql`
-  - Assert `studentName` and `teamName` are actual student and team
-  - Remove student from team: details?
-- [ ] Add function `removeAllFromTeam(teamName)` to `addClassDBRolesMgmtCore.sql`
-  - Assert `teamName` is an actual team
-  - Call `removeFromTeam(studentName, teamName)` for each member of team
+- [Create a team](https://github.com/DASSL/ClassDB/issues/218)
+- [Revoke a team](https://github.com/DASSL/ClassDB/issues/219)
+- [Drop a team](https://github.com/DASSL/ClassDB/issues/220)
+- [Manage team membership](https://github.com/DASSL/ClassDB/issues/221)
 
 ### Views 
 
@@ -49,9 +24,6 @@ Add new view definitions to `addClassDBRolesViewsCore.sql`.
   - TeamName, MemberCount. It is possible to add aggregate DDLCount _etc._, but probably later 
 - [ ] TeamMember: teams and members
   - TeamName, MemberName. will probably discover additional attributes as we implement
- 
-### Documentation
-- [ ] Describe behavior of teams in Wiki page (possible future Docs page) -- **Figueroa**
 
 ## User management
 
@@ -75,7 +47,7 @@ Add new view definitions to `addClassDBRolesViewsCore.sql`.
   
 ## Documentation
 
-- [ ] [Team management](Teams)
+- [ ] [Team management](Teams) --**Figueroa**
 
 ## Postgres Version upgrade
 
