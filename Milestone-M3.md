@@ -13,7 +13,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 ### Create a team
 - [ ] Add function `createTeam` to `addClassDBRolesMgmtCore.sql`
-  - Same signature as `createStudent`, except first parameter is `teamName` and perhaps leave out parameter `fullName`
+  - Same signature as `createStudent`, except first parameter is `teamName` and `fullName` is optional
   - Call `createRole` to create server role: no change anticipated to `createRole`
   - Grant role `ClassDB_Team` to the team role
   - Grant instructors privileges to the team's schema: exactly (?) as is done with new student roles
