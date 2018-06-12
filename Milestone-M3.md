@@ -75,7 +75,7 @@ Add new view definitions to `addClassDBRolesViewsCore.sql`.
   
 ## Documentation
 
-- [ ] Team management
+- [ ] [Team management](Teams)
 
 ## Postgres Version upgrade
 
