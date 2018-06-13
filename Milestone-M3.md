@@ -12,7 +12,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 ## Team management
 
 - [Create a team](https://github.com/DASSL/ClassDB/issues/218) --**Figueroa**
-- [Revoke a team](https://github.com/DASSL/ClassDB/issues/219)
+- [Revoke a team](https://github.com/DASSL/ClassDB/issues/219) --**Figueroa**
 - [Drop a team](https://github.com/DASSL/ClassDB/issues/220)
 - [Manage team membership](https://github.com/DASSL/ClassDB/issues/221)
 
