@@ -14,7 +14,7 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 - [Create a team](https://github.com/DASSL/ClassDB/issues/218) --**Figueroa**
 - [Revoke a team](https://github.com/DASSL/ClassDB/issues/219) --**Figueroa**
 - [Drop a team](https://github.com/DASSL/ClassDB/issues/220) --**Figueroa**
-- [Manage team membership](https://github.com/DASSL/ClassDB/issues/221)
+- [Manage team membership](https://github.com/DASSL/ClassDB/issues/221) --**Figueroa**
 
 ### Views 
 
