@@ -48,7 +48,7 @@ SHOW log_directory;
 ```
 The next query shows the latest connection date imported from the logs. This date also corresponds to the last log file that was imported. Log files matching dates earlier than the one returned may be safely deleted.
 ```sql
-date((SELECT ClassDB.ChangeTimeZone(MAX(AcceptedAtUTC))
+DATE((SELECT ClassDB.ChangeTimeZone(MAX(AcceptedAtUTC))
       FROM ClassDB.ConnectionActivity));
 ```
 
