@@ -4,7 +4,7 @@ Please add every item discovered to this table so we get a full picture before c
 
 Do **not** create issues for these items until after Milestone M3 is complete.
 
-| Item | Description | pg version changed in | Source files |
+| Item | Description | pg version changed in | Source file(s) |
 | ---- | ----------- | ----------- | ---------------- |
 | GRANT  | Syntax changed | 9.5  | initializeDBCore.sql |
 | pg_signal_backend | Role added | 9.6  | initalizeServerCore.sql, addConnectionMgmtReco.sql |
