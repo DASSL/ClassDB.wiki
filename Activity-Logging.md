@@ -40,12 +40,15 @@ Connection lines generally appear in pairs, one when a connection first contacts
 
 Note that ClassDB configures the Postgres instance to store the logs in a CSV format. This allows the `ClassDB.importLog()` function to easily import the log contents into a temporary table, and then process the log to update student connection information.
 
-ClassDB stores one row for each connection to the server from a ClassDB user in `ClassDB.ConnectionActivity`. The following tables describes its columns:
+ClassDB stores one row per connection or disconnection to the server from a ClassDB user in `ClassDB.ConnectionActivity`. The following tables describes its columns:
 
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | `UserName` | `IDNameDomain`  | The user name of the ClassDB user causing the connection | 
 | `AcceptedAtUTC` | The timestamp (at UTC) the connection was accepted by the server |
+| `ActivityType` | `CHAR(1)` | Is this row from a connection (`C`) or disconnection (`D`) |
+| `SessionID` | `VARCHAR(17)` | A unique session ID generate by Postgres for this connection |
+| `ApplicationName` | `ClassDB.IDNameDomain` | The application name string provided by the client application |
  
 Additionally, `ClassDB.User` contains two columns related to connection logging, summarized in the following table:
 
