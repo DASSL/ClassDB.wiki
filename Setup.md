@@ -58,7 +58,7 @@ ClassDB provides two utility scripts for automatically installing all recommend 
 1. Run `src/server/reco/addAllServerReco.psql`
 2. Run `src/db/reco/addAllDBReco.psql`
 
-If you want to install individual components instead, see the next sections.
+See the following sections to install only some recommended components instead of installing all of them.
 
 #### Disallowing student-initiated schema drop
 Run `/src/db/reco/addDisallowSchemaDropReco.sql`  
