@@ -12,7 +12,7 @@ The `src` folder is organized in a hierarchy designed to clarify the usage of ea
 
 | Name | Description |
 | ---- | ----------- |
-| `db` | The scripts in this folder contain the database-level components of ClassDB. They must be run once per database. |  
+| [`db`](#database-level) | The scripts in this folder contain the database-level components of ClassDB. They must be run once per database. |  
 | `server` | The scripts in this folder contain the server-level components of ClassDB. They only need to be ran once per server. |
 
 Each of these directories contains up to three sub-directories. Additionally, each contains install and uninstall script for all components located in the sub-directories.
