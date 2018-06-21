@@ -47,8 +47,8 @@ The following sections detail how to install individual ClassDB components.
 1. Run `src/server/core/addAllServerCore.psql`. Since this is a server level component, it may be installed while connected to any database on the DBMS
 
 #### Database Core
-1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All `DB` scripts should be run while connected to this database
-2. Run `src/db/core/addAllDBCore.psql`
+1. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on
+2. Connect to the database where ClassDB is to be installed and run `src/db/core/addAllDBCore.psql`
 
 
 ### Recommended Components [Not Required]
@@ -60,25 +60,28 @@ ClassDB provides two utility scripts for automatically installing all recommend 
 
 If you want to install individual components instead, see the next sections.
 
+#### Disallowing student-initiated schema drop
+Run `/src/db/reco/addDisallowSchemaDropReco.sql`  
+
 #### Connection Activity Logging
 1. Run `src/server/reco/enableConnectionLoggingReco.psql`. This script is sever level, and need only be run once per Postgres server. Note, you will need to restart your Postgres instance if prompted. (see [Managing Log Files](Managing-Log-Files) for additional information)
 2. Run `src/db/reco/addConnectionActivityLoggingReco.sql`
 - Note: If you wish to disable connection logging in the future, run `src/server/reco/disableConnectionLoggingReco.psql`. Like `enableConnectionLoggingReco.psql`, this script only needs to be run once per Postgres instance
 
 #### Connection Management
-1. Run `/src/db/reco/addConnectionMgmtReco.sql`  
+Run `/src/db/reco/addConnectionMgmtReco.sql`  
 
 #### DDL Activity Logging
-1. Run `src/db/reco/addDDLActivityLoggingReco.sql`
+Run `src/db/reco/addDDLActivityLoggingReco.sql`
 
 #### Frequent User Views
-1. Run `src/db/reco/addFrequentViewsReco.sql`
+Run `src/db/reco/addFrequentViewsReco.sql`
 
 
 ### Optional Components [Not Required]
 
 #### Catalog Management Functions
-1. Run `src/db/opt/addCatalogMgmtOpt.sql`
+Run `src/db/opt/addCatalogMgmtOpt.sql`
 
 
 
@@ -87,15 +90,19 @@ ClassDB provides many test scripts to verify that each component is working corr
 
 ### Core Components:
 The following scripts test the core components of ClassDB:
-1. `testRoleBaseMgmt.sql`
-2. `testUserMgmt.sql`
-3. `testHelpers.sql`
-4. `testClassDBRolesMgmt.sql`
+1. `testDisallowSchemaDrop.sql`
+2. `testRoleBaseMgmt.sql`
+3. `testUserMgmt.sql`
+4. `testHelpers.sql`
+5. `testClassDBRolesMgmt.sql`
 
 Additionally, the Privileges test suite tests thoroughly tests that the access controls for each ClassDB role are working correctly. Note that this test is somewhat more involved to run than the previous tests. Please see `tests/privileges/testPrivilegesREADME.txt` for more information.
 
+### Disallowing student-initiated schema drop
+Run `testDisallowSchemaDrop.sql`.
+
 ### Connection Activity Logging
-To test connection activity logging, run `testAddConnectionActivityLogging.psql`. Note that this script requires some manual user interaction, see the source code for more information.
+Run `testAddConnectionActivityLogging.psql`.
 
 ### Connection Management Functions 
 While connected to the ClassDB database, you should be able to execute the function `ClassDB.listUserConnections('<username>')`.
