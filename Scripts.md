@@ -21,7 +21,7 @@ Each of these directories contains up to three sub-directories. Additionally, ea
 | ---- | ----------- |
 | [`core`](#core-scripts) | These scripts install components that are required for ClassDB to function |
 | [`opt`](#optional-scripts) | These scripts install components that are useful, but are not necessary to use ClassDB to its full potential |
-| [`reco`](#recommended-scripts) | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
+| [`reco`](#recommend-scripts) | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
 
 
 ## Database-Level
