@@ -13,16 +13,15 @@ The `src` folder is organized in a hierarchy designed to clarify the usage of ea
 | Name | Description |
 | ---- | ----------- |
 | [`db`](#database-level) | The scripts in this folder contain the database-level components of ClassDB. They must be run once per database. |  
-| `server` | The scripts in this folder contain the server-level components of ClassDB. They only need to be ran once per server. |
+| [`server`](#server-level) | The scripts in this folder contain the server-level components of ClassDB. They only need to be ran once per server. |
 
 Each of these directories contains up to three sub-directories. Additionally, each contains install and uninstall script for all components located in the sub-directories.
 
 | Name | Description |
 | ---- | ----------- |
-| `core` | These scripts install components that are required for ClassDB to function |
-| `opt` | These scripts install components that are useful, but are not necessary to use ClassDB to its full potential |
-| `reco` | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
-
+| [`core`](#core-scripts) | These scripts install components that are required for ClassDB to function |
+| [`opt`](#optional-scripts) | These scripts install components that are useful, but are not necessary to use ClassDB to its full potential |
+| [`reco`](#recommended-scripts) | These scripts install components that significantly increase the utility of ClassDB, but are not necessary for ClassDB to function |
 
 
 ## Database-Level
