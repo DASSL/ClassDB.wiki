@@ -91,11 +91,10 @@ ClassDB provides many test scripts to verify that each component is working corr
 
 ### Core Components:
 The following scripts test the core components of ClassDB:
-1. `testDisallowSchemaDrop.sql`
-2. `testRoleBaseMgmt.sql`
-3. `testUserMgmt.sql`
-4. `testHelpers.sql`
-5. `testClassDBRolesMgmt.sql`
+1. `testRoleBaseMgmt.sql`
+2. `testUserMgmt.sql`
+3. `testHelpers.sql`
+4. `testClassDBRolesMgmt.sql`
 
 Additionally, the Privileges test suite tests thoroughly tests that the access controls for each ClassDB role are working correctly. Note that this test is somewhat more involved to run than the previous tests. Please see `tests/privileges/testPrivilegesREADME.txt` for more information.
 
