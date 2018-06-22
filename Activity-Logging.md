@@ -24,7 +24,7 @@ There are also four columns in `ClassDB.User` which show the total number of DDL
 | `DDLCount` | `INT` | The total number of DDL statements executed |
 | `LastDDLOperation` | `VARCHAR` |  The latest DDL operation (ex. `CREATE TABLE`) performed |
 | `LastDDLObject` | `VARCHAR` | Name of the object modified by the latest DDL statement executed |
-| `LastDDLActivityATUTC` | `TIMESTAMP` | The timestamp (at UTC) at which the latest DDL operation was started |
+| `LastDDLActivityAtUTC` | `TIMESTAMP` | The timestamp (at UTC) at which the latest DDL operation was started |
 
 
 ## Connection Activity Logging
