@@ -16,6 +16,7 @@ ClassDB contains two event triggers that automatically execute a function when a
 | `StatementStartedAtUTC` | `TIMESTAMP` | The timestamp (at UTC) at which this DDL operation was started |
 | `DDLOperation` | `VARCHAR` | The DDL operation (ex. `CREATE TABLE`) performed | 
 | `DDLObject` | `VARCHAR` | The schema qualified object created or modified by this DDL operation |
+| `SessionID` | `VARCHAR(17)` | The unique Session ID of the user performing the query |
 
 There are also four columns in `ClassDB.User` which show the total number of DDL operations performed by that user, as well as information about the last DDL operation performed by each user. These columns are derived from `ClassDB.DDLActivity`. The following table gives an overview of each column:
 
