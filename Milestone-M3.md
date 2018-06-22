@@ -20,9 +20,9 @@ Please add tasks to lists in appropriate section. If a list or a section does no
 
 Add new view definitions to `addClassDBRolesViewsCore.sql`.
 
-- [ ] Team: similar to view User except for teams
+- [X] Team: similar to view User except for teams --**Kelly**
   - TeamName, MemberCount. It is possible to add aggregate DDLCount _etc._, but probably later 
-- [ ] TeamMember: teams and members
+- [X] TeamMember: teams and members --**Kelly**
   - TeamName, MemberName. will probably discover additional attributes as we implement
 
 ## User management
