@@ -58,8 +58,8 @@ The `ClassDB.TeamMember` view provides a listing of all team memberships in the 
 The following function adds a student to a team.
 
 ```
-ClassDB.addToTeam(studentName ClassDB.IDNameDomain,
-                  teamName ClassDB.IDNameDomain)
+ClassDB.addToTeam(studentName VARCHAR(63),
+                  teamName VARCHAR(63))
 ```
 
 ### Removing a student
@@ -67,8 +67,8 @@ ClassDB.addToTeam(studentName ClassDB.IDNameDomain,
 The following function removes a student from a team.
 
 ```
-ClassDB.removeFromTeam(studentName ClassDB.IDNameDomain,
-                       teamName ClassDB.IDNameDomain)
+ClassDB.removeFromTeam(studentName VARCHAR(63),
+                       teamName VARCHAR(63))
 ```
 
 ## Revoking a Team
