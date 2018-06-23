@@ -49,7 +49,7 @@ creation of a team:
 
 ## Managing Team Membership
 
-Becoming a member of a team allows a student to access and add new objects to the team's shared schema. When a student is removed from a team, ownership of objects that the student had created in the team's schema will be transferred to the team role. This allows other team members to continue using these objects.
+Becoming a member of a team allows a student to access and add new objects to the team's shared schema. When a student is removed from a team, ownership of objects that the student had created in the team's schema will be transferred to the team role. This allows other team members to continue using these objects even after the student is removed from the server.
 
 The `ClassDB.TeamMember` view provides a listing of all team memberships in the current database.
 
