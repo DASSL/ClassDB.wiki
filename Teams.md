@@ -81,7 +81,7 @@ ClassDB.revokeTeam(teamName VARCHAR(63))
 
 ## Dropping a Team
 
-The following function drops a team from an instance of ClassDB.
+The following function drops a team from an instance of ClassDB. The behavior of these parameters matches that of the functions for [dropping users](Dropping-Users).
 ```
 ClassDB.dropTeam(teamName VARCHAR(63),
                  dropFromServer BOOLEAN DEFAULT FALSE,
