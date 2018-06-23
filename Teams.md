@@ -17,11 +17,15 @@ Instructors and DB managers, but not students, can manage team memberships. See
 [ClassDB's Roles page](Roles) for more information on the privileges that each 
 type of user has in an instance of ClassDB.
 
+The `ClassDB.Team` view provides a listing of known teams in the current 
+database. A count of the number of team members in each team is also provided.
+
+Parameter data types of functions listed below have been modified from their 
+internal referential representation to their effective types.
+
 ## Creating a Team
 
-The following function allows for the creation of a ClassDB team. Data types of
-parameters have been modified from their internal referential representation to 
-their effective types.
+The following function allows for the creation of a ClassDB team.
 
 ```
 ClassDB.createTeam(teamName VARCHAR(63),
@@ -42,18 +46,47 @@ creation of a team:
 | `okIfRoleExists`: `BOOLEAN` | `TRUE` | If `TRUE`, then no EXCEPTION is raised by the function if a role matching `teamName` already exists on the server. |
 | `okIfSchemaExists`: `BOOLEAN` | `TRUE` | If `TRUE`, then no EXCEPTION is raised by the function if a schema matching `schemaName` already exists on the server AND the role matching `teamName` is the owner of the schema. |
 
-### Examples
 
 ## Managing Team Membership
 
+Becoming a member of a team allows a student to access and add new objects to the team's shared schema. When a student is removed from a team, ownership of objects that the student had created in the team's schema will be transferred to the team role. This allows other team members to continue using these objects.
+
+The `ClassDB.TeamMember` view provides a listing of all team memberships in the current database.
+
 ### Adding a student
+
+The following function adds a student to a team.
+
+```
+ClassDB.addToTeam(studentName ClassDB.IDNameDomain,
+                  teamName ClassDB.IDNameDomain)
+```
 
 ### Removing a student
 
-## Listing Registered Teams
+The following function removes a student from a team.
+
+```
+ClassDB.removeFromTeam(studentName ClassDB.IDNameDomain,
+                       teamName ClassDB.IDNameDomain)
+```
 
 ## Revoking a Team
 
+The following function revokes the team designation from a role.
+
+```
+ClassDB.revokeTeam(teamName VARCHAR(63))
+```
+
 ## Dropping a Team
 
+The following function drops a team from an instance of ClassDB.
+```
+ClassDB.dropTeam(teamName VARCHAR(63),
+                 dropFromServer BOOLEAN DEFAULT FALSE,
+                 okIfRemainsClassDBRoleMember BOOLEAN DEFAULT TRUE,
+                 objectsDisposition VARCHAR DEFAULT 'assign',
+                 newObjectsOwnerName VARCHAR(63) DEFAULT NULL)
+```
 ---
