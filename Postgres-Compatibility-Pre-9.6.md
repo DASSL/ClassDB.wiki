@@ -4,6 +4,8 @@ Please add every item discovered to this table so we get a full picture before c
 
 Do **not** create issues for these items until after Milestone M3 is complete and we have had a chance to review these items.
 
+Reference: [Postgres feature matrix](https://www.postgresql.org/about/featurematrix/)
+
 | Item | Description | pg version changed in | Source file(s) |
 | ---- | ----------- | ----------- | ---------------- |
 | GRANT  | Syntax changed | 9.5  | initializeDBCore.sql |
