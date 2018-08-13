@@ -13,4 +13,5 @@ Reference: [Postgres feature matrix](https://www.postgresql.org/about/featuremat
 | ALTER SYSTEM | Statement added | 9.4  | enableConnectionLoggingReco.psql, disableConnectionLoggingReco.psql |
 | IF NOT EXISTS | Option added to CREATE INDEX | 9.5  | addRoleBaseMgmtCore.sql |
 | pg_event_trigger_ddl_commands | Function added | 9.5  | addDDLActivtiyLoggingReco.sql |
+| IF NOT EXISTS | Option added to ADD COLUMN | 9.6  | addUserMgmtCore.sql |
 
