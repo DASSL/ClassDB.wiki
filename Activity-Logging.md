@@ -26,7 +26,7 @@ ClassDB uses event triggers to add a new row to table `ClassDB.DDLActivity` when
 | `DDLObject` | `VARCHAR` | The schema qualified object created or modified by this DDL operation. |
 | `SessionID` | `VARCHAR(17)` | The unique Session ID of the user performing the query |
 
-**Postgres compatibility note:** The column `DDLObject` contains the fixed value `N/A` for rows logged in Postgres 9.4 or earlier. 
+**Postgres compatibility:** The column `DDLObject` contains the fixed value `N/A` for rows logged in Postgres 9.4 or earlier. 
 
 The following columns in the view `ClassDB.User` provide a summary of DDL operations performed by each user. These columns are present even if DDL logging is not presently enabled. The columns are populated only if DDL logging has ever been enabled on the database (if the log table is not empty, to be precise):
 
