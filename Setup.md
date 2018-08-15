@@ -32,7 +32,7 @@ The following sections outline how to install ClassDB components. Core component
 
 
 ### Full Installation
-ClassDB provides two convince scripts that install all ClassDB components. If you wish to install all components, you may simply run these two scripts, and then skip to the `Verifying Installation` section.
+ClassDB provides two convenience scripts that install all ClassDB components. If you wish to install all components, you may simply run these two scripts, and then skip to the `Verifying Installation` section. Due to compatibility issues, the first script cannot be run on Postgres versions 9.3 or earlier. 
 1. Run `src/server/addAllToServer.psql`. Since this is a server level component, it may be installed while connected to any database on the DBMS
 2. Run the command: `CREATE DATABASE <databaseName> WITH OWNER = ClassDB;`, substituting the desired name of a database to install ClassDB on. All `DB` scripts should be run while connected to this database
 3. Run `src/db/addAllToDB.psql`
@@ -55,7 +55,7 @@ The following sections detail how to install individual ClassDB components.
 
 #### Installing All Recommended Components
 ClassDB provides two utility scripts for automatically installing all recommend components.
-1. Run `src/server/reco/addAllServerReco.psql`
+1. Run `src/server/reco/addAllServerReco.psql` - _Cannot be used with Postgres version 9.3 or earlier_
 2. Run `src/db/reco/addAllDBReco.psql`
 
 See the following sections to install only some recommended components instead of installing all of them.
@@ -67,7 +67,29 @@ Run `/src/db/reco/addDisallowSchemaDropReco.sql`
 1. Run `src/server/reco/enableConnectionLoggingReco.psql`. This script is sever level, and need only be run once per Postgres server. Note, you will need to restart your Postgres instance if prompted. (see [Managing Log Files](Managing-Log-Files) for additional information)
 2. Run `src/db/reco/addConnectionActivityLoggingReco.sql`
 
+
 **Note:** To disable connection logging, run `src/server/reco/disableConnectionLoggingReco.psql`. Like `enableConnectionLoggingReco.psql`, this script only needs to be run once per Postgres instance.
+
+**Warning for PostgreSQL 9.3 users:** Functionality used in these two connection activity logging scripts was added in Postgres version 9.4, and thus cannot be run in Postgres 9.3 or earlier. To use connection activity logging in Postgres 9.3, the following settings must be manually set in the `postgresql.conf` file located in the data directory.
+
+To enable connection activity logging, set:
+
+- `log_destination` = `'csvlog'`
+- `log_filename` = `'postgresql-%m.%d.log'`
+- `log_connections` = `'on'`
+- `log_disconnections` = `'on'`
+- `logging_collector` = `'on'`
+
+To disable connection activity logging, set:
+
+- `logging_collector` = `'off'`
+
+The location of the data directory can be found with the following command:
+```sql
+SHOW data_directory;
+```
+
+The Postgres server instance should be restarted if these settings were manually changed.
 
 #### Connection Management
 Run `/src/db/reco/addConnectionMgmtReco.sql`  
