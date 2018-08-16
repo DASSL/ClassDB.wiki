@@ -55,9 +55,9 @@ Disconnections typically consist of a single line with a message showing `discon
 
 Note that ClassDB configures the Postgres instance to store the logs in a CSV format. This allows the `ClassDB.importConnectionLog()` function to easily import the log contents into a temporary table, and then process the log to update connection information.
 
-**Postgres compatability:** Postgres features used in scripts for enabling and disabling connection activity were added in Postgres version 9.4, and thus these two scripts cannot be run in Postgres 9.3 or earlier. To use connection activity logging in Postgres 9.3, the following settings must be manually set in the `postgresql.conf` file located in Poatgres' data directory.
+**Postgres compatability:** The scripts to enable and disable connection logging use features added in Postgres 9.4 and thus cannot be run in Postgres 9.3 or earlier. However, connection logging is supported in Postgres 9.3 provided it is manually configured in the file `postgresql.conf` located in Postgres' data directory. The Postgres server instance should be restarted after manually changing the settings.
 
-To enable connection activity logging, set:
+To enable connection logging, set:
 
 - `log_destination` = `'csvlog'`
 - `log_filename` = `'postgresql-%m.%d.log'`
@@ -65,7 +65,7 @@ To enable connection activity logging, set:
 - `log_disconnections` = `'on'`
 - `logging_collector` = `'on'`
 
-To disable connection activity logging, set:
+To disable connection logging, set:
 
 - `logging_collector` = `'off'`
 
@@ -73,8 +73,6 @@ The location of the data directory can be found with the following command:
 ```sql
 SHOW data_directory;
 ```
-
-The Postgres server instance should be restarted after these settings are manually changed.
 
 ### Connection Activity Table
 ClassDB stores one row per connection to or disconnection from a ClassDB user in table `ClassDB.ConnectionActivity`. The columns in this table are as follows:
