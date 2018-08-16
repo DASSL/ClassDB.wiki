@@ -70,7 +70,7 @@ Run `/src/db/reco/addDisallowSchemaDropReco.sql`
 
 **Note:** To disable connection logging, run `src/server/reco/disableConnectionLoggingReco.psql`. Like `enableConnectionLoggingReco.psql`, this script only needs to be run once per Postgres instance.
 
-**Warning for PostgreSQL 9.3 users:** Enabling and disabling connection activity logging must be done manually when using Postgres 9.3 or below. See the [Activity Logging](Activity-Logging) page for details.
+**Postgres compatibility:** Enabling and disabling connection activity logging must be done manually in Postgres 9.3 or earlier. See the [Activity Logging](Activity-Logging#connection-activity-logging) page for details.
 
 #### Connection Management
 Run `/src/db/reco/addConnectionMgmtReco.sql`  
