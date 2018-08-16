@@ -13,7 +13,7 @@ The ClassDB activity logging system can log two distinct kinds of activities of 
 
 Each log kind is maintained in a dedicated table: `ClassDB.DDLActivity` records DDL activity; `ClassDB.ConnectionActivity` records connection information. Rows in these tables may be manipulated only through the ClassDB API with the exception that the `ClassDB` role or a superuser is able to directly truncate the tables (that is, run a `TRUNCATE` query). 
 
-**Note:** For ease of implementation, tables `ClassDB.DDLActivity` and `ClassDB.ConnectionActivity` are present even if their corresponding logging component is not installed. They are populated only if the appropriate logging component is active.
+**Note:** For ease of implementation, tables `ClassDB.DDLActivity` and `ClassDB.ConnectionActivity` are present even if their corresponding logging component is not installed. The tables are populated only when the appropriate logging component is active.
 
 ## DDL Activity Logging
 ClassDB uses event triggers to add a new row to table `ClassDB.DDLActivity` when a ClassDB user executes any DDL statement. The columns in the table are:
