@@ -57,8 +57,9 @@ the architecture and implementation of ClassDB offers several operational benefi
 
 ## Requirements
 ClassDB runs in an instance of [PostgreSQL](https://www.postgresql.org/) (Postgres) and is 
-compatible with Postgres 9.3 and later versions. It has been primarily tested on Windows 10, 
-but it should run on any operating system as long as the Postgres instance is ["fully owned"](Setup).
+compatible with Postgres 9.3 and later versions. It has been primarily tested with 
+[BigSQL distributions of Postgres](https://www.bigsql.org/) on Windows 10, but it should run 
+in any Postgres distribution on any operating system as long as the Postgres instance is ["fully owned"](Setup#prerequisites).
 
 ## Quick Start
 The [Setup page](Setup) provides details, but at a high-level, a full installation of ClassDB requires just three steps (see examples below):
